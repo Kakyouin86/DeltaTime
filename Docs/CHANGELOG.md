@@ -27,6 +27,7 @@ Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-
 - #DT-UISFX3 Confirm Sound picker (Arcade Pulse), Hover default Soft Tick; the unused menu sounds in Not Used.
 - #DT-PAUSE5 Gamepad: Menu / Options pauses; the computer car moved to Y / Triangle (Rewired maps, controls list, itch page). Replaces #DT-PAUSE3 (same day).
 - #DT-CLOSE1 Closing: fonts and Not Used checked, itch.io description and v3.0 devlog draft (repo and backup).
+- #DT-SHOTS1 Nine new itch.io screenshots (16:9, current HUD, pause, results) in Marketing/Itch.io Screenshots (repo and backup).
 - #DT-LAP2 No clock until the car crosses the start line (lap 1 the same length as the others).
 - #DT-PAUSE4 The pause silences the engine and the game sounds (music and menu sounds go on).
 - #DT-MUSIC3 Track name shows during the pause.

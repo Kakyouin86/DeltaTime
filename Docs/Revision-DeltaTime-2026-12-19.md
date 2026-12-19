@@ -138,6 +138,7 @@ After any build, `ProjectSettings/UnityConnectSettings.asset` turns `m_Enabled` 
   - Checked and fine: finish and results, reset (R) and falling off the map, pause and restart, the computer car (key I), the camera, the music.
 
 - **Closing (#DT-CLOSE1).** Leo, 2026-12-19: "listo delta time. Acordate not used, fonts, documentar, marketing. Cuando este buildeo y publicas en Itch". Fonts: checked again, no live font marked (Not Used), no (Not Used) font in use. Not Used: the sounds left over from the picks are in their Not Used folders (#DT-WIN2, #DT-UISFX3). Marketing: the itch.io description (ES / EN) has the 3-lap race with results, the pause, the AI difficulty, the gamepad column in the controls table and "Última actualización / Last update: 19 de diciembre de 2026 / December 19, 2026"; the v3.0 devlog draft is in `Marketing/Itch.io Devlogs/`; both copied to the all-games backup.
+- **Screenshots (#DT-SHOTS1).** The five on itch.io showed the old HUD (minutes and seconds, no "/3"), so Leo took new ones (2026-12-19, Game view, Windows screenshots in Pictures). Nine picked and cropped to 16:9 (letterbox bands off, no rescale): `Marketing/Itch.io Screenshots/DeltaTime - Screenshot 01-09.png` (GO!, mountains, moon road, tunnel, gate, jump, top camera, the pause with the controls list, Race Completed). Backup copy in NoirStorm2026 `Marketing/Itch.io Pages/DeltaTime/Screenshots/`. The Race Completed shot shows a cheat time (00:00.647). To upload with the build: the old five removed from the page, these nine in their order.
 
 ## 8. Checks
 

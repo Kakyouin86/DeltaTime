@@ -21,9 +21,9 @@ AssetOrigin:
   serializedVersion: 1
   productId: 21676
   packageName: Rewired
-  packageVersion: 1.1.59.1
+  packageVersion: 1.1.65.5
   assetPath: Assets/Rewired/Internal/Libraries/Runtime/Rewired_Core.dll
-  uploadId: 779332
+  uploadId: 1023140
 PluginImporter:
   externalObjects: {}
   serializedVersion: 3
@@ -77,6 +77,11 @@ PluginImporter:
     Switch:
       enabled: 1
       settings: {}
+    VisionOS:
+      enabled: 1
+      settings:
+        CompileFlags: 
+        FrameworkDependencies: 
     WebGL:
       enabled: 1
       settings: {}

@@ -1,0 +1,29 @@
+ENGLISH TRANSLATION BELOW.
+
+Te presento un juego de carreras contrarreloj inspirado en WipeOut. En Δt (DeltaTime), no competís contra oponentes, sino contra vos mismo. Cada vuelta te reta a batir tu propio récord en una pista futurista construida con bloques modulares y ritmos dinámicos que marcan el ritmo de la carrera (fría y distante).
+
+¡Espero que lo disfrutes!
+
+https://osakastudios.itch.io/deltatime
+
+Créditos:
+Arte, game design & programación: Leonardo J. Monge || OsakaStudios.itch.io
+Música: Aimee Blackschleger - Into The Lead || MegaMan - Cyber Dusk || Ridge Racer Series - Silver Stream || RoBKTA & Firaga - Deep Drive (From Rage Racer) || Sam Waitin - Select || Sunny Hilden - Chasing All My Dreams (Ending Credit
+
+Si disfrutaste del juego, considera donar para apoyar su desarrollo.
+
+#pixelart #gamedev #itchio #Wipeout #DeltaTime #unity #indiegamedev #juegosargentinos #videojuegosargentinos
+
+---
+
+A WipeOut-inspired time trial racing game. In Δt (DeltaTime), you don’t race against opponents... you race against yourself. Each lap challenges you to beat your own record through a futuristic track built with modular chunks and dynamic beats that shape the flow of the (cold and distant) race.
+
+Hope you enjoy it!
+
+https://osakastudios.itch.io/deltatime
+
+Credits:
+Art, game design & programming: Leonardo J. Monge || OsakaStudios.itch.io
+Music: Aimee Blackschleger - Into The Lead || MegaMan - Cyber Dusk || Ridge Racer Series - Silver Stream || RoBKTA & Firaga - Deep Drive (From Rage Racer) || Sam Waitin - Select || Sunny Hilden - Chasing All My Dreams (Ending Credit)
+
+If you enjoyed the game, please consider donating to support development.

@@ -1,6 +1,10 @@
 using UnityEngine;
 using UnityEditor;
 
+/// <summary>
+/// Custom Inspector for AudioController (editor only): draws its normal fields plus Play, Pause, Stop and Restart
+/// buttons that call the component's methods, to listen to a music track from the Inspector.
+/// </summary>
 [CustomEditor(typeof(AudioController))]
 public class AudioControllerEditor : Editor
 {

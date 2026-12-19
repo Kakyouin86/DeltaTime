@@ -114,6 +114,7 @@
               <li><a href="Overview.html#tested-platforms" title="Tested Platforms">Tested Platforms</a></li>
               <li><a href="Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></li>
               <li><a href="KnownIssues.html">Known Issues</a></li>
+              <li><a href="UnityInputSystem.html">Unity Input System</a></li>
               <li><a href="SpecialPlatformSupport.html" title="Special Platform Support">Special Platform Support</a></li>
 	          <li><a href="Examples.html" title="Examples">Examples</a></li>
               <li><a href="Integration.html">Integrations</a></li>
@@ -235,13 +236,13 @@
     <p>When using XInput, Rewired has no way of determining the actual controller type because this information is not available through XInput. The only information Rewired has to identify the controller is that it is XInput-compatible. Therefore, all XInput devices are treated as &quot;XBox 360 Controller&quot;. This means, with Use XInput enabled, if you plug in a XBox One Controller, Rewired cannot identify that it's an XBox One Controller and load the Joystick Maps you created specifically for the XBox One Controller. Instead, it identifies it simply as an &quot;XInput Gamepad&quot; and loads the Joystick Maps from the XBox 360 Controller maps you've created. This is an inherent limitation in XInput.</p>
     <p>Windows Gaming Input has fewer limitations and more features than XInput and can independently identify Xbox 360 and Xbox One controllers, so it is recommended to use <a href="RewiredEditor.html#settings-windows-use-windows-gaming-input">Windows Gaming Input</a> instead of XInput.</p>
     <p>But because Rewired has the Gamepad Template that is compatible with these controllers, it's easiest to just create a Gamepad Template Joystick Map instead and it will work for any XInput device when Use XInput or Use Windows Gaming Input is enabled. This way, you don't have to worry about making separate maps for XBox 360 Controller, XBox One Controller, etc. and everything will just work. This also works cross-platform.</p>
-<p><strong><a name="mfi-gamepads" id="mfi-gamepads"></a>Special Considerations for MFI gamepads on iOS, tvOS, and OSX</strong>:</p>
-    <p>Rewired supports many MFI gamepads on iOS, tvOS, and OSX. However, these platforms identify controllers differently so it affects which Joystick Maps are loaded.</p>
+<p><strong><a name="mfi-gamepads" id="mfi-gamepads"></a>Special Considerations for MFI gamepads on iOS, tvOS, and MacOS</strong>:</p>
+    <p>Rewired supports many MFI gamepads on iOS, tvOS, and MacOS. However, these platforms identify controllers differently so it affects which Joystick Maps are loaded.</p>
     <p><strong>iOS/tvOS</strong><br />
-      All MFI-compatible gamepads are recognized simply as &quot;iOS MFI Gamepad&quot; and will load the &quot;iOS MFI Gamepad&quot; Joystick Maps you've created (if any). All MFI gamepads are supported. Joystick Maps created for specific controllers such as SteelSeries Nimbus will not be loaded and do not apply to iOS/tvOS.</p>
-    <p><strong>OSX</strong><br />
+      Joystick Maps created for certain third party controllers explicitly supported will be loaded such as Microsoft Xbox One Controller, Sony DualShock 4, Sony DualSense, and Nintendo Switch Pro Controller, etc. All other MFI-compatible gamepads not explicitly recognized as specific supported controllers are recognized simply as &quot;iOS MFI Gamepad&quot; and will load the &quot;iOS MFI Gamepad&quot; Joystick Maps you've created (if any). All MFI gamepads are supported. Joystick Maps created for most specific Mfi controllers such as SteelSeries Nimbus will not be loaded and do not apply to iOS/tvOS.</p>
+    <p><strong>MacOS</strong><br />
 If &quot;Use Game Controller Framework&quot; is enabled or the Primary Input Source is set to &quot;Game Controller&quot;, all gamepads that conform to to the Game Controller Framework &quot;Extended Gamepad&quot; profile (except those that have specific definitions) will be recognized as &quot;iOS MFI Gamepad&quot; and will load the &quot;iOS MFI Gamepad&quot; Joystick Maps. Controllers with specific definitions will not use the &quot;iOS MFI Gamepad&quot; definition but will instead use the specific controller defintion. Controllers with specific definitions include Xbox controllers, Sony Dual Shock 4, and Sony Dual Sense controllers.</p>
-<p> If &quot;Use Game Controller Framework&quot; is disabled or a Primary Input Source that doesn't support the Game Controller Framework is in use, MFI-compatible gamepads cannot be automatically recognized as such and are identified on an individual basis like any other controller on OSX. Joystick Maps created for the specific controller will be loaded such as SteelSeries Nimbus. Joystick Maps created for the &quot;iOS MFI Gamepad&quot; will not be loaded on OSX.</p>
+<p> If &quot;Use Game Controller Framework&quot; is disabled or a Primary Input Source that doesn't support the Game Controller Framework is in use, MFI-compatible gamepads cannot be automatically recognized as such and are identified on an individual basis like any other controller on MacOS. Joystick Maps created for the specific controller will be loaded such as SteelSeries Nimbus. Joystick Maps created for the &quot;iOS MFI Gamepad&quot; will not be loaded on MacOS.</p>
 <p>In order to provide coverage for all supported MFI and other gamepads, simply create your Joystick Maps for the Gamepad Template and they will  work across platforms. By using the template, you don't have to worry about any of these platform-specific issues.    </p>
 <p><strong><a name="how-input-is-processed" id="how-input-is-processed"></a>How Input Is Processed by Controller Maps:</strong></p>
     <p>This diagram illustrates how input received from controllers gets mapped to Actions by the Player class. 
@@ -292,7 +293,7 @@ If &quot;Use Game Controller Framework&quot; is enabled or the Primary Input Sou
         
     </div>
   <div class="footer clearfix">
-   	<p class="left">Copyright &copy;2014-2021 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
+   	<p class="left">Copyright &copy;2014-2026 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
   	<p class="right"><a href="http://guavaman.com/projects/rewired" title="Return to Rewired Website">Return to Rewired Website</a></p>
   </div>
   <!-- end .content --></div>

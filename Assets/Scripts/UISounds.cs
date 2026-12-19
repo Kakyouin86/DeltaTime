@@ -1,0 +1,73 @@
+﻿using UnityEngine;
+using UnityEngine.Audio;
+
+/// <summary>
+/// (2026-12-19 #DT-UISFX1) Menu sounds: Hover when a button or slider gets selected (mouse over it, keyboard or gamepad
+/// moving to it), Confirm when a button is pressed, Back on BACK buttons. One "UI Sounds" object in the level holds
+/// the clips; SelectOnHover on every menu control asks it to play. Each sound plays on its own short-lived object kept
+/// across scene loads, so Restart's Confirm is not cut by the reload, and it ignores the pause (AudioListener.pause).
+/// </summary>
+public class UISounds : MonoBehaviour
+{
+    static UISounds instance;
+    static bool quiet;
+
+    [Tooltip("Played when a button or slider gets selected (mouse over it, or keyboard / gamepad moving to it).")]
+    public AudioClip hover;
+    [Tooltip("Played when a button is pressed (click, Enter, Space or the gamepad's A / Cross).")]
+    public AudioClip confirm;
+    [Tooltip("Played by BACK buttons (SelectOnHover with Back Sound on) and by Esc leaving a sub-list. Empty = Confirm.")]
+    public AudioClip back;
+    [Tooltip("Played when the pause opens. Empty = none.")]
+    public AudioClip pauseOpen;
+    [Tooltip("Played when the pause closes (Resume or the pause key). Empty = none.")]
+    public AudioClip pauseClose;
+    [Tooltip("Volume of every menu sound (0-1).")]
+    [Range(0f, 1f)] public float volume = 0.8f;
+    [Tooltip("Mixer group the menu sounds go through (empty = straight to the listener).")]
+    public AudioMixerGroup output;
+
+    void Awake() { instance = this; }
+    void OnDestroy() { if (instance == this) instance = null; }
+
+    // (#DT-UISFX2) The Hover clip picked in Settings > Menu sounds wins over the one on this object.
+    public static void Hover()
+    {
+        if (quiet || instance == null) return;
+        AudioClip pick = DeltaTimeSettings.HoverSoundClip;
+        instance.Play(pick != null ? pick : instance.hover);
+    }
+    public static void Confirm()   // (#DT-UISFX3) the Confirm picked in Settings wins too
+    {
+        if (instance == null) return;
+        AudioClip pick = DeltaTimeSettings.ConfirmSoundClip;
+        instance.Play(pick != null ? pick : instance.confirm);
+    }
+    public static void Back() { if (instance != null) instance.Play(instance.back != null ? instance.back : instance.confirm); }
+    public static void PauseOpen() { if (instance != null) instance.Play(instance.pauseOpen); }
+    public static void PauseClose() { if (instance != null) instance.Play(instance.pauseClose); }
+
+    /// <summary>Selects a control without the Hover sound (a menu opening and picking its first button).</summary>
+    public static void SelectQuietly(GameObject go)
+    {
+        if (UnityEngine.EventSystems.EventSystem.current == null) return;
+        quiet = true;
+        try { UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(go); }
+        finally { quiet = false; }
+    }
+
+    void Play(AudioClip clip)
+    {
+        if (clip == null) return;
+        GameObject go = new GameObject("UI Sound (" + clip.name + ")");
+        DontDestroyOnLoad(go);
+        AudioSource src = go.AddComponent<AudioSource>();
+        src.clip = clip;
+        src.volume = volume;
+        src.spatialBlend = 0f;
+        src.ignoreListenerPause = true;
+        src.outputAudioMixerGroup = output;
+        src.Play();
+        go.AddComponent<UISoundEnd>().Begin(clip.length + 0.1f);
+    }
+}

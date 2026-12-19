@@ -114,6 +114,7 @@
               <li><a href="Overview.html#tested-platforms" title="Tested Platforms">Tested Platforms</a></li>
               <li><a href="Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></li>
               <li><a href="KnownIssues.html">Known Issues</a></li>
+              <li><a href="UnityInputSystem.html">Unity Input System</a></li>
               <li><a href="SpecialPlatformSupport.html" title="Special Platform Support">Special Platform Support</a></li>
 	          <li><a href="Examples.html" title="Examples">Examples</a></li>
               <li><a href="Integration.html">Integrations</a></li>
@@ -211,15 +212,30 @@
     <td valign="top">&nbsp;</td>
   </tr>
   <tr>
-    <td valign="top">Use Physical Keys (Unity)</td>
-    <td valign="top"><p>If enabled, keyboard keys will map to their physical location on a US 101-key keyboard regardless of the keyboard layout being used (AZERTY for exampe). This is useful for making a locale-independent input layout. Example: WASD to move. If enabled, the KeyCode returned for a key will match the US 101-key layout, and glyphs and help text will display incorrect information to the user. For example, the A key on a AZERTY keyboard is located where the Q key is on a US 101-key keyboard, and the KeyCode returned for the A key will be KeyCode.Q. Changing this setting will modify it project-wide in the Unity Input Manager settings.</p>
-      <p>It is recommended to disable this option. <a href="KnownIssues.html#unity-physical-keys">See this for more information.</a></p></td>
+    <td valign="top"><a name="settings-preferred-unity-input-source" id="settings-preferred-unity-input-source"></a>Preferred Unity Input Source</td>
+    <td valign="top"><p>For platforms that use native input, devices that are not supported by native input will fall back to Unity input. This mostly applies to keyboard, mouse, and touch input. However, if native input fails to initialize due to errors, this will also be used as the fallback input source for all devices.</p>
+      <p>Each Unity input source has its own idiosyncrasies. Be aware of the differences. For example, the keyboard on Unity Input System, only supports &quot;physical keys&quot; (key codes returned for the pressed key based on US-101 key keyboard regardless of the keyboard layout.) Unity Input System supports getting keyboard key labels for international keyboards, so it supports localization better than Unity Input Manager.</p>
+<p>Unity Input Manager supports the option to enable or disable &quot;physical keys&quot;. When it is enabled, however, it is impossible to get the actual key label for the key, and it will return incorrect values on keyboards other than US-101 key layout.</p>
+<p>UnityInputManager - Unity Input Manager (Legacy).</p>
+<p><a href="UnityInputSystem.html">UnityInputSystem</a> - Unity Input System.</p>
+<p>(Unity 2021.2.0f1+)</p></td>
+  </tr>
+  <tr>
+    <td valign="top">Use Physical Keys</td>
+    <td valign="top"><p>If enabled, keyboard keys will map to their physical location on a US 101-key keyboard regardless of the keyboard layout being used (AZERTY for example). This is useful for making a locale-independent input layout. Example: WASD to move. If enabled, the KeyCode returned for a key will match the US 101-key layout, and glyphs and help text will display incorrect information to the user unless Show System Key Labels is enabled and the underlying keyboard input source in use on the platform supports localized system key labels. For example, the A key on a AZERTY keyboard is located where the Q key is on a US 101-key keyboard, and the KeyCode returned for the A key will be KeyCode.Q.</p>
+      <p>If Unity Input Manager is being used for keyboard input and Use Physical Keys is enabled, it is not possible to get the correct key label from Unity Input Manager for displaying glyphs and help text to the user if this option is enabled. If using Unity Input Manager for keyboard input, it is recommended to disable this option. <a href="KnownIssues.html#unity-physical-keys">See this for more information.</a></p>
+      <p>If Unity Input System is being used for keyboard input and Use Physical Keys is disabled, it is not possible to display virtual (non-physical) keys. Enable Use Physical Keys to ensure consistency across build targets.</p></td>
+  </tr>
+  <tr>
+    <td valign="top">Show System Key Labels</td>
+    <td valign="top"><p>If enabled, keyboard key labels will be displayed as reported by the system input API if available (including non-US layouts), instead of the built-in constant key labels based on the US keyboard layout.</p>
+      <p>This currently affects any platform that uses Unity Input System for keyboard input and the Windows Standalone platform with Native Keyboard Handling enabled. System key labels cannot be displayed for Unity Input Manager.</p></td>
   </tr>
   <tr>
     <td valign="top">Disable Native Input</td>
-    <td valign="top"><p>Force Unity Input to be the input source. This will disable all external input sources such as Raw Input, Direct Input, XInput, and native OSX.</p>
-      <p>WARNING:
-        Unity Input does not allow hot-plugging on some platforms. If you need hot-plugging, do not check this box.</p></td>
+    <td valign="top"><p>Force Unity Input to be the input source. This will disable all external input sources such as Raw Input, Direct Input, XInput, native MacOS, etc. It will also disable all special platform plugins.</p>
+      <p>If native input is disabled, special features will be unavailable on all platforms. Some platforms require native input and input will not function at all with native input disabled.</p>
+<p>This option primarily exists for debugging purposes. This should never be enabled in production.</p></td>
   </tr>
   <tr>
     <td valign="top">Disable Keyboard</td>
@@ -246,7 +262,10 @@
       <p>Windows Gaming Input - Use Windows.Gaming.Input for the input source. This will use Windows.Gaming.Input only for controllers. All non-WindowsGamingInput compatible controllers will be non-functional. At the present time, only Gamepads are supported. To support all controller types, use Raw Input or Direct Input instead and enable the Use Windows Gaming Input option. Supports XBox Controller 4-motor vibration, independent trigger values, and supports more than 4 XInput-compatible controllers at once. (Requires Windows 10, October 2018 Update version 1809 (10.0.17763.0) or greater.  Will fall back to other input sources on older versions of Windows.)</p>
 <p> Direct Input - Use Direct Input for the input source. Installation of DirectX end-user runtimes may be required for Direct Input support. Windows Control Panel joystick calibration settings affect joystick axes.</p>
 <p> SDL2 - Use SDL2 for the input source. This option requires the SDL2 runtime library to be installed. Note: SDL2 does not support as many devices as other native input sources.</p>
-<p>Unity Input - Use Unity fallback input.</p></td>
+<p>SDL3 - Use SDL3 for the input source. This option requires the SDL3 runtime library to be installed. Note: SDL3 does not support as many devices as other native input sources.</p>
+<p>Unity Input Manager - Use Unity Input Manager (legacy). (Not recommended)<br />
+</p>
+<p><a href="UnityInputSystem.html">Unity Input System</a> - Use Unity Input System. (Not recommended) (Unity 2021.2.0f1+)</p></td>
   </tr>
   <tr>
     <td valign="top"><a name="settings-windows-use-windows-gaming-input" id="settings-windows-use-windows-gaming-input"></a>Use Windows Gaming Input</td>
@@ -286,35 +305,49 @@
     <td valign="top">Excluded Devices - A list of device types that will be excluded from Enhanced Device Support on this platform. A device that is excluded from Enhanced Device Support will treated like any other controller and will be handled by the primary and/or secondary input sources for the platform, and any special controller features provided by Enhanced Device Support will not be available.</td>
   </tr>
   <tr>
-    <td valign="top"><strong><a name="settings-osx" id="settings-osx"></a>OSX:</strong></td>
+    <td valign="top">Support XR Controllers (Unity Input System)</td>
+    <td valign="top"><p>Uses Unity Input System to support XR controllers. XR controllers supported by Unity Input System will be handled using Unity Input System and all other controllers will be handled using the primary and secondary input sources.</p>
+      <p>(Only available when Input Source is set to Raw Input or Direct Input.)</p>
+      <p>(Unity 2021.2.0f1+)</p></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-osx" id="settings-osx"></a><a name="settings-macos" id="settings-macos"></a>MacOS:</strong></td>
     <td valign="top">&nbsp;</td>
   </tr>
   <tr>
     <td valign="top">Input Source</td>
-    <td valign="top"><p>The primary input source for the OSX Standalone platform.</p>
+    <td valign="top"><p>The primary input source for the MacOS Standalone platform.</p>
       <p>Native - Use native input for the input source. This provides the best device support.</p>
       <p>Game Controller - Use Apple Game Controller framework for the input source. This provides support only for devices supported by the Game Controller framework. This may not include all devices supported by the Native input source.</p>
-      <p>SDL2 - Use SDL2 for the input source. May be required for Steam Streaming and Steam Controller support in OSX. This option requires the SDL2 runtime library to be installed. Note: SDL2 does not support as many devices as other native input sources.</p>
-<p>Unity Input - Use Unity fallback input. </p></td>
+      <p>SDL2 - Use SDL2 for the input source. This option requires the SDL2 runtime library to be installed. Note: SDL2 does not support as many devices as other native input sources.</p>
+      <p>SDL3 - Use SDL3 for the input source. This option requires the SDL3 runtime library to be installed. Note: SDL3 does not support as many devices as other native input sources.</p>
+<p>Unity Input Manager - Use Unity Input Manager (legacy). (Not recommended)</p>
+<p><a href="UnityInputSystem.html">Unity Input System</a> - Use Unity Input System. (Not recommended) (Unity 2021.2.0f1+)</p></td>
   </tr>
   <tr>
-    <td valign="top"><a name="settings-osx-game-controller-framework" id="settings-osx-game-controller-framework"></a>Use Game Controller Framework</td>
+    <td valign="top"><a name="settings-osx-game-controller-framework" id="settings-osx-game-controller-framework"></a><a name="settings-macos-game-controller-framework" id="settings-macos-game-controller-framework"></a>Use Game Controller Framework</td>
     <td valign="top"><p>Use the Apple Game Controller Framework for compatible devices.</p>
       <p>(Only available when Input Source is set to Native.)</p></td>
   </tr>
   <tr>
-    <td valign="top"><a name="settings-osx-assign-joysticks-by-system-player-id" id="settings-osx-assign-joysticks-by-system-player-id"></a>Assign Joysticks by System Player Id</td>
-    <td valign="top"><p>If this option is enabled, joysticks will be assigned to Rewired Players based on the native player id assigned by the system. This option ensures that the joystick will match to the correct Rewired Player when auto-assigned. This option overrides some other joystick auto-assignment settings. More than one joystick will be assigned to a Player if multiple joysticks are found for that system player id.</p>
+    <td valign="top"><a name="settings-osx-assign-joysticks-by-system-player-id" id="settings-osx-assign-joysticks-by-system-player-id"></a><a name="settings-macos-assign-joysticks-by-system-player-id" id="settings-macos-assign-joysticks-by-system-player-id"></a>Assign Joysticks by GC Player Id</td>
+    <td valign="top"><p>If this option is enabled, joysticks will be assigned to Rewired Players based on the native player id assigned by the Game Controller Framework. This option ensures that the joystick will match to the correct Rewired Player when auto-assigned. This option overrides some other joystick auto-assignment settings. More than one joystick will be assigned to a Player if multiple joysticks are found for that system player id.</p>
       <p>NOTE: This option only applies to devices handled by the Apple Game Controller Framework. It does not apply to HID devices handled by IO Kit or any other input source.</p></td>
   </tr>
   <tr>
-    <td valign="top"><a name="settings-osx-enhanced-device-support" id="settings-osx-enhanced-device-support"></a>Enhanced Device Support</td>
+    <td valign="top"><a name="settings-osx-enhanced-device-support" id="settings-osx-enhanced-device-support"></a><a name="settings-macos-enhanced-device-support" id="settings-macos-enhanced-device-support"></a>Enhanced Device Support</td>
     <td valign="top"><p>Enable low-level enhanced support for certain devices. If enhanced support is available for a particular device, this will enable device-specific features such as vibration / force feedback, lights, gyroscopes, accelerometers, touchpads, etc.</p>
       <p>(Only available when Input Source is set to Native.)</p></td>
   </tr>
   <tr>
     <td valign="top">Enhanced Device Support Options</td>
     <td valign="top">Excluded Devices - A list of device types that will be excluded from Enhanced Device Support on this platform. A device that is excluded from Enhanced Device Support will treated like any other controller and will be handled by the primary and/or secondary input sources for the platform, and any special controller features provided by Enhanced Device Support will not be available.</td>
+  </tr>
+  <tr>
+    <td valign="top">Support XR Controllers (Unity Input System)</td>
+    <td valign="top"><p>Uses Unity Input System to support XR controllers. XR controllers supported by Unity Input System will be handled using Unity Input System and all other controllers will be handled using the primary and secondary input sources.</p>
+      <p>(Only available when Input Source is set to Native.)</p>
+      <p>(Unity 2021.2.0f1+)</p></td>
   </tr>
   <tr>
     <td valign="top"><strong>Linux:</strong></td>
@@ -324,8 +357,10 @@
     <td valign="top">Input Source</td>
     <td valign="top"><p>The primary input source for the Linux Standalone platform.</p>
       <p>Native - Use native input for the input source. This provides the best device support.</p>
-      <p> SDL2 - Use SDL2 for the input source. May be required for Steam Streaming and Steam Controller support in Linux. This option requires the SDL2 runtime library to be installed. Note: SDL2 does not support as many devices as other native input sources.</p>
-      <p>Unity Input - Use Unity fallback input. </p></td>
+      <p> SDL2 - Use SDL2 for the input source. This option requires the SDL2 runtime library to be installed. Note: SDL2 does not support as many devices as other native input sources.</p>
+      <p>SDL3 - Use SDL3 for the input source. This option requires the SDL3 runtime library to be installed. Note: SDL3 does not support as many devices as other native input sources.</p>
+      <p>Unity Input Manager - Use Unity Input Manager (legacy). (Not recommended)</p>
+      <p><a href="UnityInputSystem.html">Unity Input System</a> - Use Unity Input System. (Not recommended) (Unity 2021.2.0f1+)</p></td>
   </tr>
   <tr>
     <td valign="top"><a name="settings-linux-enhanced-device-support" id="settings-linux-enhanced-device-support2"></a>Enhanced Device Support</td>
@@ -338,14 +373,98 @@
     <td valign="top">Excluded Devices - A list of device types that will be excluded from Enhanced Device Support on this platform. A device that is excluded from Enhanced Device Support will treated like any other controller and will be handled by the primary and/or secondary input sources for the platform, and any special controller features provided by Enhanced Device Support will not be available.</td>
   </tr>
   <tr>
-    <td valign="top"><strong><a name="settings-uwp" id="settings-uwp"></a>Windows UWP:</strong></td>
+    <td valign="top">Support XR Controllers (Unity Input System)</td>
+    <td valign="top"><p>Uses Unity Input System to support XR controllers. XR controllers supported by Unity Input System will be handled using Unity Input System and all other controllers will be handled using the primary and secondary input sources.</p>
+      <p>(Only available when Input Source is set to Native.)</p>
+      <p>(Unity 2021.2.0f1+)</p></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-ios" id="settings-ios"></a>iOS:</strong></td>
+    <td valign="top">&nbsp;</td>
+  </tr>
+  <tr>
+    <td valign="top">Input Source</td>
+    <td valign="top"><p>The primary input source for the iOS platform.</p>
+      <p>Native - Use native input. This provides the best device support.</p>
+      <p>UnityInputManager - Use Unity Input Manager (legacy).</p>
+      <p><a href="UnityInputSystem.html">UnityInputSystem</a> - Use Unity Input System. (Unity 2021.2.0f1+)</p>
+      <p>Preferred Unity - Use the Preferred Unity Input Source.</p></td>
+  </tr>
+  <tr>
+    <td valign="top">Assign Joysticks by GC Player Id</td>
+    <td valign="top"><p>If this option is enabled, joysticks will be assigned to Rewired Players based on the native player id assigned by the Game Controller Framework. This option ensures that the joystick will match to the correct Rewired Player when auto-assigned. This option overrides some other joystick auto-assignment settings. More than one joystick will be assigned to a Player if multiple joysticks are found for that system player id.</p></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-tvos" id="settings-tvos"></a>tvOS:</strong></td>
+    <td valign="top">&nbsp;</td>
+  </tr>
+  <tr>
+    <td valign="top">Input Source</td>
+    <td valign="top"><p>The primary input source for the tvOS platform.</p>
+      <p>Native - Use native input. This provides the best device support.</p>
+      <p>UnityInputManager - Use Unity Input Manager (legacy).</p>
+      <p><a href="UnityInputSystem.html">UnityInputSystem</a> - Use Unity Input System. (Unity 2021.2.0f1+)</p>
+      <p>Preferred Unity - Use the Preferred Unity Input Source.</p></td>
+  </tr>
+  <tr>
+    <td valign="top">Assign Joysticks by GC Player Id</td>
+    <td valign="top"><p>If this option is enabled, joysticks will be assigned to Rewired Players based on the native player id assigned by the Game Controller Framework. This option ensures that the joystick will match to the correct Rewired Player when auto-assigned. This option overrides some other joystick auto-assignment settings. More than one joystick will be assigned to a Player if multiple joysticks are found for that system player id.</p></td>
+  </tr>
+  <tr>
+    <td valign="top">Back Button Returns Home</td>
+    <td valign="top">If enabled, the Menu button on remotes and the B button on gamepads will return to the home screen.</td>
+  </tr>
+  <tr>
+    <td valign="top">Use Absolute Remote Touchpad Mode</td>
+    <td valign="top">Determines whether remote touchpad values are reported in absolute or relative terms. If false, a press on the touchpad will initially return 0, 0 and the swipe direction will determine the input vector from the initial starting position.</td>
+  </tr>
+  <tr>
+    <td valign="top">Allow Remote D-Pad Rotation</td>
+    <td valign="top">Determines whether remote D-Pad values are reported relative to the device's current orientation.</td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-visionos" id="settings-visionos"></a>VisionOS:</strong></td>
+    <td valign="top">&nbsp;</td>
+  </tr>
+  <tr>
+    <td valign="top">Input Source</td>
+    <td valign="top"><p>The primary input source for the VisionOS platform.</p>
+      <p>Native - Use native input. This provides the best device support.</p>
+      <p>UnityInputManager - Use Unity Input Manager (legacy).</p>
+      <p><a href="UnityInputSystem.html">UnityInputSystem</a> - Use Unity Input System. (Unity 2021.2.0f1+)</p>
+      <p>Preferred Unity - Use the Preferred Unity Input Source.</p></td>
+  </tr>
+  <tr>
+    <td valign="top">Assign Joysticks by GC Player Id</td>
+    <td valign="top"><p>If this option is enabled, joysticks will be assigned to Rewired Players based on the native player id assigned by the Game Controller Framework. This option ensures that the joystick will match to the correct Rewired Player when auto-assigned. This option overrides some other joystick auto-assignment settings. More than one joystick will be assigned to a Player if multiple joysticks are found for that system player id.</p></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-android" id="settings-android"></a>Android:</strong></td>
+    <td valign="top">&nbsp;</td>
+  </tr>
+  <tr>
+    <td valign="top">Input Source</td>
+    <td valign="top"><p>The primary input source for the Android platform.</p>
+      <p>UnityInputManager - Use Unity Input Manager (legacy).</p>
+<p><a href="UnityInputSystem.html">UnityInputSystem</a> - Use Unity Input System. (Unity 2021.2.0f1+)</p>
+      <p>Preferred Unity - Use the Preferred Unity Input Source.</p></td>
+  </tr>
+  <tr>
+    <td valign="top"><a name="settings-android-support-unknown-gamepads" id="settings-android-support-unknown-gamepads"></a>Support Unknown Gamepads</td>
+    <td valign="top"><p>Treat all unrecognized controllers as gamepads using the standardized Android gamepad layout. All recognized controllers will be treated normally.</p>
+      <p>Warning: While most Android gamepads conform to this layout, there are exceptions. Addtionally, with this option enabled, all unrecognized non-gamepad joystick devices used will be limited to only the set of elements available on a gamepad. If your game needs to support devices other than Android gamepads, disable this option.</p>
+      <p>This option only applies to the Android platform.</p>
+      <p>(Only applies to UnityInputManager input source.)</p></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-uwp" id="settings-uwp2"></a>Windows UWP:</strong></td>
     <td valign="top">&nbsp;</td>
   </tr>
   <tr>
     <td valign="top">Input Source</td>
     <td valign="top"><p>The primary input source for the Windows 10 Universal platform.</p>
       <p>Native - Use native input for the input source. This provides the best device support.</p>
-      <p>Unity Input - Use Unity fallback input.</p></td>
+      <p><a href="UnityInputSystem.html">Unity Input System</a> - Use Unity Input System. (Not recommended) (Unity 2021.2.0f1+)</p></td>
   </tr>
   <tr>
     <td valign="top">Use Gamepad API</td>
@@ -358,28 +477,58 @@
       <p>(Only available when Input Source is set to Native.)</p></td>
   </tr>
   <tr>
-    <td valign="top">&nbsp;</td>
-    <td valign="top">&nbsp;</td>
+    <td valign="top">Support XR Controllers (Unity Input System)</td>
+    <td valign="top"><p>Uses Unity Input System to support XR controllers. XR controllers supported by Unity Input System will be handled using Unity Input System and all other controllers will be handled using the primary and secondary input sources.</p>
+      <p>(Only available when Input Source is set to Native.)</p>
+      <p>(Unity 2021.2.0f1+)</p></td>
   </tr>
   <tr>
-    <td valign="top"><strong><a name="settings-android" id="settings-android"></a>Android:</strong></td>
-    <td valign="top">&nbsp;</td>
+    <td valign="top"><strong><a name="settings-xbox-one-game-core" id="settings-xbox-one-game-core"></a>Xbox One (Game Core)</strong></td>
+    <td valign="top">(Unity 2017, Unity 2019+) <a href="SpecialPlatformSupport.html#xbox-game-core">Platform plugin required.</a></td>
   </tr>
   <tr>
-    <td valign="top"><a name="settings-android-support-unknown-gamepads" id="settings-android-support-unknown-gamepads"></a>Support Unknown Gamepads</td>
-    <td valign="top"><p>Treat all unrecognized controllers as gamepads using the standardized Android gamepad layout. All recognized controllers will be treated normally.</p>
-      <p>Warning: While most Android gamepads conform to this layout, there are exceptions. Addtionally, with this option enabled, all unrecognized non-gamepad joystick devices used will be limited to only the set of elements available on a gamepad. If your game needs to support devices other than Android gamepads, disable this option.</p>
-      <p>This option only applies to the Android platform.</p></td>
+    <td valign="top"><strong><a name="settings-xbox-series-game-core" id="settings-xbox-series-game-core"></a>Xbox Series (Game Core)</strong></td>
+    <td valign="top">(Unity 2017, Unity 2019+) <a href="SpecialPlatformSupport.html#xbox-game-core">Platform plugin required.</a><a href="SpecialPlatformSupport.html#ps4"></a></td>
   </tr>
   <tr>
-    <td valign="top"><strong><a name="settings-xbone" id="settings-xbone"></a>Xbox One:</strong></td>
-    <td valign="top">&nbsp;</td>
+    <td valign="top"><strong><a name="settings-xbone" id="settings-xbone"></a>Xbox One (XDK):</strong></td>
+    <td valign="top">(&lt; Unity 2022)</td>
   </tr>
   <tr>
     <td valign="top">Input Source</td>
     <td valign="top"><p>The primary input source for the Xbox One platform.</p>
+      <p>Native - Use native input for the input source. This provides the best device support.</p></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-ps4" id="settings-ps4"></a>PS4:</strong></td>
+    <td valign="top">(Unity 2017+) <a href="SpecialPlatformSupport.html#ps4">Platform plugin required.</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-ps5" id="settings-ps5"></a>PS5:</strong></td>
+    <td valign="top">(Unity 2017, Unity 2019+) <a href="SpecialPlatformSupport.html#ps5">Platform plugin required.</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-switch" id="settings-switch"></a>Switch:</strong></td>
+    <td valign="top">(Unity 5+) <a href="SpecialPlatformSupport.html#nintendo-switch">Platform plugin required.</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-switch2" id="settings-switch2"></a>Switch 2:</strong></td>
+    <td valign="top">(Unity 6000+) <a href="SpecialPlatformSupport.html#nintendo-switch-2">Platform plugin required.</a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong><a name="settings-webgl" id="settings-webgl"></a>WebGL:</strong></td>
+    <td valign="top">&nbsp;</td>
+  </tr>
+  <tr>
+    <td valign="top">Input Source</td>
+    <td valign="top"><p>The primary input source for the WebGL Standalone platform.</p>
       <p>Native - Use native input for the input source. This provides the best device support.</p>
-      <p>Unity Input - Use Unity fallback input.</p></td>
+      <p><a href="UnityInputSystem.html">Unity Input System</a> - Use Unity Input System. (Not recommended) (Unity 2021.2.0f1+)</p></td>
+  </tr>
+  <tr>
+    <td valign="top">Input Source</td>
+    <td valign="top"><p>The primary input source for the WebGL platform.</p>
+      <p>Native - Use native input.</p></td>
   </tr>
   <tr>
     <td valign="top"><strong>Each Platform:</strong></td>
@@ -503,7 +652,7 @@
   <tr>
     <td valign="top"><a name="settings-editor-settings-allow-input-in-editor-scene-views" id="settings-editor-settings-allow-input-in-editor-scene-views"></a>Allow Input in Editor Scene Views</td>
     <td valign="top"><p>If enabled, input will be allowed when any Scene View has focus. This option will have no effect when native input is not used as the input source for a device.</p>
-      <p>Note: Due to the limitated information available from the Unity Editor about the current state of focus, when this option is enabled, input will still be processed when the Unity Editor is not in focus on OSX and Linux.</p></td>
+      <p>Note: Due to the limitated information available from the Unity Editor about the current state of focus, when this option is enabled, input will still be processed when the Unity Editor is not in focus on MacOS and Linux.</p></td>
   </tr>
  </table>
 <p>&nbsp;</p>
@@ -1687,7 +1836,7 @@ Select a Rule Set to modify its properties.</p>
         
     </div>
   <div class="footer clearfix">
-   	<p class="left">Copyright &copy;2014-2021 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
+   	<p class="left">Copyright &copy;2014-2026 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
   	<p class="right"><a href="http://guavaman.com/projects/rewired" title="Return to Rewired Website">Return to Rewired Website</a></p>
   </div>
   <!-- end .content --></div>

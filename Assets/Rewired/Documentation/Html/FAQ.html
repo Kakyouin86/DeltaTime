@@ -114,6 +114,7 @@
               <li><a href="Overview.html#tested-platforms" title="Tested Platforms">Tested Platforms</a></li>
               <li><a href="Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></li>
               <li><a href="KnownIssues.html">Known Issues</a></li>
+              <li><a href="UnityInputSystem.html">Unity Input System</a></li>
               <li><a href="SpecialPlatformSupport.html" title="Special Platform Support">Special Platform Support</a></li>
 	          <li><a href="Examples.html" title="Examples">Examples</a></li>
               <li><a href="Integration.html">Integrations</a></li>
@@ -180,16 +181,12 @@
 
     <h3><a name="does-rewired-support-vr-controllers" id="does-rewired-support-vr-controllers"></a>Does Rewired support Oculus Touch, HTC Vive, etc?
     </h3>
-    <p>Rewired has limited support for Oculus Touch and HTC Vive controllers. Please see the following sections for more information:</p>
-    <ul>
-      <li><a href="SupportedControllers.html#oculus-touch">Oculus Touch</a></li>
-      <li><a href="SupportedControllers.html#openvr-controller">HTC Vive / OpenVR</a></li>
-    </ul>
-    <p>Also, see <a href="#does-rewired-support-x-controller">Does Rewired support this controller?</a></p>
+    <p>Rewired has limited support for Oculus Touch, HTC Vive, and a few other XR controllers. Please <a href="SupportedControllers.html#xr-controller-support">see the following sections for more information</a>.</p>
+<p>Also, see <a href="#does-rewired-support-x-controller">Does Rewired support this controller?</a></p>
     <p>&nbsp;</p>
     <hr />
     <h3><a name="does-rewired-support-x-controller" id="does-rewired-support-x-controller"></a>Does Rewired support this controller?</h3>
-    <p>Usually, this question is asked about exotic controllers such as Arduino, Oculus Touch and Remote, HTC Vive, exotic VR controllers, or some other special-purpose controller that requires its own SDK to use. Rewired does not support such controllers directly. Any use of such controller would require you set up the company's SDK and use a <a href="CustomControllers.html">Custom Controller</a> to add support for the device. Even this may not work for all devices. (See <a href="#does-rewired-support-vr-controllers">this topic for information</a> on limited support for Oculus Touch and HTC Vive / OpenVR.)</p>
+    <p>Usually, this question is asked about exotic controllers such as Arduino, Oculus Touch and Remote, HTC Vive, exotic VR controllers, or some other special-purpose controller that requires its own SDK to use. Rewired does not support such controllers directly. Any use of such controller would require you set up the company's SDK and use a <a href="CustomControllers.html">Custom Controller</a> to add support for the device. Even this may not work for all devices. (See <a href="#does-rewired-support-vr-controllers">this topic for information</a> on limited support for XR controllers.)</p>
 <p>Rewired is not a general-purpose, low-level API for working with any and all HID devices.</p>
 <p>See <a href="SupportedControllers.html">Supported Controllers</a> for more information.</p>
 <p>&nbsp;</p>
@@ -206,7 +203,7 @@
 <p>&nbsp;</p>
 <hr />
 <h3><a name="wiiu-support" id="default-dead-zone3"></a>Does Rewired support WiiU?</h3>
-<p>WiiU is not a directly supported platform. In addition, WiiU controllers do not work through UnityEngine.Input so the default fallback mode doesn't work. However, it is possible to support WiiU through the use of <a href="CustomControllers.html">Custom Controllers</a>.</p>
+<p>WiiU is not a directly supported platform. In addition, WiiU controllers do not work through UnityEngine.Input so the default fallback mode doesn't work. However, it is possible to support WiiU through the use of <a href="CustomControllers.html">Custom Controllers</a> or <a href="CustomPlatforms.html">Custom Platforms</a>.</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="switch-support" id="switch-support"></a>Does Rewired support Nintendo Switch?</h3>
@@ -243,57 +240,62 @@
   <tr>
     <td>&nbsp;</td>
     <td align="center"><strong>Windows</strong></td>
-    <td align="center"><strong>OSX</strong></td>
+    <td align="center"><strong>MacOS</strong></td>
     <td align="center"><strong>Linux</strong></td>
     <td align="center"><strong>Windows 8.0 &amp; 8.1 Store</strong></td>
     <td align="center"><strong>Windows 10 Universal</strong></td>
+    <td align="center"><strong>iOS<br />
+      tvOS<br />
+      VisionOS</strong></td>
     <td align="center"><strong>Xbox One</strong></td>
     <td align="center"><strong>Xbox Series S/X</strong></td>
     <td align="center"><strong>PlayStation 4</strong></td>
     <td align="center"><strong>PlayStation 5</strong></td>
     <td align="center"><strong>Nintendo Switch 1 &amp; 2</strong></td>
-    <td align="center"><strong>Stadia</strong></td>
-  </tr>
+    <td align="center"><strong>Unity Input System</strong></td>
+    </tr>
   <tr>
     <td valign="top">Xbox 360 Controller</td>
-    <td align="center" valign="top"><ul>
-      <li>XInput</li>
-      <li> SDL2*</li>
-    </ul></td>
-    <td align="center" valign="top"><ul>
-      <li>Native<br />
-      </li>
-      <li>Game Controller Framework</li>
-    </ul>      </td>
-    <td align="center" valign="top"><ul>
-      <li> Native</li>
-      <li>SDL2*</li>
-    </ul></td>
+    <td align="center" valign="top"><p>XInput</p>
+      <p> SDL2</p>
+      <p> SDL3 </p></td>
+    <td align="center" valign="top"><p>Native<br />
+    </p>
+      <p>Game Controller Framework</p></td>
+    <td align="center" valign="top"><p> Native</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
     <td align="center" valign="top">Native</td>
     <td align="center" valign="top">Native</td>
     <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&nbsp;</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">Native</td>
-  </tr>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">If supported by UIS on build target</td>
+    </tr>
   <tr>
     <td valign="top">Xbox One Controller</td>
-    <td align="center" valign="top"><ul>
-      <li>XInput<br />
-        <span class="note">(2 of 4 motors supported)</span></li>
-      <li>Windows Gaming Input<br />
-        <span class="note">(All motors supported)</span>      </li>
-      <li> SDL2*</li>
-    </ul></td>
-    <td align="center" valign="top"><ul>
-      <li>Native<br />
-        <span class="note">(2 of 4 motors supported)<br />
-        </span></li>
-      <li>Game Controller Framework</li>
-    </ul>      </td>
-    <td align="center" valign="top">Native</td>
+    <td align="center" valign="top"><p>XInput<br />
+      <span class="note">(2 of 4 motors supported)</span></p>
+      <p>Windows Gaming Input<br />
+        <span class="note">(All motors supported)</span>      </p>
+      <p> SDL2<br />
+        <span class="note">(<a href="KnownIssues.html#sdl2-xbox-controller-trigger-vibration-and-vibration-mutually-exclusive">Has issues</a>)</span>      </p>
+      <p>SDL3</p></td>
+    <td align="center" valign="top"><p>Native + GC<br />
+      <span class="note">(All motors supported)<br />
+      </span></p>
+      <p>Game Controller Framework<br />
+        <span class="note">(All motors supported)</span>      </p>
+      <p>SDL2<br />
+        <span class="note">(All motors supported)</span>      </p>
+      <p> SDL3<br />
+        <span class="note">(All motors supported)</span>      </p></td>
+    <td align="center" valign="top"><p>Native</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
     <td align="center" valign="top">Native<br />
       <span class="note">(2 of 4 motors supported)</span></td>
     <td align="center" valign="top">Native<br />
@@ -302,23 +304,36 @@
       <span class="note">(All 4 motors supported)</span></td>
     <td align="center" valign="top">Native<br />
       <span class="note">(All 4 motors supported)</span></td>
+    <td align="center" valign="top">Native<br />
+      <span class="note">(All 4 motors supported)</span></td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">Native</td>
-  </tr>
+    <td align="center" valign="top">If supported by UIS on build target</td>
+    </tr>
   <tr>
     <td valign="top">Xbox One S Controller</td>
-    <td align="center" valign="top"><ul>
-      <li>XInput<br />
-        <span class="note">(2 of 4 motors supported)</span></li>
-      <li>Windows Gaming Input<br />
+    <td align="center" valign="top"><p>XInput<br />
+      <span class="note">(2 of 4 motors supported)</span></p>
+      <p>Windows Gaming Input<br />
         <span class="note">(All motors supported)<br />
-        </span></li>
-      <li> SDL2*</li>
-    </ul></td>
-    <td align="center" valign="top">Game Controller Framework</td>
-    <td align="center" valign="top">Native</td>
+        </span></p>
+      <p> SDL2<br />
+        <span class="note">(<a href="KnownIssues.html#sdl2-xbox-controller-trigger-vibration-and-vibration-mutually-exclusive">Has issues</a>)</span>      </p>
+      <p>SDL3</p></td>
+    <td align="center" valign="top"><p>Native + GC<br />
+        <span class="note">(All motors supported)<br />
+        </span></p>
+      <p>Game Controller Framework<br />
+        <span class="note">(All motors supported)</span></p>
+      <p>SDL2<br />
+        <span class="note">(All motors supported)</span></p>
+      <p> SDL3<br />
+        <span class="note">(All motors supported)</span></p>
+<p>&nbsp;</p></td>
+    <td align="center" valign="top"><p>Native</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
     <td align="center" valign="top">Native<br />
       <span class="note">(2 of 4 motors supported)</span></td>
     <td align="center" valign="top">Native<br />
@@ -327,105 +342,151 @@
       <span class="note">(All 4 motors supported)</span></td>
     <td align="center" valign="top">Native<br />
       <span class="note">(All 4 motors supported)</span></td>
+    <td align="center" valign="top">Native<br />
+      <span class="note">(All 4 motors supported)</span></td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">Native</td>
+    <td align="center" valign="top">If supported by UIS on build target</td>
+    </tr>
+  <tr>
+    <td valign="top">Xbox Series S/X Controller</td>
+    <td align="center" valign="top"><p>XInput<br />
+      <span class="note">(2 of 4 motors supported)</span></p>
+      <p>Windows Gaming Input<br />
+        <span class="note">(All motors supported)<br />
+        </span></p>
+      <p> SDL2<br />
+        <span class="note">(<a href="KnownIssues.html#sdl2-xbox-controller-trigger-vibration-and-vibration-mutually-exclusive">Has issues</a>)</span>      </p>
+      <p>SDL3<br />
+        <span class="note">(2 of 4 motors supported)</span>      </p></td>
+    <td align="center" valign="top"><p>Native + GC<br />
+        <span class="note">(All motors supported)<br />
+        </span></p>
+      <p>Game Controller Framework<br />
+        <span class="note">(All motors supported)</span></p>
+      <p>SDL2<br />
+        <span class="note">(All motors supported)</span></p>
+      <p> SDL3<br />
+        <span class="note">(All motors supported)</span></p></td>
+    <td align="center" valign="top"><p>Native</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">Native<br />
+      <span class="note">(All 4 motors supported)</span></td>
+    <td align="center" valign="top">Native<br />
+      <span class="note">(All 4 motors supported)</span></td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">Native<br />
+      <span class="note">(All 4 motors supported)</span></td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">If supported by UIS on build target</td>
   </tr>
   <tr>
     <td valign="top">Sony DualShock 4</td>
-    <td align="center" valign="top">Raw Input<br />
-      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></td>
-    <td align="center" valign="top"><ul>
-      <li>Native<br />
-        <span class="note">(<a href="RewiredEditor.html#settings-osx-enhanced-device-support">Enhanced Device Support</a> required,)</span></li>
-      <li>Game Controller Framework</li>
-    </ul>      </td>
+    <td align="center" valign="top"><p>Raw Input<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top"><p>Native<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-macos-enhanced-device-support">Enhanced Device Support</a> required,)</span></p>
+      <p>Game Controller Framework</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top"><p>Native</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">Native</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&nbsp;</td>
     <td align="center" valign="top">Native</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">Native</td>
-  </tr>
-  <tr>
-    <td valign="top">Sony DualSense</td>
-    <td align="center" valign="top">Raw Input<br />
-      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></td>
-    <td align="center" valign="top"><ul>
-      <li>Native<br />
-        <span class="note">(<a href="RewiredEditor.html#settings-osx-enhanced-device-support">Enhanced Device Support</a> required)</span></li>
-      <li>Game Controller Framework</li>
-    </ul>      </td>
-    <td align="center" valign="top">Native<br />
-      <span class="note">(<a href="RewiredEditor.html#settings-linux-enhanced-device-support">Enhanced Device Support</a> required for haptic triggers)</span></td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&nbsp;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">Native</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">Native</td>
-  </tr>
-  <tr>
-    <td valign="top">Nintendo Joy-Cons </td>
-    <td align="center" valign="top">Raw Input<br />
-      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></td>
-    <td align="center" valign="top">Native<br />
-      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></td>
-    <td align="center" valign="top">Native</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&nbsp;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">Native<br />
-      <span class="note">(All motors and features supported)</span></td>
-    <td align="center" valign="top">&mdash;</td>
-  </tr>
-  <tr>
-    <td valign="top">Nintendo Pro Controller</td>
-    <td align="center" valign="top">Raw Input<br />
-      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></td>
-    <td align="center" valign="top"><ul>
-      <li>Native<br />
-        <span class="note">(<a href="RewiredEditor.html#settings-osx-enhanced-device-support">Enhanced Device Support</a> required,)</span></li>
-      <li>Game Controller Framework<br />
-        <span class="note">(Wireless only.)</span></li>
-    </ul></td>
-    <td align="center" valign="top">Native</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&nbsp;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">Native<br />
-      <span class="note">(All motors and features supported)</span></td>
-    <td align="center" valign="top">Native</td>
+    <td align="center" valign="top">If supported by UIS on build target</td>
     </tr>
   <tr>
-    <td valign="top">Stadia Controller</td>
+    <td valign="top">Sony DualSense</td>
+    <td align="center" valign="top"><p>Raw Input<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top"><p>Native<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-macos-enhanced-device-support">Enhanced Device Support</a> required)</span></p>
+      <p>Game Controller Framework</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top"><p>Native<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-linux-enhanced-device-support">Enhanced Device Support</a> required for haptic triggers)</span></p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&mdash;</td>
-    <td align="center" valign="top">&nbsp;</td>
+    <td align="center" valign="top">Native</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">&mdash;</td>
     <td align="center" valign="top">Native</td>
-  </tr>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">If supported by UIS on build target</td>
+    </tr>
+  <tr>
+    <td valign="top">Nintendo Joy-Cons </td>
+    <td align="center" valign="top"><p>Raw Input<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top"><p>Native<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></p>
+      <p>SDL2</p>
+      <p> SDL3</p>
+      <p>&nbsp;</p></td>
+    <td align="center" valign="top"><p>Native</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">Native</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">Native<br />
+      <span class="note">(All motors and features supported)</span></td>
+    <td align="center" valign="top">If supported by UIS on build target</td>
+    </tr>
+  <tr>
+    <td valign="top">Nintendo Pro Controller</td>
+    <td align="center" valign="top"><p>Raw Input<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-windows-enhanced-device-support">Enhanced Device Support</a> required)</span></p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top"><p>Native<br />
+      <span class="note">(<a href="RewiredEditor.html#settings-macos-enhanced-device-support">Enhanced Device Support</a> required,)</span></p>
+      <p>Game Controller Framework<br />
+        <span class="note">(Wireless only.)</span></p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top"><p>Native</p>
+      <p>SDL2</p>
+      <p> SDL3</p></td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">Native</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">&mdash;</td>
+    <td align="center" valign="top">Native<br />
+      <span class="note">(All motors and features supported)</span></td>
+    <td align="center" valign="top">If supported by UIS on build target</td>
+    </tr>
 </table>
 <p>&nbsp;</p>
-<p>* SDL2 does not support separate motor speed values, so all motors are treated as a single motor.</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="framerate-independent-input" id="framerate-independent-input"></a>Does Rewired support framerate-independent input?</h3>
@@ -448,7 +509,7 @@
 <p>&nbsp;</p>
 <hr />
     <h3><a name="where-is-data-saved" id="default-dead-zone2"></a>Where is Rewired's input configuration data saved?</h3>
-    <p>In each Rewired Input Manager game object as serialized data. See <a href="InputManager.html">Input Manager</a> for more details.</p>
+    <p>In each Rewired Input Manager Component as serialized data in the GameObject. See <a href="InputManager.html">Input Manager</a> for more details.</p>
     <p>&nbsp;</p>
     <hr />
     <h3><a name="copy-input-config" id="copy-input-config"></a>How can I copy my input configuration to another project?</h3>
@@ -559,7 +620,7 @@
 <p>&nbsp;</p>
 <hr />
 <h3><a name="source-code" id="default-dead-zone4"></a>Can I get the Rewired source code?</h3>
-<p>There is no  source code licensing option at this time. If having the source code is critical to your project, you should not purchase Rewired.</p>
+<p>There is no  source code licensing option at this time. If having the source code is critical to your project, you should not use Rewired.</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="seat-license" id="seat-license"></a>What does &quot;this extension requires one licence per seat&quot; mean?</h3>
@@ -580,7 +641,7 @@
         
     </div>
   <div class="footer clearfix">
-   	<p class="left">Copyright &copy;2014-2021 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
+   	<p class="left">Copyright &copy;2014-2026 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
   	<p class="right"><a href="http://guavaman.com/projects/rewired" title="Return to Rewired Website">Return to Rewired Website</a></p>
   </div>
   <!-- end .content --></div>

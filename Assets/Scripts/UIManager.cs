@@ -1,24 +1,84 @@
 ﻿using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using TMPro;
 
+/// <summary>
+/// Holds the race HUD texts and screens (lap, lap time, best lap, position, countdown, GO, pause, results) and pauses /
+/// resumes the race with Esc (time scale 0) unless the cheat panel is open or the race is over. The buttons of the
+/// pause and results screens call ResumeRace / RestartRace / ExitRace (2026-12-19 #DT-RACEEND1). Other scripts reach it
+/// through UIManager.instance. In Stage 01 on "UI".
+/// </summary>
 public class UIManager : MonoBehaviour
 {
     public static UIManager instance;
 
     [Header("UI Text References")]
+    [Tooltip("Shows the player car's lap number.")]
     public TMP_Text lapCounterText;
+    [Tooltip("Shows the running lap time (00:00.000, minutes:seconds.thousandths).")]
     public TMP_Text currentLapTimeText;
+    [Tooltip("Shows the best lap time (00:00.000), updated at the end of each lap; --:--.--- until the first full lap.")]
     public TMP_Text bestLapTimeText;
+    [Tooltip("Shows the race position (position/cars); only written while rivals are on (RaceManager).")]
     public TMP_Text positionText;
+    [Tooltip("Shows the start countdown numbers; hidden when the countdown reaches 0.")]
     public TMP_Text countDownText;
+    [Tooltip("Switched on when the countdown reaches 0 (GO); DisableOverTime on it hides it again.")]
     public TMP_Text goText;
+    [Tooltip("(#DT-RACEEND1) On the results screen: the total race time and the best lap.")]
     public TMP_Text raceResultText;
 
     [Header("UI Game Object References")]
-    public GameObject resultsScreen, pauseScreen, trackUnlockedMessage;
+    [Tooltip("(#DT-RACEEND1) Shown when the race is over (Race Manager > Total Laps), with Restart and Exit.")]
+    public GameObject resultsScreen;
+    [Tooltip("Shown while the race is paused (Esc).")]
+    public GameObject pauseScreen;
+    [Tooltip("Hidden on the results screen (one track only: nothing to unlock).")]
+    public GameObject trackUnlockedMessage;
+    [Tooltip("(#DT-RACEEND1) Button selected when the results screen opens, for keyboard / gamepad (Restart).")]
+    public Button resultsFirstButton;
+    [Tooltip("(#DT-RACEEND1) Button selected when the pause opens, for keyboard / gamepad (Resume).")]
+    public Button pauseFirstButton;
+
+    [Header("Pause Options (#DT-SOUND2, #DT-AI3)")]
+    [Tooltip("Pause slider: the music volume (0-1), the same as O / P; remembered between sessions.")]
+    public Slider musicSlider;
+    [Tooltip("Pause slider: the sound effects volume (engine, tyres, crashes: the mixer's SFX group), 0-1; remembered between sessions.")]
+    public Slider sfxSlider;
+    [Tooltip("The mixer whose exposed parameter Sfx Parameter is the SFX group's volume (Main Mixer).")]
+    public AudioMixer mixer;
+    [Tooltip("Name of the exposed mixer parameter for the SFX group's volume, in dB.")]
+    public string sfxParameter = "SFX Volume";
+    [Tooltip("Pause button text that shows the computer car's difficulty (AI: EASY / NORMAL / HARD); the button changes it.")]
+    public TMP_Text aiDifficultyText;
+    [Tooltip("(#DT-KEYS2) The controls list (the game's keys), shown by the pause's CONTROLS button; BACK or Esc closes it.")]
+    public GameObject controlsPanel;
+    [Tooltip("(#DT-KEYS2) The pause's CONTROLS button (selected again when the list closes).")]
+    public Button controlsButton;
+    [Tooltip("(#DT-KEYS2) The list's BACK button (selected when it opens).")]
+    public Button controlsBackButton;
+    [Tooltip("(#DT-KEYS2) The pause buttons and sliders, hidden while the list is shown.")]
+    public GameObject pauseButtons;
+
+    /// <summary>(#DT-SOUND2) Where the player's effects volume is kept between sessions.</summary>
+    public const string SfxKey = "DeltaTime.SfxVolume";
+
+    [Header("Pause keys (#DT-PAUSE3)")]
+    [Tooltip("(#DT-PAUSE3) Keyboard key that pauses and resumes (Esc also leaves the controls list).")]
+    public KeyCode pauseKey = KeyCode.Escape;
+    [Tooltip("(#DT-PAUSE5) The gamepad's Menu / Options (Start) button pauses and resumes, on any pad Rewired knows as a gamepad "
+        + "(Xbox, PlayStation and others). The Computer car moved from that button to Y / Triangle.")]
+    public bool padPause = true;
 
     [Header("Game Paused?")]
+    [Tooltip("Runtime: on while the race is paused with Esc; the time scale is 0 then (read only, set by the game).")]
     public bool isPaused;
+
+    // (#DT-PAUSE4) AudioListener.pause outlives the scene and Play mode: never leave it on.
+    void OnDestroy() { if (isPaused) AudioListener.pause = false; }
 
     private void Awake()
     {
@@ -27,33 +87,167 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        
+        // (#DT-SOUND2) The player's last volumes (PlayerPrefs) onto the mixer and the sliders.
+        ApplySfx(PlayerPrefs.GetFloat(SfxKey, 1f));
+        if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(SfxKey, 1f));
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(MusicSwitcher.VolumeKey, 1f));
+        ShowAIDifficulty();
+    }
+
+    /// <summary>(#DT-SOUND2) Music slider: the music volume, as O / P.</summary>
+    public void SetMusicVolume(float value)
+    {
+        MusicSwitcher music = FindFirstObjectByType<MusicSwitcher>();
+        if (music != null) music.SetVolume(value);
+        else PlayerPrefs.SetFloat(MusicSwitcher.VolumeKey, Mathf.Clamp01(value));
+    }
+
+    /// <summary>(#DT-SOUND2) The music volume changed (O / P, the cheat panel): the slider follows.</summary>
+    public void ShowMusicVolume(float value)
+    {
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(value);
+    }
+
+    /// <summary>(#DT-SOUND2) SFX slider: the sound effects volume (the mixer's SFX group).</summary>
+    public void SetSfxVolume(float value)
+    {
+        value = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(SfxKey, value);
+        ApplySfx(value);
+    }
+
+    void ApplySfx(float value)
+    {
+        if (mixer != null)
+            mixer.SetFloat(sfxParameter, value <= 0.0001f ? -80f : Mathf.Log10(value) * 20f);
+    }
+
+    /// <summary>(#DT-AI3) Pause button: the next difficulty for the computer car (remembered).</summary>
+    public void NextAIDifficulty()
+    {
+        DeltaTimeSettings.AIDifficulty next = DeltaTimeSettings.NextAIDifficulty(DeltaTimeSettings.AIDifficultyNow);
+        DeltaTimeSettings.PickAIDifficulty(next);
+        ShowAIDifficulty();
+        GameDiagnostics.Event("AI", "Difficulty " + next + " (pause)", this);
+    }
+
+    /// <summary>(#DT-AI3) Writes the difficulty on the pause button.</summary>
+    public void ShowAIDifficulty()
+    {
+        if (aiDifficultyText != null)
+            aiDifficultyText.text = "AI: " + DeltaTimeSettings.AIDifficultyNow.ToString().ToUpperInvariant();
     }
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Escape))
+        // (2026-12-19 #DT-PAUSE1) Esc while the cheat panel is open only closes the panel.
+        // (#DT-RACEEND1) And no pause once the race is over (the results screen is up).
+        bool over = RaceManager.instance != null && RaceManager.instance.raceFinished;
+        bool pausePressed = Input.GetKeyDown(pauseKey) || (padPause && PadPausePressed());   // (#DT-PAUSE5) the pad pauses too
+        if(pausePressed && !DeltaTimeCheatPanel.IsOpen && !over)
         {
-            PauseUnpause();
+            if (isPaused && controlsPanel != null && controlsPanel.activeSelf) { UISounds.Back(); HideControls(); }   // (#DT-KEYS2) Esc on the list: back to the pause
+            else PauseUnpause();
         }
     }
+    /// <summary>(2026-12-19 #DT-PAUSE5) Menu / Options (the gamepad template's Start) pressed this frame on any gamepad.</summary>
+    static bool PadPausePressed()
+    {
+        if (!Rewired.ReInput.isReady) return false;
+        foreach (Rewired.Joystick j in Rewired.ReInput.controllers.Joysticks)
+        {
+            Rewired.IGamepadTemplate pad = j.GetTemplate<Rewired.IGamepadTemplate>();
+            if (pad != null && pad.start.justPressed) return true;
+        }
+        return false;
+    }
+
     public void PauseUnpause()
     {
         isPaused = !isPaused;
 
         pauseScreen.SetActive(isPaused);
+        if (controlsPanel != null) controlsPanel.SetActive(false);
+        if (pauseButtons != null) pauseButtons.SetActive(true);
+        GameDiagnostics.Event("Race", isPaused ? "Paused" : "Resumed", this);
+
+        // (2026-12-19 #DT-PAUSE4) The pause also pauses the game's sounds (engine, skid, hits): they went on under the
+        // pause. Music and menu sounds ignore it (ignoreListenerPause), so they keep playing.
+        AudioListener.pause = isPaused;
 
         if(isPaused)
         {
             Time.timeScale = 0f;
+            Select(pauseFirstButton);
         } else
         {
             Time.timeScale = 1f;
+            Select(null);
         }
     }
 
+    /// <summary>(#DT-KEYS2) CONTROLS button: the list of the game's keys.</summary>
+    public void ShowControls()
+    {
+        if (controlsPanel == null) return;
+        if (pauseButtons != null) pauseButtons.SetActive(false);
+        controlsPanel.SetActive(true);
+        Select(controlsBackButton);
+        GameDiagnostics.Event("Race", "Controls shown", this);
+    }
+
+    /// <summary>(#DT-KEYS2) BACK button (or Esc) on the list: back to the pause buttons.</summary>
+    public void HideControls()
+    {
+        if (controlsPanel != null) controlsPanel.SetActive(false);
+        if (pauseButtons != null) pauseButtons.SetActive(true);
+        Select(controlsButton != null ? controlsButton : pauseFirstButton);
+    }
+
+    /// <summary>(#DT-RACEEND1) Resume button of the pause screen.</summary>
+    public void ResumeRace()
+    {
+        if (isPaused) PauseUnpause();
+    }
+
+    /// <summary>(#DT-RACEEND1) Restart button (pause and results screens): the stage again from the countdown.</summary>
+    public void RestartRace()
+    {
+        GameDiagnostics.Event("Race", "Restart", this);
+        Time.timeScale = 1f;
+        isPaused = false;
+        AudioListener.pause = false;   // (#DT-PAUSE4) it outlives the scene
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    /// <summary>(#DT-RACEEND1) The results screen: total time and best lap; Restart selected.</summary>
+    public void ShowResults(float totalTime, float bestLap)
+    {
+        if (raceResultText != null)
+            raceResultText.text = "TIME  " + FormatTime(totalTime) + "\nBEST LAP  " + FormatTime(bestLap);
+        if (trackUnlockedMessage != null) trackUnlockedMessage.SetActive(false);
+        if (resultsScreen != null) resultsScreen.SetActive(true);
+        Select(resultsFirstButton);
+    }
+
+    /// <summary>The HUD's time format: 00:00.000 (minutes:seconds.thousandths; #DT-TIME1, Leo: the m and s looked ugly).</summary>
+    public static string FormatTime(float seconds)
+    {
+        var ts = System.TimeSpan.FromSeconds(seconds);
+        return string.Format("{0:00}:{1:00}.{2:000}", (int)ts.TotalMinutes, ts.Seconds, ts.Milliseconds);
+    }
+
+    private static void Select(Button button)
+    {
+        if (EventSystem.current != null)
+            UISounds.SelectQuietly(button != null ? button.gameObject : null);   // (#DT-UISFX1) no Hover sound for the menu's own pick
+    }
+
+    /// <summary>Exit button (pause and results screens): see RaceManager.ExitRace.</summary>
     public void ExitRace()
     {
         Time.timeScale = 1f;
+        isPaused = false;
+        AudioListener.pause = false;   // (#DT-PAUSE4)
         RaceManager.instance.ExitRace();
     }
 

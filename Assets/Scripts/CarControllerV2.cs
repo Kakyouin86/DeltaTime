@@ -1,6 +1,12 @@
 using Rewired;
 using UnityEngine;
 
+/// <summary>
+/// The player car: a Rigidbody pushed by force, with steering modes, side grip, Brake / Handbrake, step-up, ground
+/// rays, mesh tilt, wheels, dust, engine / skid sounds, lap timing (laps go on, best lap shown), Reset to the last lap
+/// gate and the fall reset. In Stage 01 it is on "Player (Star Sparrow)", the car the player drives ("Player (Car) v2"
+/// is a switched-off copy). Key I (Rewired action "Enable AI") switches on The AI, the computer car.
+/// </summary>
 public class CarControllerV2 : MonoBehaviour
 {
     /// <summary>
@@ -89,101 +95,168 @@ public class CarControllerV2 : MonoBehaviour
         On
     }
     [Header("AI")]
+    [Tooltip("The computer car that key I (Enable AI) switches on, to watch it drive the track (on the itch.io page).")]
     public GameObject theAI;
 
     [Header("Debug Settings")]
+    [Tooltip("Off / On. On = draws the drive-force ray and logs drive type, torque, grounded, steering and movement to the Console every frame (a lot of logs).")]
     public DebugMode debugMode = DebugMode.Off;
 
     [Header("Rewired")]
+    [Tooltip("Rewired player whose actions drive this car (0 = the first player).")]
     public int playerId = 0;
+    [Tooltip("Runtime: the Rewired player for Player Id, taken in Awake (read only, set by the game).")]
     public Player player;
 
     [Header("Speed & Torque")]
+    [Tooltip("Engine push: stick x this x the physics time step, in newtons (5000 at 50 steps per second = 100 N). Used forward and in reverse.")]
     public float acceleration = 5000f;
+    [Tooltip("Top speed in m/s while on the ground (the velocity is cut to it). Also sets the engine pitch, the turn rate in Speed Scaled steering and the top-down camera distance.")]
     public float maxSpeed = 50f;
+    [Tooltip("Turn rate in degrees per second at full steering (Simple and With Inertia steering; Speed Scaled uses Max Speed instead).")]
     public float turnSpeed = 100f;
+    [Tooltip("Brake (Rewired action \"Brake\"): a push against the movement of this x the physics time step, in newtons. The Handbrake uses 1.2 x this at the Rear Force Point.")]
     public float brakeForce = 3000f;
+    [Tooltip("Runtime: speed in m/s (read only, set by the game).")]
     public float currentSpeed;
+    [Tooltip("Speed in m/s at which steering reaches full strength in With Inertia and Speed Scaled; slower = weaker turning. Lower = sharper turns at low speed.")]
     public float inertiaFactor = 10f;
     private Vector3 lastPosition;
     private float lastMovedDistance;
 
     [Header("Brake Settings")]
+    [Tooltip("Normal = full Brake Force. Soft = Brake Force x Soft Brake Factor.")]
     public BrakeMode brakeMode = BrakeMode.Normal;
+    [Tooltip("Soft brake mode only: multiplier on Brake Force (0-1; 0.9 = 90%).")]
     public float softBrakeFactor = 0.9f;
 
     [Header("Steering / Friction Options")]
+    [Tooltip("Simple = turns only above 1 m/s with the throttle held. With Inertia = turns whenever moving, weaker at low speed, reversed when backing up. Speed Scaled = like With Inertia, but the turn rate is Max Speed instead of Turn Speed.")]
     public SteeringMode steeringMode = SteeringMode.WithInertia;
+    [Tooltip("Side grip, applied every physics step. None = the car keeps its sideways slide. Clamp 50 Percent = half the sideways speed is removed. Clamp 25 Percent = only a quarter is kept (most grip).")]
     public LateralFrictionMode lateralFrictionMode = LateralFrictionMode.Clamp50Percent;
 
     [Header("Ground Check")]
+    [Tooltip("Runtime: on when either ground ray hits the ground; driving, steering and the speed cap only work then (read only, set by the game).")]
     public bool isGrounded;
+    [Tooltip("Layers counted as ground by the ground rays, the step-up ray and the mesh tilt ray.")]
     public LayerMask groundLayer;
+    [Tooltip("Start of the first ground ray, cast down from the car.")]
     public Transform groundRayPoint;
+    [Tooltip("Length of both ground rays in world units; longer = the car counts as grounded higher above the road.")]
     public float groundCheckDistance = 1.5f;
 
     [Header("Air Control")]
+    [Tooltip("Extra fall acceleration while in the air, in m/s² (force = this x mass).")]
     public float airGravity = 20f; // Extra downward force when airborne
+    [Tooltip("Rigidbody linear damping while in the air (on the ground the Rigidbody's own damping is used).")]
     public float airDrag = 0.1f; // Reduce drag in air for smoother falling
 
     [Header("Mesh / Visual Rotation")]
+    [Tooltip("Start of the second ground ray and of the mesh tilt ray.")]
     public Transform angleRayPoint; // Point to cast ray from
+    [Tooltip("Child model that tilts to match the ground slope (and bobs with the hover effect). Empty = no tilt.")]
     public Transform meshTransform; // Child mesh to rotate
+    [Tooltip("Length of the mesh tilt ray in world units.")]
     public float meshRayLength = 2f; // How far down to check terrain
+    [Tooltip("How fast the model tilts to the ground slope (higher = faster; scaled by time).")]
     public float meshRotationSpeed = 5f; // Smooth interpolation
 
     [Header("Step-Up / Ramp Grace")]
+    [Tooltip("Step-up: a ray in front of the car looks down this far (+0.1, world units); when it hits closer than this, the car is raised by the difference each physics step. 0 = off.")]
     public float maxStepHeight = 0.7f; // Max step car can climb
+    [Tooltip("Height above the car's pivot where the step-up ray starts (world units).")]
     public float stepOriginHeight = 0.1f; // How much above base to cast ray from
+    [Tooltip("How far in front of the car the step-up ray starts (world units).")]
     public float forwardCheckDistance = 0.5f; // Look-ahead distance
 
     [Header("Wheels")]
+    [Tooltip("Front left wheel model, turned with the steering (its rest angle is 180 degrees). Empty = none.")]
     public Transform frontLeftWheel;
+    [Tooltip("Front right wheel model, turned with the steering. Empty = none.")]
     public Transform frontRightWheel;
+    [Tooltip("How far the front wheels turn at full steering, in degrees (visual only).")]
     public float maxWheelTurn = 25f; // Maximum wheel rotation in degrees
 
     [Header("Dust Trail")]
+    [Tooltip("Dust particle systems whose emission rate the car drives.")]
     public ParticleSystem[] dustTrail;
+    [Tooltip("Dust particles per second while on the ground and moving, when steering hard or slowing down.")]
     public float maxEmission = 25f;
+    [Tooltip("How fast the dust rate falls back to 0, in particles per second, per second.")]
     public float emissionFadeSpeed = 50f;
+    [Tooltip("Runtime: current dust particles per second (read only, set by the game).")]
     public float emissionRate;
 
     [Header("Drive Type")]
+    [Tooltip("Where the engine push is applied. Center = the Rigidbody's center. Front Wheel = at Front Force Point (pulls). Rear Wheel = at Rear Force Point (pushes). A missing point falls back to Center.")]
     public DriveType driveType = DriveType.Center;
+    [Tooltip("Where the push is applied in Front Wheel drive (green gizmo).")]
     public Transform frontForcePoint;
+    [Tooltip("Where the push is applied in Rear Wheel drive, and where the Handbrake acts (yellow gizmo). Empty = no handbrake.")]
     public Transform rearForcePoint;
 
     [Header("Hover Effect (Visual Only)")]
+    [Tooltip("Off / On. On = the model bobs up and down and wobbles (visual only; needs Mesh Transform).")]
     public HoverEffectMode hoverEffect = HoverEffectMode.Off;
+    [Tooltip("Hover: the most the model moves up or down, in world units.")]
     public float hoverAmplitude = 0.25f;
+    [Tooltip("Hover: speed of the bobbing (higher = faster).")]
     public float hoverFrequency = 1f;
+    [Tooltip("Hover: the most pitch / roll wobble added each frame, in degrees.")]
     public float tiltAmount = 0.35f;
 
     [Header("Checkpoint & Laps")]
+    [Tooltip("Runtime: index in RaceManager.allCheckpoints of the next lap gate to pass (read only, set by the game).")]
     public int nextCheckpoint;
+    [Tooltip("(#DT-LAP1) Runtime: on from the start until the car first crosses the finish line (the last lap gate). (#DT-LAP2) The car starts about 37 m behind the line: no clock runs until it crosses it (lap and race time from 0 at the line), so every lap is the same length (read only, set by the game).")]
+    public bool beforeFirstLine = true;
+    [Tooltip("Runtime: lap number shown on the HUD as lap/total, starting at 1; after the last lap (Race Manager > Total Laps) the race ends (read only, set by the game).")]
     public int currentLap = 1;
+    [Tooltip("(2026-12-19 #DT-RACEEND1) Runtime: seconds since GO, all laps together; the time on the results screen (read only, set by the game).")]
+    public float raceTime;
+    [Tooltip("Runtime: seconds on the current lap (read only, set by the game).")]
     public float lapTime;
+    [Tooltip("Runtime: best lap in seconds, 0 = none yet (read only, set by the game).")]
     public float bestLapTime;
 
     [Header("Reset To Track")]
+    [Tooltip("Seconds after a reset (and from the start) before the Rewired action \"Reset\" works again; it only counts down after the countdown.")]
     public float resetCooldown = 2f;
+    [Tooltip("Runtime: seconds left before Reset works again (read only, set by the game).")]
     public float resetCounter;
+    [Tooltip("(2026-12-19 #DT-FALL1) The car goes back to the last lap gate by itself when it falls this far below the "
+        + "lowest checkpoint of the track (off the edge of the map). 0 = never.")]
+    public float fallResetDepth = 30f;
+    private float fallResetY = float.NegativeInfinity;
 
     [Header("Audio")]
+    [Tooltip("Engine loop; its pitch goes from 1 (stopped) to 2.5 (top speed). Empty = no engine sound.")]
     public AudioSource engineSFX;
+    [Tooltip("Skid sound: full volume while on the ground, steering hard and moving; otherwise it fades out. Empty = none.")]
     public AudioSource skidSoundSFX;
+    [Tooltip("How fast the skid sound fades out, in volume (0-1) per second. 0 = it never fades.")]
     public float skidSFXFadeSpeed = 2f;
 
     [Header("Components")]
+    [Tooltip("Car model object put back to local position and rotation zero when the car is reset to a gate.")]
     public GameObject theMesh;
+    [Tooltip("Runtime: the Rigidbody on this object, taken in Awake (read only, set by the game).")]
     public Rigidbody theRB;
+    [Tooltip("Runtime: the Rigidbody's mass at Awake (kept, not used) (read only, set by the game).")]
     public float originalMass;
+    [Tooltip("Runtime: the Rigidbody's linear damping at Awake, used while on the ground (read only, set by the game).")]
     public float originalLinearDamping;
+    [Tooltip("Runtime: the Rigidbody's angular damping at Awake (kept, not used) (read only, set by the game).")]
     public float originalAngularDamping;
+    [Tooltip("Runtime: Mesh Transform's local position at Awake, the center of the hover bob (read only, set by the game).")]
     public Vector3 meshBaseLocalPos;
 
+    [Tooltip("Runtime: throttle from the Rewired axis \"Vertical\", -1 to 1 (read only, set by the game).")]
     public float moveInput; // W/S
+    [Tooltip("Runtime: steering from the Rewired axis \"Horizontal\", -1 to 1 (read only, set by the game).")]
     public float turnInputLocal; // A/D
+    [Tooltip("Runtime: on while the Rewired action \"Brake\" is held (read only, set by the game).")]
     public bool brakeInput;
 
     void Awake()
@@ -197,9 +270,25 @@ public class CarControllerV2 : MonoBehaviour
         if (meshTransform != null)
             meshBaseLocalPos = meshTransform.localPosition;
 
-        //UIManager.instance.lapCounterText.text = currentLap + "/" + RaceManager.instance.totalLaps;
-        UIManager.instance.lapCounterText.text = currentLap.ToString();
         resetCounter = resetCooldown;
+    }
+
+    void Start()
+    {
+        // (2026-12-19 #DT-AWAKE1) Was in Awake: UIManager.instance could still be empty there (Awake order is not fixed).
+        ShowLap();
+
+        // (#DT-FALL1) The fall line: under the lowest checkpoint of the track.
+        if (fallResetDepth > 0f && RaceManager.instance != null)
+        {
+            float lowest = float.PositiveInfinity;
+            foreach (Checkpoint[] list in new[] { RaceManager.instance.allCheckpoints, RaceManager.instance.allCheckpointsAI })
+                if (list != null)
+                    foreach (Checkpoint c in list)
+                        if (c != null) lowest = Mathf.Min(lowest, c.transform.position.y);
+            if (!float.IsInfinity(lowest))
+                fallResetY = lowest - fallResetDepth;
+        }
     }
 
     void FixedUpdate()
@@ -222,8 +311,10 @@ public class CarControllerV2 : MonoBehaviour
 
         if (!isGrounded || RaceManager.instance.isStarting) return;
 
-        moveInput = player.GetAxis("Vertical"); // W/S
-        turnInputLocal = player.GetAxis("Horizontal"); // A/D
+        // (#DT-RACEEND1) After the last lap the controls let go: the car rolls to a stop under the results screen.
+        bool finished = RaceManager.instance.raceFinished;
+        moveInput = finished ? 0f : player.GetAxis("Vertical"); // W/S
+        turnInputLocal = finished ? 0f : player.GetAxis("Horizontal"); // A/D
         brakeInput = player.GetButton("Brake");
 
         // --- Calculate forward force ---
@@ -381,9 +472,22 @@ public class CarControllerV2 : MonoBehaviour
 
     void Update()
     {
-        if (player.GetButton("Enable AI") && theAI != null)
+        // (#DT-PAUSE1) While the race is paused (Esc) nothing here runs: R moved the car under the pause screen.
+        if (UIManager.instance != null && UIManager.instance.isPaused)
+            return;
+        // (#DT-RACEEND1) Race over: no keys, no clock (the results screen shows the time).
+        if (RaceManager.instance != null && RaceManager.instance.raceFinished)
+            return;
+
+        // Key I (Enable AI): switches on the computer car (the itch.io page: "una IA que maneja sola para ver la pista").
+        if (player.GetButton("Enable AI") && theAI != null && !theAI.activeSelf)
+            SetComputerCar(true, "key I");
+
+        // (#DT-FALL1) Off the edge of the map: back to the last gate (it fell for good before).
+        if (transform.position.y < fallResetY)
         {
-            theAI.SetActive(true);
+            GameDiagnostics.Event("Car", "Fell off the track at " + transform.position.ToString("F0") + ": back to gate " + (LastGate + 1), this);
+            ResetToTrack();
         }
 
         if (!RaceManager.instance.isStarting)
@@ -395,19 +499,18 @@ public class CarControllerV2 : MonoBehaviour
 
             if (player.GetButton("Reset") && resetCounter <= 0)
             {
-                if (theMesh != null)
-                {
-                    theMesh.transform.localPosition = Vector3.zero;
-                    theMesh.transform.localRotation = Quaternion.identity;
-                }
-
-                ResetToTrack();
+                ResetToTrack();   // (#DT-RESET1) also puts the mesh straight
             }
 
-            lapTime += Time.deltaTime;
+            // (#DT-LAP2) No clock until the car first crosses the start line: the run-up from the start position is not timed.
+            if (!beforeFirstLine)
+            {
+                lapTime += Time.deltaTime;
+                raceTime += Time.deltaTime;   // (#DT-RACEEND1)
+            }
 
             var ts = System.TimeSpan.FromSeconds(lapTime);
-            UIManager.instance.currentLapTimeText.text = string.Format("{0:00}m{1:00}.{2:000}s", ts.Minutes, ts.Seconds, ts.Milliseconds);
+            UIManager.instance.currentLapTimeText.text = string.Format("{0:00}:{1:00}.{2:000}", ts.Minutes, ts.Seconds, ts.Milliseconds);
 
             // --- Calculate movement from position ---
             Vector3 deltaPos = transform.position - lastPosition;
@@ -538,8 +641,18 @@ public class CarControllerV2 : MonoBehaviour
 
     public void CheckpointHit(int cpNumber)
     {
+        // (2026-12-19 #DT-LAP1) The first time over the finish line the lap clock starts again from 0 (the run-up from the
+        // start position is not part of lap 1). Only while no lap gate has been passed yet.
+        int finishLine = RaceManager.instance.allCheckpoints.Length - 1;
+        if (beforeFirstLine && nextCheckpoint == 0 && currentLap == 1 && cpNumber == finishLine && finishLine > 0)
+        {
+            beforeFirstLine = false;
+            GameDiagnostics.Event("Race", "Crossed the start line: the clocks start (#DT-LAP2)", this);
+        }
+
         if (cpNumber == nextCheckpoint)
         {
+            beforeFirstLine = false;
             nextCheckpoint++;
 
             if (nextCheckpoint == RaceManager.instance.allCheckpoints.Length)
@@ -552,6 +665,7 @@ public class CarControllerV2 : MonoBehaviour
 
     public void LapCompleted()
     {
+        GameDiagnostics.Event("Race", "Lap " + currentLap + " in " + lapTime.ToString("F3") + " s", this);
         currentLap++;
 
         if (lapTime < bestLapTime || bestLapTime == 0)
@@ -562,26 +676,93 @@ public class CarControllerV2 : MonoBehaviour
         lapTime = 0f;
 
         var ts = System.TimeSpan.FromSeconds(bestLapTime);
-        UIManager.instance.bestLapTimeText.text = string.Format("{0:00}m{1:00}.{2:000}s", ts.Minutes, ts.Seconds, ts.Milliseconds);
-        //UIManager.instance.lapCounterText.text = currentLap + "/" + RaceManager.instance.totalLaps;
-        UIManager.instance.lapCounterText.text = currentLap.ToString();
+        UIManager.instance.bestLapTimeText.text = string.Format("{0:00}:{1:00}.{2:000}", ts.Minutes, ts.Seconds, ts.Milliseconds);
+
+        // (2026-12-19 #DT-RACEEND1) After the last lap the race ends: the results screen with the time, Restart, Exit.
+        // It went on for ever before (the results screen was never shown). Total Laps 0 = no end (time trial).
+        int total = RaceManager.instance.totalLaps;
+        if (total > 0 && currentLap > total)
+        {
+            currentLap = total;
+            ShowLap();
+            RaceManager.instance.FinishRace();
+            return;
+        }
+        ShowLap();
+    }
+
+    /// <summary>(#DT-RACEEND1) The HUD lap counter: "lap/total" (just the lap when Total Laps is 0).</summary>
+    /// <summary>Switches the computer car (The AI) on or off: key I (on only) and the F2 panel's Computer car switch (#DT-KEYS1).</summary>
+    public void SetComputerCar(bool on, string how)
+    {
+        if (theAI == null || theAI.activeSelf == on)
+            return;
+        theAI.SetActive(on);
+        GameDiagnostics.Event("Race", "Computer car switched " + (on ? "on" : "off") + " (" + how + ")", this);
+    }
+
+    void ShowLap()
+    {
+        int total = RaceManager.instance != null ? RaceManager.instance.totalLaps : 0;
+        UIManager.instance.lapCounterText.text = total > 0 ? currentLap + "/" + total : currentLap.ToString();
+    }
+
+    /// <summary>The last lap gate the car passed (the one before Next Checkpoint).</summary>
+    public int LastGate
+    {
+        get
+        {
+            int gate = nextCheckpoint - 1;
+            return gate < 0 ? RaceManager.instance.allCheckpoints.Length - 1 : gate;
+        }
     }
 
     public void ResetToTrack()
     {
-        int pointToGoTo = nextCheckpoint - 1;
-        if (pointToGoTo < 0)
-        {
-            pointToGoTo = RaceManager.instance.allCheckpoints.Length - 1;
-        }
+        PlaceAtGate(LastGate);
+        resetCounter = resetCooldown;
+    }
 
-        transform.position = RaceManager.instance.allCheckpoints[pointToGoTo].transform.position;
-        theRB.transform.position = transform.position;
+    /// <summary>(2026-12-19 #DT-RESET1) Puts the car on a lap gate, stopped and facing the road. The reset kept the
+    /// heading the car had (after a spin it faced a wall or the wrong way) and its spin.</summary>
+    public void PlaceAtGate(int gate)
+    {
+        Checkpoint[] gates = RaceManager.instance.allCheckpoints;
+        gate = Mathf.Clamp(gate, 0, gates.Length - 1);
+        Vector3 pos = gates[gate].transform.position;
+
+        // Facing the road: towards the computer cars' next checkpoint after this gate (they follow the road; the
+        // lap gates are in their list), or towards the next lap gate.
+        Vector3 ahead = Vector3.zero;
+        Checkpoint[] path = RaceManager.instance.allCheckpointsAI;
+        int onPath = path != null ? System.Array.IndexOf(path, gates[gate]) : -1;
+        if (onPath >= 0 && path.Length > 1)
+            ahead = path[(onPath + 1) % path.Length].transform.position - pos;
+        if (new Vector3(ahead.x, 0f, ahead.z).sqrMagnitude < 0.01f)
+            ahead = gates[(gate + 1) % gates.Length].transform.position - pos;
+        ahead.y = 0f;
+        Quaternion rot = ahead.sqrMagnitude > 0.01f ? Quaternion.LookRotation(ahead.normalized, Vector3.up) : transform.rotation;
+
+        if (theMesh != null)
+        {
+            theMesh.transform.localPosition = Vector3.zero;
+            theMesh.transform.localRotation = Quaternion.identity;
+        }
+        transform.SetPositionAndRotation(pos, rot);
+        theRB.position = pos;
+        theRB.rotation = rot;
         theRB.linearVelocity = Vector3.zero;
+        theRB.angularVelocity = Vector3.zero;
+        lastPosition = pos;
 
         moveInput = 0f;
         turnInputLocal = 0f;
+    }
 
-        resetCounter = resetCooldown;
+    /// <summary>(#DT-CHEATS1) Best lap back to empty.</summary>
+    public void ClearBestLap()
+    {
+        bestLapTime = 0f;
+        UIManager.instance.bestLapTimeText.text = "--:--.---";   // (#DT-TIME1) as at the start: no best lap yet
     }
 }

@@ -1,5 +1,9 @@
 ﻿// Copyright (c) 2014 Augie R. Maddox, Guavaman Enterprises. All rights reserved.
 
+#if UNITY_6000 || UNITY_6000_0_OR_NEWER || UNITY_7000 || UNITY_7000_0_OR_NEWER || UNITY_8000 || UNITY_8000_0_OR_NEWER || UNITY_9000 || UNITY_9000_0_OR_NEWER
+#define UNITY_6000_PLUS
+#endif
+
 namespace Rewired.Demos {
 
     using UnityEngine;
@@ -43,7 +47,7 @@ namespace Rewired.Demos {
                 Vector3 offset = Vector3.Scale(new Vector3(1, 0, 0), transform.right);
                 GameObject bullet = (GameObject)Instantiate(bulletPrefab, transform.position + offset, Quaternion.identity);
                 Vector3 velocity = new Vector3(bulletSpeed * transform.right.x, 0, 0);
-#if UNITY_6000_0_OR_NEWER
+#if UNITY_6000_PLUS
                 bullet.GetComponent<Rigidbody>().linearVelocity = velocity;
 #else
                 bullet.GetComponent<Rigidbody>().velocity = velocity;

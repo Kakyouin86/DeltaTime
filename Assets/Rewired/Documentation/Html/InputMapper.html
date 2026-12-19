@@ -114,6 +114,7 @@
               <li><a href="Overview.html#tested-platforms" title="Tested Platforms">Tested Platforms</a></li>
               <li><a href="Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></li>
               <li><a href="KnownIssues.html">Known Issues</a></li>
+              <li><a href="UnityInputSystem.html">Unity Input System</a></li>
               <li><a href="SpecialPlatformSupport.html" title="Special Platform Support">Special Platform Support</a></li>
 	          <li><a href="Examples.html" title="Examples">Examples</a></li>
               <li><a href="Integration.html">Integrations</a></li>
@@ -261,7 +262,7 @@ inputMapper_mouse.Start(
 <p>&nbsp;</p>
 <h3><a name="faq" id="faq"></a>Frequently Asked Questions</h3>
 <p class="question">Why is binding replacement not working?</p>
-<p>You must pass the ActionElementMap to be replaced in <a href="https://guavaman.com/projects/rewired/docs/api-reference/html/P_Rewired_InputMapper_Context_actionElementMapToReplace.htm">InputMapper.Context.actionElementMapToReplace</a> when calling <a href="https://guavaman.com/projects/rewired/docs/api-reference/html/M_Rewired_InputMapper_Start.htm">InputMapper.Start</a>. After an ActionElementMap is replaced, a new ActionElementMap is created. If you are storing a reference to the ActionElementMap and then it is replaced, the reference to the old ActionElementMap is no longer valid because itpoints to an ActionElementMap that is no longer present in the Controller Map. If you are storing a reference to the ActionElementMap, you must update your reference to the new ActionElementMap after it is replaced.</p>
+<p>You must pass the ActionElementMap to be replaced in <a href="https://guavaman.com/projects/rewired/docs/api-reference/html/P_Rewired_InputMapper_Context_actionElementMapToReplace.htm">InputMapper.Context.actionElementMapToReplace</a> when calling <a href="https://guavaman.com/projects/rewired/docs/api-reference/html/M_Rewired_InputMapper_Start.htm">InputMapper.Start</a>. After an ActionElementMap is replaced, a new ActionElementMap is created. If you are storing a reference to the ActionElementMap and then it is replaced, the reference to the old ActionElementMap is no longer valid because it points to an ActionElementMap that is no longer present in the Controller Map. If you are storing a reference to the ActionElementMap, you must update your reference to the new ActionElementMap after it is replaced.</p>
 <p>In addition, whether replacement happens automatically when a mapping conflict is found is determined by <a href="https://guavaman.com/projects/rewired/docs/api-reference/html/P_Rewired_InputMapper_Options_defaultActionWhenConflictFound.htm">InputMapper.Options.defaultActionWhenConflictFound</a>. You can also <a href="#conflicts">handle conflicts manually</a> and determine what happens to conflicting bindings.</p>
 <div class="bottom-pager clearfix">
   <a class="back-button" href="Documentation.html" title="Actions"><span class="button-img"></span>Documentation</a></div>
@@ -270,7 +271,7 @@ inputMapper_mouse.Start(
         
     </div>
   <div class="footer clearfix">
-   	<p class="left">Copyright &copy;2014-2021 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
+   	<p class="left">Copyright &copy;2014-2026 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
   	<p class="right"><a href="http://guavaman.com/projects/rewired" title="Return to Rewired Website">Return to Rewired Website</a></p>
   </div>
   <!-- end .content --></div>

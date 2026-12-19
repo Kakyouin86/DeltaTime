@@ -114,6 +114,7 @@
               <li><a href="Overview.html#tested-platforms" title="Tested Platforms">Tested Platforms</a></li>
               <li><a href="Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></li>
               <li><a href="KnownIssues.html">Known Issues</a></li>
+              <li><a href="UnityInputSystem.html">Unity Input System</a></li>
               <li><a href="SpecialPlatformSupport.html" title="Special Platform Support">Special Platform Support</a></li>
 	          <li><a href="Examples.html" title="Examples">Examples</a></li>
               <li><a href="Integration.html">Integrations</a></li>
@@ -213,12 +214,15 @@
     </ul>
     <h3><a href="#ios">iOS:</a></h3>
     <ul>
+      <li><a href="#ios-xcode-gcinputleftsidebutton-error">XCode compiler errors: &quot;Undefined symbol: _GCInputLeftSideButton&quot; and &quot;Undefined symbol: _GCInputRightSideButton&quot;</a></li>
       <li><a href="#ios-xbox-ps4-controllers">iOS 13 Xbox, PS4 Controller support</a></li>
       <li><a href="#ios-controllers-not-detected">Game controllers not detected</a></li>
     </ul>
 <h3><a href="#tvos">tvOS:</a></h3>
     <ul>
-      <li><a href="#tvos-controllers-not-detected"> Game controllers not detected</a></li>
+      
+      <li><a href="#tvos-xcode-gcinputleftsidebutton-error">XCode compiler errors: &quot;Undefined symbol: _GCInputLeftSideButton&quot; and &quot;Undefined symbol: _GCInputRightSideButton&quot;</a></li>
+      <li><a href="#tvos-controllers-not-detected">Game controllers not detected</a></li>
       <li><a href="#tvos-joystick-keyboard-keys">Joystick buttons  activate keyboard keys on tvOS</a></li>
       <li><a href="#tvos-playermouse-pointer-siri-remote">PlayerMouse software pointer does not work with Apple TV Siri Remote</a></li>
     </ul>
@@ -228,8 +232,7 @@
   <li><a href="#xbox-one-profiler">XBox One: High CPU usage in profiler</a></li>
   <li><a href="#xbox-one-controller-events-dont-work">XBox One: Controller connect/disconnect events do not work</a></li>
   <li><a href="#xbox-one-controller-on-dev-pc">XBox One: Controller appearing on console when connected to development PC</a></li>
-  </ul>
-
+</ul>
 <h3><a href="#steam">Steam:</a></h3>
     <ul>
       <li><a href="#steam">Important information about Steam</a></li>
@@ -242,7 +245,7 @@
       <li><a href="#steam-controller-appears-as-mouse-keyboard">Steam Controller is appearing as a mouse or keyboard instead of a joystick</a></li>
       <li><a href="#steam-remote-play">Steam Remote Play controller support</a></li>
       <li><a href="#steam-gamepad-appears-as-two-devices">Steam (Windows): Sony DualShock 4, generic gamepad, or other joystick doesn't work or appears as two devices</a></li>
-      <li><a href="#steam-osx-linux-duplicate-controllers">Steam (Linux/OSX): Some controllers appear as two controllers</a></li>
+      <li><a href="#steam-macos-linux-duplicate-controllers">Steam (Linux/MacOS): Some controllers appear as two controllers</a></li>
       <li><a href="#steam-non-gamepad-devices-dont-work">Steam: Flight sticks, racing wheels, and non-gamepad devices do not work</a></li>
     </ul>
     <p>&nbsp;</p>
@@ -530,6 +533,7 @@ things. All of this information is visible in the Debug Information tool:</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="exception-input-manager-entries-not-setup" id="exception-input-manager-entries-not-setup"></a>Exception: &quot;Message: Input Axis MouseAxis1 is not setup.&quot;</h3>
+<p>The following applies to the Unity Input Manager input source.</p>
 <p>Rewired was not installed properly (canceled during installation) preventing it from installing the Unity Input Manager entries necessary for supporting input on Unity fallback platforms and for getting mouse input when Native Mouse Handling is unavailable or disabled. Another possible cause is that these entries were deleted by some other asset installed after Rewired. This can happen with assets that contain an entire project. These assets will warn you before installation that they will overwrite the entire project. It can also happen if the asset contains its own Input Manager settings and overwrites the file instead of adding entries to it.</p>
 <p>The solution is to re-run the Rewired installation script by going to the menu:</p>
 <ul>
@@ -565,7 +569,7 @@ things. All of this information is visible in the Debug Information tool:</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="digital-axis-smoothing" id="android-joystick-keyboard-keys2"></a>When a keyboard key or D-Pad is pressed, GetAxis value ramps up/down slowly instead of instantly returning 1/-1</h3>
-<p>You have left the default Input Behavior Digital Axis settings. <a href="InputBehaviors.html">Please read the documentaion on Input Behaviors</a>.</p>
+<p>This is caused by the Input Behavior Digital Axis settings. <a href="InputBehaviors.html">Please read the documentaion on Input Behaviors</a>.</p>
 <p>Digital Axis Settings:<br />
   These settings allow buttons and keyboard keys to be treated like axes and return values ranging from -1 to 1 instead of just True and False as is the usual case. This allows you, for instance, to have smooth character movement when using the keyboard for movement controls. The GetAxis value of the Action can be smoothed over time based on the Digital Axis Settings (gravity and sensitivity). See <a href="RewiredEditor.html#InputBehaviors">Rewired Editor - Input Behaviors</a> for more information about each setting.</p>
 <p>The default values have been set to mimic Unity's default Gravity and Sensitivity settings.</p>
@@ -957,7 +961,15 @@ I cannot provide additional information on how to deal with MacOS file quarantin
 <h3>&nbsp;</h3>
 <h2><a name="ios" id="ios"></a>iOS</h2>
 <p>&nbsp;</p>
+<h3><a name="ios-xcode-gcinputleftsidebutton-error" id="ios-xcode-gcinputleftsidebutton-error"></a>XCode compiler errors: &quot;Undefined symbol: _GCInputLeftSideButton&quot; and &quot;Undefined symbol: _GCInputRightSideButton&quot;</h3>
+<p>This is caused by compiling with an old version of XCode that has an outdated version of the Game Controller Framework library. Update XCode to 26.5+.</p>
+<p>Rewired 1.1.64.0 added native static libraries to support native input on this platform.</p>
+<p>If you are not using the Native primary input source on this platform (Rewired -&gt; Settings -&gt; iOS), you can delete the static libraries in Rewired/Internal/Libraries/Runtime/Native/iOS to be able to compile with an older version of XCode.</p>
+<p>&nbsp;</p>
+<hr />
+<p>&nbsp;</p>
 <h3><a name="ios-xbox-ps4-controllers" id="ios-xbox-ps4-controllers"></a>iOS 13 Xbox, PS4 Controller Support</h3>
+<p><strong>Update: This only applies to versions of Rewired prior to 1.1.60.0. These controllers are now exposed as their recognized types as of Rewired 1.1.60.0.</strong></p>
 <p>Apple will be adding support to iOS 13  for Xbox and Playstation 4 controllers.</p>
 <ol>
   <li>These controllers DO work already with no changes in Rewired.</li>
@@ -970,12 +982,17 @@ I cannot provide additional information on how to deal with MacOS file quarantin
 </ol>
 <p><strong>To determine device type to display device-specific glyphs:</strong></p>
 <p>Controller.name will return the following for these devices:<br />
-  Xbox One:  &quot;Xbox Wireless Controller&quot;<br />
-  DualShock 4: 
-  &quot;DUALSHOCK 4 Wireless Controller&quot;</p>
+  Microsoft Xbox One:  &quot;Xbox Wireless Controller&quot;<br />
+  Sony DualShock 4: 
+  &quot;DUALSHOCK 4 Wireless Controller&quot;<br />
+  Sony DualSense: &quot;DualSense Wireless Controller&quot;<br />
+  Nintendo Switch Joy-Con (L): &quot;Joy-Con (L)&quot;<br />
+Nintendo Switch  Joy-Con (R): &quot;Joy-Con (R)&quot;<br />
+Nintendo Switch  Joy-Con (L/R): &quot;Joy-Con (L/R)&quot;<br />
+Nintendo Switch Pro Controller: &quot;Pro Controller&quot;</p>
 <p>Use that to display different graphics for the elements on the MFI controller.</p>
 <p><strong>IMPORTANT:</strong><br />
-  This behavior may change in a future version of Rewired to load different controller definitions for Xbox and PlayStation controllers requiring you to change the way glyphs are implemented.</p>
+  This behavior may change in a future version of Rewired to load different controller definitions for Xbox and PlayStation controllers requiring you to change the way glyphs are implemented. (Update: This is no longer required as of Rewired 1.1.60.0.)</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="ios-controllers-not-detected" id="ios-controllers-not-detected"></a>Game controllers not detected</h3>
@@ -986,6 +1003,13 @@ I cannot provide additional information on how to deal with MacOS file quarantin
 <hr />
 <p>&nbsp;</p>
 <h2><a name="tvos" id="tvos"></a>tvOS</h2>
+<p>&nbsp;</p>
+<h3><a name="tvos-xcode-gcinputleftsidebutton-error" id="tvos-xcode-gcinputleftsidebutton-error"></a>XCode compiler errors: &quot;Undefined symbol: _GCInputLeftSideButton&quot; and &quot;Undefined symbol: _GCInputRightSideButton&quot;</h3>
+<p>This is caused by compiling with an old version of XCode that has an outdated version of the Game Controller Framework library. Update XCode to 26.5+.</p>
+<p>Rewired 1.1.64.0 added native static libraries to support native input on this platform.</p>
+<p>If you are not using the Native primary input source on this platform (Rewired -&gt; Settings -&gt; tvOS), you can delete the static libraries in Rewired/Internal/Libraries/Runtime/Native/tvOS to be able to compile with an older version of XCode.</p>
+<p>&nbsp;</p>
+<hr />
 <p></p>
 <h3><a name="tvos-controllers-not-detected" id="tvos-controllers-not-detected"></a>Game controllers not detected</h3>
 <p>In Unity versions 5.3.0+, game controllers no longer work in Unity because the XCode project Unity builds does not automatically reference the required GameController framework.</p>
@@ -1101,7 +1125,7 @@ I cannot provide additional information on how to deal with MacOS file quarantin
   </ul>
 <p>Note: When using XInput devices with XInput enabled and Use Windows Gaming Input disabled, Windows is limited to a maximum of 4 devices. This is a limitation of XInput, not Rewired. <a href="KnownIssues.html#more-than-4-xbox-controllers">See this for information on supporting more than 4 XInput devices</a>.</p>
 <p><a href="#steam-windows-steam-controller-unity-editor">See this for important information on using the Steam Controller and Steam-configured devices in the Unity Editor on Windows</a>.</p>
-<p><strong>OSX<br />
+<p><strong>MacOS<br />
 </strong>It is recommended that you leave the input source set to Native for the best device support. The Steam Controller will use the Steam Controller profile and must be mapped using the <a href="ControllerTemplates.html#gamepad-template">Gamepad Template</a>.</p>
 <p><strong>Linux</strong><br />
   It is recommended that you leave the input source set to Native for the best device support.  The Steam Controller will use the Steam Controller profile and must be mapped using the <a href="ControllerTemplates.html#gamepad-template">Gamepad Template</a>.</p>
@@ -1212,7 +1236,7 @@ I cannot provide additional information on how to deal with MacOS file quarantin
 <p><strong>Windows<br />
 </strong>Steam Remote Play exposes virtual controllers to the application for all supported remote controllers. Rewired will see these controllers as Steam Controllers when using Raw Input or Direct Input, as XInput controllers when using XInput, and as various different controllers when using Windows Gaming Input (WGI will identify some specific controllers individually such as DS4, Dual Sense, Nintendo Switch Controllers, Xbox 360, and Xbox One. Others will be identified as Steam Controller). Note: When using XInput devices with XInput enabled and Use Windows Gaming Input disabled, Windows is limited to a maximum of 4 devices. This is a limitation of XInput, not Rewired. <a href="KnownIssues.html#more-than-4-xbox-controllers">See this for information on supporting more than 4 XInput devices</a>.</p>
 <p><a href="#steam-windows-steam-controller-unity-editor">See this for important information on using the Steam Controller and Steam-configured devices in the Unity Editor on Windows</a>.</p>
-<p><strong>OSX<br />
+<p><strong>MacOS<br />
 </strong>It is recommended that you leave the input source set to Native for the best device support. </p>
 <p><strong>Linux</strong><br />
   It is recommended that you leave the input source set to Native for the best device support. </p>
@@ -1228,16 +1252,16 @@ I cannot provide additional information on how to deal with MacOS file quarantin
 <hr />
 <h3><a name="steam-gamepad-appears-as-two-devices" id="steam-gamepad-appears-as-two-devices"></a>Steam (Windows): Sony DualShock 4, generic gamepad, or other joystick doesn't work or appears as two devices</h3>
 <p>NOTE: The duplicate device issue should not occur anymore as special handling has been added to Rewired to read Steam's environment variables in order to hide devices that are Steam-configured.</p>
-<p><a href="#steam-osx-linux-duplicate-controllers">See this for duplicate controllers on OSX/Linux.</a></p>
+<p><a href="#steam-macos-linux-duplicate-controllers">See this for duplicate controllers on MacOS/Linux.</a></p>
 <p>This can happen if the user has enabled PS4 Configuration Support  or Generic Gamepad Configuration Support in Steam Big Picture mode under Settings -&gt; Controller or in the main Steam interface in the menu Steam -&gt; Settings -&gt; Controller -&gt; General Controller Settings. Disable PS4, Xbox, and Generic Gamepad Configuration Support to prevent Steam from modifying controller layouts or creating emulated XInput devices for these devices.</p>
 <p><img src="files/images/troubleshooting_steam-big-picture-controller-config.png" alt="Steam Big Picture controller configuration support" /></p>
 <p>Some devices may not work at all when Generic Gamepad Configuration Support is enabled in Steam. This option causes Steam to try to create an virtual device for the attached controller. Note that this setting applies to <strong>ALL</strong> controllers including flight sticks, etc.,  attached to the system, not just gamepads. This setting frequently makes controllers simply non-functional because Steam is unable to create a working virtual device for it but it still blocks Raw/Direct Input from seeing the device. The result is Rewired sees a dead virtual device and the user gets no input.</p>
 <p>The above setting is up to the end-user to set properly in their own Steam configuration. The Steam developer back-end also has a setting entitled &quot;Opt Controllers into Steam Input&quot; which is a duplicate of the above settings, but overrides the end-user's settings for each option if enabled. Note that while this option overrides the end-user's settings if the setting is enabled forcing the option to be enabled even if the end-user disables it, it cannot override in the negative meaning if the end-user has the option enabled in their control panel, the developer setting cannot disable it. See <a href="#steam-configured-controllers-recommendations">Should I opt in to Steam Controller Configuration</a> for important information.</p>
 <p>&nbsp;</p>
 <hr />
-<h3><a name="steam-osx-linux-duplicate-controllers" id="steam-osx-linux-duplicate-controllers"></a>Steam (OSX/Linux): Some controllers appear as two controllers</h3>
+<h3><a name="steam-osx-linux-duplicate-controllers" id="steam-osx-linux-duplicate-controllers"></a><a name="steam-macos-linux-duplicate-controllers" id="steam-macos-linux-duplicate-controllers"></a>Steam (MacOS/Linux): Some controllers appear as two controllers</h3>
 <p>NOTE: This issue should not occur anymore as special handling has been added to Rewired to read Steam's environment variables in order to hide devices that are Steam-configured.</p>
-<p>Prior to Rewired 1.1.8.0, some controllers  may appear as two controllers on OSX and Linux when using Steam.  This is due to the fact that Steam creates an additional device for each controller that it recognizes and is allowed to configure. This includes Xbox controllers, Sony DualShock 4, and potentially all gamepads depending on the user's settings in Steam for controller configuration and the game's default Steam developer back-end settings for the Steam Configurator for 3rd party controllers. If a controller is allowed to be configured by Steam, it will create a new device emulating an Xbox controller. Steam does not hide or disable the original controller so Rewired sees both controllers and both will provide input. It is possible to prevent Steam from creating the emulated Xbox controller by disabling Xbox, PS4, and Generic Gamepad Configuration Support in the Steam developer back-end. However, if the user has enabled Steam controller configuration in their local settings, the developer back-end default settings cannot disable it.</p>
+<p>Prior to Rewired 1.1.8.0, some controllers  may appear as two controllers on MacOS and Linux when using Steam.  This is due to the fact that Steam creates an additional device for each controller that it recognizes and is allowed to configure. This includes Xbox controllers, Sony DualShock 4, and potentially all gamepads depending on the user's settings in Steam for controller configuration and the game's default Steam developer back-end settings for the Steam Configurator for 3rd party controllers. If a controller is allowed to be configured by Steam, it will create a new device emulating an Xbox controller. Steam does not hide or disable the original controller so Rewired sees both controllers and both will provide input. It is possible to prevent Steam from creating the emulated Xbox controller by disabling Xbox, PS4, and Generic Gamepad Configuration Support in the Steam developer back-end. However, if the user has enabled Steam controller configuration in their local settings, the developer back-end default settings cannot disable it.</p>
 <p>These duplicate devices are automatically filtered out in Rewired 1.1.8.0+. Specifically, the HID device is filtered out and the emulated Steam Controller device is used instead.</p>
 <p>&nbsp;</p>
 <hr />
@@ -1257,7 +1281,7 @@ I cannot provide additional information on how to deal with MacOS file quarantin
         
     </div>
   <div class="footer clearfix">
-   	<p class="left">Copyright &copy;2014-2021 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
+   	<p class="left">Copyright &copy;2014-2026 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
   	<p class="right"><a href="http://guavaman.com/projects/rewired" title="Return to Rewired Website">Return to Rewired Website</a></p>
   </div>
   <!-- end .content --></div>

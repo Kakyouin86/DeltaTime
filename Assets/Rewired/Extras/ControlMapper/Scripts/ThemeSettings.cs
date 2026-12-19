@@ -1,8 +1,8 @@
-﻿// Copyright (c) 2015 Augie R. Maddox, Guavaman Enterprises. All rights reserved.
+// Copyright (c) 2015 Augie R. Maddox, Guavaman Enterprises. All rights reserved.
 
 #define REWIRED_CONTROL_MAPPER_USE_TMPRO
 
-#if UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER
+#if UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER || UNITY_7000 || UNITY_7000_0_OR_NEWER || UNITY_8000 || UNITY_8000_0_OR_NEWER || UNITY_9000 || UNITY_9000_0_OR_NEWER
 #define UNITY_2020_PLUS
 #endif
 
@@ -63,6 +63,8 @@ namespace Rewired.UI.ControlMapper {
         private ImageSettings _calibrationCalibratedZeroMarker;
         [SerializeField]
         private ImageSettings _calibrationDeadzone;
+        [SerializeField]
+        private ImageSettings _calibrationUpperDeadzone;
         [SerializeField]
         private TextSettings _textSettings;
         [SerializeField]
@@ -161,6 +163,9 @@ namespace Rewired.UI.ControlMapper {
                     break;
                 case "calibrationDeadzone":
                     if (_calibrationDeadzone != null) _calibrationDeadzone.CopyTo(item);
+                    break;
+                case "calibrationUpperDeadzone":
+                    if (_calibrationUpperDeadzone != null) _calibrationUpperDeadzone.CopyTo(item);
                     break;
                 case "invertToggle":
                     if (_invertToggle != null) _invertToggle.CopyTo(item);

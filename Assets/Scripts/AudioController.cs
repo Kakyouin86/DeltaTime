@@ -1,8 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Play / Pause / Stop / Restart / Set Volume helpers for one AudioSource. In Stage 01 it is on each of the six
+/// "Music - ..." objects; AudioControllerEditor adds Play, Pause, Stop and Restart buttons to its Inspector, so a
+/// track can be heard from the editor. No game script calls it (MusicSwitcher plays the music in the race).
+/// </summary>
 public class AudioController : MonoBehaviour
 {
+    [Tooltip("The AudioSource the methods and Inspector buttons control. At Start it is replaced by the AudioSource on this object (empty if there is none).")]
     public AudioSource audioSource;
 
     void Start()

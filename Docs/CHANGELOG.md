@@ -1,0 +1,57 @@
+# Changelog
+
+Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-19.md](Revision-DeltaTime-2026-12-19.md). Rollback tag: `pre-revision-2026-12-19` (local).
+
+## 2026-12-19
+
+- #DT-UNITY63 Unity 6000.3.29f1 (was 6000.2.9f1); packages updated; physics values unchanged (checked).
+- #DT-SCENES1 Scenes `00 - Osaka Studios`, `01 - Stage 01`.
+- #OSAKA-SKIP3 Logo: one load only, no double fade, the cheat key never skips it, skip mode in the settings.
+- #OSAKA-INTRO2 Logo: half-second fade on skip, the intro sound fades with it, logo 1920x1080 with aspect kept, canvas Expand, logo picture 4096.
+- #DT-SETTINGS1 Tools > DeltaTime Settings (cheat panel, key, screen shape, logo skip) with Restore Defaults and QA cheat rows.
+- #DT-CHEATS1 F2 cheat panel: Reset car, Next gate, Clear best lap, speed x0.25-x6, Hide UI, Go to scene.
+- #DT-AIKEY1 Key I still turns on the computer car (kept, it is on the itch.io page); the computer car follows its road points.
+- #DT-SCREEN1 Always a 16:9 picture (black bars on other shapes); HUD canvas on Expand.
+- #DT-WEB1 Default screen 1920x1080, Run In Background on, single instance, app id, web 960x540, Itch Embed template, Gzip with fallback; builds named DeltaTime.
+- #DT-GATES1 The computer cars' checkpoints no longer count as the first lap gate (R no longer jumps ahead).
+- #DT-RESET1 R puts the car facing the road, stopped.
+- #DT-FALL1 A car that falls off the map comes back by itself.
+- #DT-PAUSE1 The car does nothing while paused.
+- #DT-MUSICVOL1 The music volume is kept on track changes; no stuck fade in the pause.
+- #DT-RIVALS1 Position and rubber band only with rivals switched on.
+- #DT-AWAKE1 Lap counter set in Start.
+- #DT-MKT1 Marketing/ in this repo (itch.io page, covers, YouTube texts, Mac fix), copied from the all-games backup.
+- #DT-TOOLS1 / #DT-DIAG1 Diagnostics (on), Build: All Platforms, Restore Defaults, screen shape, web template; second pass: the checkers, the tool windows, the audit scripts (and the 2D Sprite package they need).
+- #DT-CHECKER1 Each car's checkpoint trigger tells its own car (the computer car no longer counts the player's laps).
+- #DT-AILAP1 The computer car no longer resets the lap counter.
+- #DT-UISFX3 Confirm Sound picker (Arcade Pulse), Hover default Soft Tick; the unused menu sounds in Not Used.
+- #DT-PAUSE5 Gamepad: Menu / Options pauses; the computer car moved to Y / Triangle (Rewired maps, controls list, itch page). Replaces #DT-PAUSE3 (same day).
+- #DT-CLOSE1 Closing: fonts and Not Used checked, itch.io description and v3.0 devlog draft (repo and backup).
+- #DT-LAP2 No clock until the car crosses the start line (lap 1 the same length as the others).
+- #DT-PAUSE4 The pause silences the engine and the game sounds (music and menu sounds go on).
+- #DT-MUSIC3 Track name shows during the pause.
+- #DT-UISFX2 Hyper Drive is the win sound (others Not Used); five hover sounds to pick in Settings; Preview rows under their lists.
+- #DT-WIN2 Engines really fade out at the finish; five win sounds to pick in Settings (Preview button).
+- #DT-UISFX1 Menu sounds: hover, confirm, back on every button and slider.
+- #DT-VER3 Version 3.0.
+- #DT-PAUSE2 Pause: PAUSED no longer over RESUME, darker, drawn over GO!; CONTROLS with the gamepad.
+- #DT-WIN1 Race end: win fanfare; the engines fade out.
+- #DT-MUSIC2 Restart always plays another song.
+- #DT-TIME1 Times shown 00:00.000 (no m / s); best lap --:--.--- until there is one.
+- #DT-SOUND2 Pause: Music and SFX sliders (SFX through the mixer), remembered.
+- #DT-KEYS2 Pause: CONTROLS shows the keys.
+- #DT-CAMNAME1 F2: the Camera button says the camera in use (Follow / Top Down).
+- #DT-AI3 Computer car: Easy / Normal / Hard (settings, pause, F2) and three rays that steer it away from walls.
+- #DT-BAKE1 Values the scripts set at Start saved in the scene (checkpoint numbers, cars, Rigidbodies, music sources).
+- #DT-V1RB1 The computer car's sphere leaves the car at start, as the code meant (its driving may feel different).
+- #DT-FONTS1 The 112 shared fonts, all Not Used (the HUD uses TextMesh Pro's LiberationSans).
+- #DT-NOTUSED1 Unused zips, logos and the template Readme renamed (Not Used) (nothing deleted).
+- #DT-TIPS1 Tooltips on every field and summaries on every class of the game's scripts.
+- #DT-REWIRED1 Rewired 1.1.59.1 to 1.1.65.4.
+- #DT-HOVER1 Pause and results: one highlighted button at a time (the mouse selects the button it points at).
+- #DT-FONT1 "GO", "PAUSED", "Next Track Unlocked": the missing font replaced by LiberationSans SDF (same look).
+- #DT-KEYS1 F2 and Settings: Game keys (Computer car on/off, Camera, Next song, Volume - / +).
+- #DT-AI2 Computer car: slows down before sharp corners, never circles a road point, back on the road when stuck 3 s or fallen.
+- #DT-AIORDER1 Computer car: road points 04 and 05 were swapped (it turned back between them).
+- #DT-PKG1 Package updates shown by the Package Manager: Cinemachine 3.1.8, Input System 1.20.2, Visual Studio Editor 2.0.30, Version Control 2.15.0, AI Navigation 2.0.17, Rider 3.1.3 (ProBuilder, Timeline, Visual Scripting already the newest for Unity 6.3).
+- #DT-RACEEND1 The race ends after 3 laps (HUD 1/3): results with the total time and best lap, Restart and Exit; the pause screen has its buttons again (Resume, Restart, Exit; they were a missing prefab).

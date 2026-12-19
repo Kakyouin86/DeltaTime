@@ -114,6 +114,7 @@
               <li><a href="Overview.html#tested-platforms" title="Tested Platforms">Tested Platforms</a></li>
               <li><a href="Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></li>
               <li><a href="KnownIssues.html">Known Issues</a></li>
+              <li><a href="UnityInputSystem.html">Unity Input System</a></li>
               <li><a href="SpecialPlatformSupport.html" title="Special Platform Support">Special Platform Support</a></li>
 	          <li><a href="Examples.html" title="Examples">Examples</a></li>
               <li><a href="Integration.html">Integrations</a></li>
@@ -140,7 +141,7 @@
     	<div class="main-body">
 	        <div class="logo"><a href="http://guavaman.com/projects/rewired" title="Rewired"><img src="files/images/rewired-logo.png" width="173" height="139" alt="Rewired" /></a></div>
                      
-            <h1>
+          <h1>
             <!-- InstanceBeginEditable name="PageHeader" -->Known Issues
       <!-- InstanceEndEditable -->
             </h1>
@@ -201,10 +202,9 @@
       <li><a href="#macos-game-controller-framework">MacOS: Game Controller Framework</a>
         <ul>
           <li><a href="#macos-gccontroller-vibration-connection-bug">MacOS, Game Controller Framework: Controller vibration stops working on some controllers when another controller is connected or disconnected</a></li>
-          <li><a href="#macos-gccontroller-sony-controller-problems">MacOS, Game Controller Framework: Sony Dual Shock 4 and Dual Sense controller issues</a></li>
-    </ul>
+          <li><a href="#macos-gccontroller-sony-controller-problems">MacOS, Game Controller Framework: Sony Dual Shock 4 and Dual Sense controller issues</a></li></ul>
       </li>
-      </ul>
+    </ul>
     <h3><a href="#linux">Linux:</a></h3>
     <ul>
       
@@ -214,6 +214,7 @@
     </ul>
 <h3><a href="#unity-editor">Unity Editor (all platforms):</a></h3>
 <ul>
+  <li><a href="#serialized-reference-type-mismatch-errors-install">Serialized reference type mismatch errors when installing optional packages on initial install</a></li>
   <li><a href="#editor-recompile-after-finished-playing">Rewired stops working when changing scripts in Play mode with &quot;Recompile After Finished Playing&quot; option</a></li>
   <li><a href="#control-mapper-compiler-error-unity-2019-1-5f1">Compiler error in Unity 2019.1.5f1 when Control Mapper installed</a></li>
   <li><a href="#assembly-errors-2019-2">Assembly errors in projects upgraded to Unity 2019.2</a></li>
@@ -232,49 +233,62 @@
       <li><a href="#android-unity-joystick-bugs-v5_5">Joysticks do not send connect/disconnect events, multiple joysticks appear when the same joystick is unplugged and re-plugged</a></li>
       <li><a href="#android-il2cpp-ndk-compiler-bug">IL2CPP: Editor crashes or takes a very long time to compile or stalls forever</a></li>
       </ul>
-    <h3><a href="#ios-tvos">iOS/tvOS:</a></h3>
+    <h3><a href="#ios-tvos-visionos">iOS / tvOS / VisionOS:</a></h3>
     <ul>
-      <li><a href="#ios-tvos-pause-menu-dont-work">Gamepad Pause button and Siri Remote Menu button don't work</a></li>
-      <li><a href="#ios-tvos-13-gamepad-left-stick-x-not-working">iOS/tvOS 13: Gamepad left stick X doesn't work</a></li>
+      <li><a href="#ios-tvos-pause-menu-dont-work">Unity Input Manager: Gamepad Pause button and Siri Remote Menu button don't work</a></li>
+      <li><a href="#ios-tvos-13-gamepad-left-stick-x-not-working">iOS / tvOS 13, Unity Input Manager: Gamepad left stick X doesn't work</a></li>
+      <li>
+        <a href="#apple-game-controller-controller-vibration-stops-working">Controller vibration stops working sometimes</a></li>
+      <li><a href="#apple-game-controller-haptics-errors-on-controller-disconnect">Haptics engine errors and warnings appear in logs after disconnecting a controller that supports vibration</a></li>
     </ul>
-<h3><a href="xbox-one">Xbox One:</a></h3>
+<h3><a href="#xbox-one">Xbox One (XDK):</a></h3>
     <ul>
       <li><a href="#xbox-one-controller-connections-error">Controller connections and disconnections do not work</a></li>
     </ul>
 <h3><a href="#sdl2">SDL2:</a></h3>
     <ul>
-      <li><a href="#sdl2-osx-editor-haptic-feedback-not-supported">OSX - Editor does not support haptic feedback</a></li>
-      <li><a href="#sdl2-osx-xbox-360-controller-no-vibration">OSX - Xbox 360 Controller does not support vibration</a></li>
-      <li><a href="#sdl2-windows-xbox-360-vibration-motors">Windows - XBox 360 Controller does not allow independent control of vibration motors</a></li>
+      <li><a href="#sdl2-macos-editor-haptic-feedback-not-supported">MacOS: Editor does not support haptic feedback</a></li>
+      <li><a href="#sdl2-macos-xbox-360-controller-no-vibration">MacOS: Xbox 360 Controller does not support vibration</a></li>
+      <li><a href="#sdl2-windows-bluetooth-controllers-remain-after-disconnect">Windows: Bluetooth controllers appear even after being disconnected</a></li>
+      <li><a href="#sdl2-xbox-controller-trigger-vibration-and-vibration-mutually-exclusive">Windows: Xbox Series S/X controller trigger vibration and normal vibration can't be played simultaneously</a></li>
+      <li><a href="#sdl2-xbox-controller-share-not-working">Windows: Xbox Series S/X controller Share button doesn't work</a></li>
+      <li><a href="#sdl2-ds4-dualsense-vibration-not-working-bluetooth">Windows: Vibration doesn't work on Sony DualShock 4 and DualSense via Bluetooth</a></li>
+      </ul>
+    <h3><a href="#unity-input-system">Unity Input System:</a></h3>
+    <ul>
+      <li><a href="UnityInputSystem.html#known-issues">All known issues</a></li>
     </ul>
     <h3><a href="#steam">Steam:</a></h3>
     <ul>
+      <li><a href="#steam-windows-gaming-input-controller-connection">Windows - Windows Gaming Input controller connection and disconnection is not detected</a></li>
       <li><a href="#steam-windows-tab-shift-keys-stuck-overlay">Windows - Tab and Shift keys get stuck on after opening Steam overlay using the keyboard</a></li>
     </ul>
 <hr />
 <p>&nbsp;</p>
 <h2><a name="general" id="general"></a>General:</h2>
 <h3><a name="not-compatible-unity-new-input-system" id="not-compatible-unity-new-input-system"></a>Compatibility with Unity's &quot;new&quot; input system</h3>
-<p><strong>Update:</strong> As of Unity 2021.2.0f1, Rewired can now work alongside Unity's new input system on Windows. If you need to use both Rewired and Unity's new input system simultaneously, update to Unity 2021.2.0f1+. To use both together, use the following setting:</p>
+<p><strong>Update:</strong> As of Rewired 1.1.63.0, Rewired can now utilize Unity Input System as an input source on many platforms in Unity 2021.2.0f1+. Rewired can function with or without the legacy Input Manager system enabled in the Unity Player settings.  <a href="UnityInputSystem.html">See the Unity Input System documentation for more information</a>.</p>
+<p><strong>Update (before Rewired 1.1.63.0):</strong> As of Unity 2021.2.0f1, Rewired can now work alongside Unity's new input system on Windows. If you need to use both Rewired and Unity's new input system simultaneously, update to Unity 2021.2.0f1+. To use both together, use the following setting:</p>
 <p>Player Settings -&gt; Active Input Handling -&gt; Both</p>
 <p>Note: The only platform with known issues running both systems together was Windows Standalone. If other incompatibilites exist on other platforms, they are currently unknown and untested.</p>
-<p><strong>For versions prior to 2021.2.0f1:</strong></p>
+<p><strong>For Unity versions prior to 2021.2.0f1:</strong></p>
 <p>Rewired is not compatible with Unity's new input system. If you enable the new input system by setting this value to &quot;Input System&quot; or &quot;Both&quot;, Rewired and/or Unity's input system may not function at all or parts of each system may not function correctly. While some platforms may work, others may not.</p>
 <p>The only setting supported by Rewired is:<br />
   Player Settings -&gt; Active Input Handling -&gt; Input Manager</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="unity-physical-keys" id="unity-physical-keys"></a>Unity Physical Keys setting</h3>
+<p><strong>Update:</strong> As of Rewired 1.1.63.0, in Unity 2021.2+ Rewired can now use Unity Input System as a source of input. Also, physical key support was added to the Windows Standalone native keyboard handling. Unity Input System only supports physical keys mode, so if using Unity Input System for keyboard input on any platform, Use Physical Keys should be enabled.</p>
+<p>The following applies if using Unity Input Manager for keyboard input on any build target:</p>
 <p>Unity added the Physical Key option in Unity 2021.2 and made it enabled by default in 2022.0.<br />
   <a href="https://docs.unity.cn/Manual/class-InputManager.html" target="_blank" rel="nofollow">https://docs.unity.cn/Manual/class-InputManager.html</a></p>
 <p>If enabled, keyboard keys will map to their physical location on a US 101-key keyboard regardless of the keyboard layout being used (AZERTY for exampe). This is useful for making a locale-independent input layout. Example: WASD to move.</p>
 <p>The problem is, if enabled, the KeyCode returned for a key will match the US 101-key layout, and glyphs and help text will display incorrect information to the user. For example, the A key on a AZERTY keyboard is located where the Q key is on a US 101-key keyboard, and the KeyCode returned for the A key will be KeyCode.Q. Unity added the Physical Keys setting but neglected to add a function which would get the key label for the key code. This makes it impossible to display accurate help text or glpys to the user if this option is enabled. This affects anything that might need to display a key name including Control Mapper.</p>
 <p>Because of the above issue, it is recommended to disable Physical Keys in the Unity Input Manager settings. A toggle box has been added to the <a href="RewiredEditor.html#Settings">Rewired Input Manager -&gt; Settings</a> page for easy access to this setting (Unity 2021.2+).</p>
-<p>If you choose to use Physical Keys, native keyboard handling will be automatically disabled on all platforms that support it because it does not support Physical Key mapping and Unity fallback keyboard handling will be used instead, allowing you to use Physical Key mapping.</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="keyboard-key-names-incorrect" id="keyboard-key-names-incorrect"></a>Keyboard key names are incorrect on non-US 101-key keyboards</h3>
-<p>This happens when the Unity &quot;Physical Keys&quot; option is enabled and cannot be fixed. <a href="#unity-physical-keys">See this for more information</a>.</p>
+<p>This happens when the Unity &quot;Physical Keys&quot; option is enabled when using Unity Input Manager for keyboard handling and cannot be fixed.  Use Unity Input System instead. <a href="#unity-physical-keys">See this for more information</a>.</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="windows-standalone-il2cpp-vs2019-hang" id="windows-standalone-il2cpp-vs2019-hang"></a>All platforms compiled with IL2CPP on Windows: Builds never finish, build fails with errors, builds crash, built exe hangs at launch, or builds throw exceptions about duplicate Actions</h3>
@@ -423,9 +437,9 @@ On Windows, another easier way to disable the optimizer is to add an   environme
   <li>You lose universal XInput controller support because   each XInput controller now must be specifically recognized and mapped. Any unrecognized XInput devices will be treated as Unknown Controllers.</li>
   <li>Vibration is not supported.</li>
 </ol>
-<p><strong>OSX Standalone</strong><br />
+<p><strong>MacOS Standalone</strong><br />
   NOTE: This information is outdated. Modern Xbox controllers connected via Bluetooth do not need a driver to be installed. Old Xbox 360 Controllers may, but if using Game Controller Framework, no drivers need to be installed.</p>
-<p>XBox 360 controllers on OSX require <a href="https://github.com/360Controller/360Controller/releases" target="_blank"> this XBox 360 driver</a>. This driver also imposes the 4-device limit just like XInput. It is currently not possible to use more than 4 XInput devices simultaneously on OSX. Again, you can mix and match non-XInput controllers to achieve a total count greater than 4. Because the driver is required for the controller to be detected, there is no way to disable the use of this driver and get around this issue.</p>
+<p>XBox 360 controllers on MacOS require <a href="https://github.com/360Controller/360Controller/releases" target="_blank"> this XBox 360 driver</a>. This driver also imposes the 4-device limit just like XInput. It is currently not possible to use more than 4 XInput devices simultaneously on MacOS. Again, you can mix and match non-XInput controllers to achieve a total count greater than 4. Because the driver is required for the controller to be detected, there is no way to disable the use of this driver and get around this issue.</p>
 <p>&nbsp;</p>
 <hr />
 <h3><a name="windows-xinput-xbox-one-bluetooth-vibration-disconnect-lag" id="windows-xinput-xbox-one-bluetooth-vibration-disconnect-lag"></a>Windows Standalone (Use XInput enabled): Wireless Bluetooth Xbox One Controllers cause frame rate drop when disconnected during vibration</h3>
@@ -549,8 +563,8 @@ On Windows, another easier way to disable the optimizer is to add an   environme
 <p>&nbsp;</p>
 <hr />
 <h3><a name="windows-stuck-button-right-click-window-title-bar" id="windows-stuck-button-right-click-window-title-bar"></a>Windows Standalone: Keyboard and mouse keys get stuck on when holding a key, right-clicking on the window's title bar, and then releasing the key</h3>
-<p>This  bug affects the Unity Editor and builds running in windowed mode on Windows, OSX, and (possibly) Linux.</p>
-<p>This is due to a bug in UnityEngine.Input which is used as the source of keyboard input on most platforms at the present time. Mouse buttons will also get stuck on in this same scenario of UnityEngine.Input is being used as the mouse input source (OSX, Linux, or if Native Mouse Handling is disabled on Windows.)</p>
+<p>This  bug affects the Unity Editor and builds running in windowed mode on Windows, MacOS, and (possibly) Linux.</p>
+<p>This is due to a bug in UnityEngine.Input which is used as the source of keyboard input on most platforms at the present time. Mouse buttons will also get stuck on in this same scenario of UnityEngine.Input is being used as the mouse input source (MacOS, Linux, or if Native Mouse Handling is disabled on Windows.)</p>
 <p>On Windows, enabling <a href="RewiredEditor.html#Settings">Native Keyboard Handling</a> will eliminate this issue. Unfortunately, for other platforms, there is no workaround possible for this issue at this time. The bug has been reported to Unity.</p>
 <p>&nbsp;</p>
 <hr />
@@ -670,8 +684,8 @@ Catastrophic failure while running rrw: Mono.Cecil.AssemblyResolutionException: 
 <h3><a name="osx-net46-initialization-exception" id="osx-net46-initialization-exception"></a><a name="macos-net46-initialization-exception" id="macos-net46-initialization-exception"></a>MacOS, .NET 4.6 experimental backend: Throws exception on initialization  in Unity 2017.1 - 2017.3</h3>
 <p><strong>Update:</strong> The Unity bug was fixed in Unity 2017.4.1f1. Any version of Unity after that should work correctly.</p>
 <p><strong>Solution:</strong> Update to Unity 2017.4.1f1+.</p>
-<p>As of Unity 2017.2.0f3, when the .NET 4.6 experimental backend is enabled in OSX, an exception will be thrown on initialization causing Rewired to not function. This exception is due to a bug in the .NET 4.6 experimental backend that prevents all P/Invoke calls from functioning, always throwing a DllNotFoundException. The exact same call works using the .NET 3.5 backend while the 4.6 backend fails. This bug has been reported to Unity.</p>
-<p>Due to the severity of this bug, until Unity fixes it, it is impossible for Rewired to use native input on OSX with the .NET 4.6 backend enabled. The only workaround is to disable native input by setting the Primary Input Source for the  platform to Unity in the Rewired Input Manager -&gt; Settings -&gt; OSX page. By doing this, you will lose access to all the special features and benefits native input provides.</p>
+<p>As of Unity 2017.2.0f3, when the .NET 4.6 experimental backend is enabled in MacOS, an exception will be thrown on initialization causing Rewired to not function. This exception is due to a bug in the .NET 4.6 experimental backend that prevents all P/Invoke calls from functioning, always throwing a DllNotFoundException. The exact same call works using the .NET 3.5 backend while the 4.6 backend fails. This bug has been reported to Unity.</p>
+<p>Due to the severity of this bug, until Unity fixes it, it is impossible for Rewired to use native input on MacOS with the .NET 4.6 backend enabled. The only workaround is to disable native input by setting the Primary Input Source for the  platform to Unity in the Rewired Input Manager -&gt; Settings -&gt; MacOS page. By doing this, you will lose access to all the special features and benefits native input provides.</p>
 <p><strong>Q: But it used to work before updating Rewired to 1.1.3.0+:</strong></p>
 <p>It actually did have the same issue, but you just 
   couldn’t see it because Rewired was never actually running in native mode when 
@@ -684,7 +698,7 @@ Catastrophic failure while running rrw: Mono.Cecil.AssemblyResolutionException: 
 <p><em>Beta versions and experimental features of Unity are not supported by Rewired.</em></p>
 <p>&nbsp;</p>
 <hr />
-<h2><a name="osx-game-controller-framework" id="osx-game-controller-framework"></a>MacOS: Game Controller Framework</h2>
+<h2><a name="osx-game-controller-framework" id="osx-game-controller-framework"></a><a name="macos-game-controller-framework" id="macos-game-controller-framework"></a>MacOS: Game Controller Framework</h2>
 <p>&nbsp;</p>
 <h3><a name="osx-gccontroller-vibration-connection-bug" id="osx-gccontroller-vibration-connection-bug"></a><a name="macos-gccontroller-vibration-connection-bug" id="macos-gccontroller-vibration-connection-bug"></a>MacOS, Game Controller Framework: Controller vibration stops working on some controllers when another controller is connected or disconnected</h3>
 <p>When using the Game Controller Framework, controller vibration can stop working randomly when any Game Controller Framework compatible controller is connected to or disconnected from the system. This is a bug on Apple's end and cannot be fixed by Rewired. Once the vibration motors stop working on the connected controller(s), the only way to make them work again is to disconnect and reconnect the controller.</p>
@@ -741,6 +755,9 @@ Catastrophic failure while running rrw: Mono.Cecil.AssemblyResolutionException: 
 <hr />
 <p>&nbsp;</p>
 <h2><a name="unity-editor" id="unity-editor"></a>Unity Editor (all platforms):</h2>
+<p>&nbsp;</p>
+<h3><a name="serialized-reference-type-mismatch-errors-install" id="serialized-reference-type-mismatch-errors-install"></a>Serialized reference type mismatch errors when installing optional packages on initial install</h3>
+<p>Starting with Unity 6000.6, Unity may throw these errors when installing optional packages such as Control Mapper during the initial install wizard. This is not a Rewired error and there is no way for me to fix this or silence these errors. Ignore them.</p>
 <p>&nbsp;</p>
 <h3><a name="editor-recompile-after-finished-playing" id="editor-recompile-after-finished-playing"></a>Rewired stops working when changing scripts in Play mode with &quot;Recompile After Finished Playing&quot; option</h3>
 <p><strong>Update: A workaround was added in Rewired 1.1.28.0.</strong></p>
@@ -887,6 +904,7 @@ Fields serialized in target platform, class 'Rewired.ComponentControls.TouchInte
 <h2><a name="android" id="android"></a>Android:</h2>
 <p>&nbsp;</p>
 <h3><a name="android-remotes" id="windows-app-store-u"></a>Remotes are not detected  (Nexus Player, Amazon Fire TV, Razer Forge TV, etc.)</h3>
+<p><strong>Update:</strong> As of Rewired 1.1.63.0, Android remotes are no longer supported as Joysticks and must be supported through keyboard maps.</p>
 <p>These remotes may not work on versions of Unity 5.02 or greater. Unity introduced a new bug in this version that makes the remote appear with a NULL name in the Input.GetJoystickNames array, which also happens to be used to fill the array entry when a controller is no longer connected. There is no way to identify these remotes because of this. The bug still exists as of 5.3.4f1. It has been reported and this information will be updated if a fix is issued.</p>
 <p>The remotes will however still return keycodes through UnityEngine.Input. Most remotes use the keyboard arrow keycodes for movement. In addition, there are various workarounds possible using Custom Controllers such as shown in the following code example:</p>
 <pre class="code"><span class="comment">// Copyright (c) 2016 Augie R. Maddox, Guavaman Enterprises. All rights reserved.
@@ -1003,23 +1021,33 @@ public class RewiredCustomController_AndroidRemote : MonoBehaviour {
 <p>&nbsp;</p>
 <hr />
 <p>&nbsp;</p>
-<h2><a name="ios-tvos" id="ios-tvos"></a>iOS / tvOS</h2>
+<h2><a name="ios-tvos" id="ios-tvos"></a><a name="ios-tvos-visionos" id="ios-tvos-visionos"></a>iOS / tvOS / VisionOS</h2>
 <p>&nbsp;</p>
-<h3><a name="ios-tvos-pause-menu-dont-work" id="ios-tvos-pause-menu-dont-work"></a>Gamepad Pause button and Siri Remote Menu button don't work</h3>
+<h3>Unity Input Manager: Gamepad Pause button and Siri Remote Menu button don't work</h3>
+<p>The following applies to the Unity Input Manager input source.</p>
 <p>This is a Unity bug. They introduced this bug when they added support for iOS 13. This bug affects various versions of Unity 2018.4, 2019.2, 2019.3, and 2020.1. This bug was fixed in the 2018.4, 2019.3, and 2020.1 branches. <a href="https://issuetracker.unity3d.com/issues/tvos-menu-button-on-siri-remote-returns-joystick1button19-instead-of-joystick1button0?_ga=2.29496572.273187001.1582997386-1748309352.1525716169" target="_blank">The bug tracker can be found here</a>.</p>
 <p>The easiest way to fix this problem is to update Unity to a version that contains the fix. If you are using a version of Unity that was not updated and you do not want to update it, see these messages for a workaround:<br />
   <a href="https://forum.unity.com/threads/rewired-advanced-input-for-unity.270693/page-119#post-5430810" target="_blank">https://forum.unity.com/threads/rewired-advanced-input-for-unity.270693/page-119#post-5430810</a><br />
   <a href="https://forum.unity.com/threads/rewired-advanced-input-for-unity.270693/page-119#post-5438304" target="_blank">https://forum.unity.com/threads/rewired-advanced-input-for-unity.270693/page-119#post-5438304</a></p>
 <p>&nbsp;</p>
 <hr />
-<h3><a name="ios-tvos-13-gamepad-left-stick-x-not-working" id="ios-tvos-13-gamepad-left-stick-x-not-working"></a>iOS/tvOS 13: Gamepad left stick X doesn't work</h3>
+<h3><a name="ios-tvos-13-gamepad-left-stick-x-not-working" id="ios-tvos-13-gamepad-left-stick-x-not-working"></a>iOS  13, Unity Input Manager: Gamepad left stick X doesn't work</h3>
+<p>The following applies to the Unity Input Manager input source.</p>
 <p>This is a Unity bug. They introduced this bug when they added support for iOS 13. This bug affects various versions of Unity 2018.4, 2019.2, 2019.3, and 2020.1</p>
 <p>Edit the iPhone_Sensors.mm file generated by Unity in the Xcode project:<br />
   <a href="https://forum.unity.com/threads/rewired-advanced-input-for-unity.270693/page-119#post-5438304" target="_blank">https://forum.unity.com/threads/rewired-advanced-input-for-unity.270693/page-119#post-5438304</a></p>
 <p>&nbsp;</p>
 <hr />
+<p> <a name="apple-game-controller-controller-vibration-stops-working" id="apple-game-controller-controller-vibration-stops-working"></a><strong>Controller vibration stops working sometimes</strong></p>
+<p>Based on testing, controller vibration may stop working under various circumstances such as when another controller is connected or immediately after pairing. Controller vibration may persist until the controller is disconnected and reconnected, or sometimes after unpairing and repairing. In addition, sometimes the application must be closed and restarted. There is no known cause for these issues and no fix as the issues seem to be caused by the OS and/or  Apple Game Controller Framework.</p>
+<p>&nbsp;</p>
+<hr />
+<p><a name="apple-game-controller-haptics-errors-on-controller-disconnect" id="apple-game-controller-haptics-errors-on-controller-disconnect"></a><strong>Haptics engine errors and warnings appear in logs after disconnecting a controller that supports vibration</strong></p>
+<p>Errors and warnings may be logged in a debug build after disconnecting a controller that supports vibration. These errors are related to the Apple haptics engine. These errors and warnings do not cause any issues and it is currently not known how, if possible, to prevent these errors and warnings from occurring.</p>
+<p>&nbsp;</p>
+<hr />
 <h3>&nbsp;</h3>
-<h2><a name="xbox-one" id="xbox-one"></a>Xbox One</h2>
+<h2><a name="xbox-one" id="xbox-one"></a>Xbox One (XDK)</h2>
 <p>&nbsp;</p>
 <h3><a name="xbox-one-controller-connections-error" id="xbox-one-controller-connections-error"></a>Controller connections and disconnections do not work</h3>
 <p>There have been reports of controller connections and disconnections not working on Xbox One builds in Unity 2017.3. This issue is not with Rewired but with the underlying Unity Xbox One input event used to detect controller connections and disconnections. Apparently, Unity's Build and Run with Push method makes any
@@ -1029,25 +1057,47 @@ public class RewiredCustomController_AndroidRemote : MonoBehaviour {
 <hr />
 <p>&nbsp;</p>
 <h2><a name="sdl2" id="sdl2"></a>SDL2:</h2>
-<h3><a name="sdl2-osx-editor-haptic-feedback-not-supported" id="sdl2-osx-editor-haptic-feedback-not-supported"></a>OSX - Editor does not support haptic feedback</h3>
-<p>Due to a bug in SDL/Unity that causes an editor crash when enabled, haptic feedback (vibration) is not supported in the OSX Editor.</p>
-<p>Note: This issue only applies if SDL2 is selected as the input source for OSX Standalone builds.</p>
+<h3><a name="sdl2-osx-editor-haptic-feedback-not-supported" id="sdl2-osx-editor-haptic-feedback-not-supported"></a><a name="sdl2-macos-editor-haptic-feedback-not-supported" id="sdl2-macos-editor-haptic-feedback-not-supported"></a>MacOS - Editor does not support haptic feedback</h3>
+<p>Due to a bug in SDL/Unity that causes an editor crash when enabled, haptic feedback (vibration apart from gamepad vibration) is not supported in the MacOS Editor.</p>
+<p>Note: This issue only applies if SDL2 is selected as the input source for MacOS Standalone builds.</p>
 <p>&nbsp;</p>
 <hr />
-<h3><a name="sdl2-osx-xbox-360-controller-no-vibration" id="sdl2-osx-xbox-360-controller-no-vibration"></a>OSX - XBox 360 Controller does not support vibration</h3>
-<p>SDL2 does not provide vibration support for the XBox 360 Controller on OSX.</p>
-<p>Note: This issue only applies if SDL2 is selected as the input source for OSX Standalone builds.</p>
+<h3><a name="sdl2-osx-xbox-360-controller-no-vibration" id="sdl2-osx-xbox-360-controller-no-vibration"></a><a name="sdl2-macos-xbox-360-controller-no-vibration" id="sdl2-macos-xbox-360-controller-no-vibration"></a>MacOS - XBox 360 Controller does not support vibration</h3>
+<p>SDL2 does not provide vibration support for the XBox 360 Controller on MacOS.</p>
+<p>Note: This issue only applies if SDL2 is selected as the input source for MacOS Standalone builds.</p>
 <p>&nbsp;</p>
 <hr />
-<h3><a name="sdl2-windows-xbox-360-vibration-motors" id="sdl2-windows-xbox-360-vibration-motors"></a>Windows - XBox 360 Controller does not allow independent control of vibration motors</h3>
-<p>SDL2's haptic feedback system only accounts for a single motor for rumble devices.</p>
-<p>Note: This issue only applies if SDL2 is selected as the input source for Windows Standalone builds.</p>
+<h3><a name="sdl2-windows-bluetooth-controllers-remain-after-disconnect" id="sdl2-windows-bluetooth-controllers-remain-after-disconnect"></a>Windows - Bluetooth controllers appear even after being disconnected</h3>
+<p>Some Bluetooth controllers remain visible even after the controller has been disconnected. This happens with some Bluetooth receivers and not others. Tis is an issue with Windows and/or the Bluetooth receiver driver and SDL2 has no means of correcting for this issue. The recommended solution is to <a href="RewiredEditor.html#settings-windows-input-source">change the primary input source for Windows to Raw Input</a> instead of SDL2.</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong><a name="sdl2-xbox-controller-trigger-vibration-and-vibration-mutually-exclusive" id="sdl2-xbox-controller-trigger-vibration-and-vibration-mutually-exclusive"></a>Windows: Xbox Series S/X controller trigger vibration and normal vibration can't be played simultaneously</strong></p>
+<p>Based on testing in SDL2 2.32.10, Xbox Series S/X trigger vibration and normal vibration cancel each other out, despite what the SDL2 documentation states. The recommended solution is to <a href="RewiredEditor.html#settings-windows-input-source">change the primary input source for Windows to Raw Input</a> instead of SDL2.</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong><a name="sdl2-xbox-controller-share-not-working" id="sdl2-xbox-controller-share-not-working"></a>Windows: Xbox Series S/X controller Share button doesn't work</strong></p>
+<p>Based on testing in SDL2 2.32.10, Xbox Series S/X share button does not return any value. The recommended solution is to <a href="RewiredEditor.html#settings-windows-input-source">change the primary input source for Windows to Raw Input</a> instead of SDL2.</p>
+<p>&nbsp;</p>
+<hr />
+<p><strong><a name="sdl2-ds4-dualsense-vibration-not-working-bluetooth" id="sdl2-ds4-dualsense-vibration-not-working-bluetooth"></a>Windows: Vibration doesn't work on Sony DualShock 4 and DualSense via Bluetooth</strong></p>
+<p>Based on testing in SDL2 2.32.10, Sony DualShock 4 and DualSense controller vibration does not work when connected via Bluetooth. The recommended solution is to <a href="RewiredEditor.html#settings-windows-input-source">change the primary input source for Windows to Raw Input and enable Enhanced Device Support</a> instead of using SDL2.</p>
+<p>&nbsp;</p>
+<p></p>
+<hr />
+<p>&nbsp;</p>
+<h2><a name="unity-input-system" id="unity-input-system"></a>Unity Input System:</h2>
+<p><a href="UnityInputSystem.html#known-issues">See Unity Input System - Known Issues</a>.</p>
+<p></p>
 <p></p>
 <p></p>
 <hr />
 <p></p>
 <h2><a name="steam" id="steam"></a>Steam</h2>
 <p></p>
+<h3><a name="steam-windows-gaming-input-controller-connection" id="steam-windows-gaming-input-controller-connection"></a>Windows - Windows Gaming Input controller connection and disconnection is not detected</h3>
+<p>As of November 3, 2025, the current version of Steam has a bug which prevents Rewired from detecting controller connection and disconnection events from Steam Remote Play virtual devices (and possibly all Steam-configured devices) when using the Windows Gaming Input input source. This is a new Steam bug and cannot be fixed by Rewired. <a href="RewiredEditor.html#settings-windows">The only workaround is to disable Windows Gaming Input.</a></p>
+<p>&nbsp;</p>
+<hr />
 <h3><a name="steam-windows-tab-shift-keys-stuck-overlay" id="steam-windows-tab-shift-keys-stuck-overlay"></a>Windows - Tab and Shift keys get stuck on after opening Steam overlay using the keyboard</h3>
 <p>When opening the Steam overlay with Shift + Tab key combination, the Shift and Tab keys will remain stuck on forever until the user presses each of these keys to release them.</p>
 <p>This is due to the fact that Rewired uses Raw Input for keyboard input. Steam does not forward the Raw Input key up events for these keys to the application when the overlay is opened, therefore Rewired cannot know that these keys were ever released.</p>
@@ -1060,7 +1110,7 @@ public class RewiredCustomController_AndroidRemote : MonoBehaviour {
         
     </div>
   <div class="footer clearfix">
-   	<p class="left">Copyright &copy;2014-2021 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
+   	<p class="left">Copyright &copy;2014-2026 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
   	<p class="right"><a href="http://guavaman.com/projects/rewired" title="Return to Rewired Website">Return to Rewired Website</a></p>
   </div>
   <!-- end .content --></div>

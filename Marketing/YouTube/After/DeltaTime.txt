@@ -1,0 +1,63 @@
+ENGLISH TRANSLATION BELOW. ¡No anda en celulares!
+
+Jugalo en itch.io / Play it on itch.io: https://osakastudios.itch.io/deltatime
+
+Δt (DeltaTime) es un juego de carreras contrarreloj inspirado en Wipeout. No hay rivales: corrés contra tu propio récord, vuelta tras vuelta, en una pista futurista armada con bloques modulares y una música que marca el pulso de la carrera.
+
+Contrarreloj puro: tiempo de vuelta y mejor vuelta en pantalla.
+Cámaras para elegir y una IA que maneja sola para ver la pista.
+Radio: cambiá de canción y subí o bajá el volumen sin salir de la carrera.
+Para Windows, Mac y Linux, o en el navegador.
+
+Controles (teclado / mouse):
+Doblar: A / D o flechas
+Acelerar: W o flecha arriba
+Reversa o freno: S o flecha abajo
+Freno: Espacio o clic izquierdo
+Freno de mano: N o clic derecho
+Cámara: C
+Activar IA: I
+Resetear posición: R
+Cambiar canción: T
+Volumen: + / P (subir) · - / O (bajar)
+
+Créditos. Por orden alfabético del apellido.
+Game design y programación: Leonardo Jorge Monge (Osaka Studios)
+Arte: Leonardo Jorge Monge (Osaka Studios)
+
+Lanzamiento: 12 de octubre de 2025.
+
+Un juego de Osaka Studios. Si disfrutaste del juego, considerá donar para apoyar su desarrollo.
+
+#gamedev #itchio #DeltaTime #wipeout #racing #timetrial #unity #indiegamedev #juegosargentinos #videojuegosargentinos
+
+---
+
+Not mobile friendly!
+
+Δt (DeltaTime) is a time trial racer inspired by Wipeout. No opponents: you race against your own record, lap after lap, on a futuristic track built from modular chunks, with music that sets the pace.
+
+Pure time trial: lap time and best lap on screen.
+Cameras to choose from and an AI that drives by itself so you can watch the track.
+Radio: change the song and turn the volume up or down mid-race.
+For Windows, Mac and Linux, or in your browser.
+
+Controls (keyboard / mouse):
+Steer: A / D or arrows
+Accelerate: W or Up arrow
+Reverse or brake: S or Down arrow
+Brake: Space or left click
+Handbrake: N or right click
+Camera: C
+Activate AI: I
+Reset position: R
+Change song: T
+Volume: + / P (up) · - / O (down)
+
+Credits. In alphabetical order by last name.
+Game design & programming: Leonardo Jorge Monge (Osaka Studios)
+Art: Leonardo Jorge Monge (Osaka Studios)
+
+Released: October 12, 2025.
+
+A game by Osaka Studios. If you enjoyed the game, please consider donating to support development.

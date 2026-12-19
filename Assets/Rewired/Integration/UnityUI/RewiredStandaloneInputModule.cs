@@ -3,7 +3,7 @@
 // https://bitbucket.org/Unity-Technologies/ui/src
 
 #region Defines
-#if UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER
+#if UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER || UNITY_7000 || UNITY_7000_0_OR_NEWER || UNITY_8000 || UNITY_8000_0_OR_NEWER || UNITY_9000 || UNITY_9000_0_OR_NEWER
 #define UNITY_2020_PLUS
 #endif
 #if UNITY_2019 || UNITY_2020_PLUS
@@ -634,10 +634,10 @@ namespace Rewired.Integration.UnityUI {
             // Touch input
             if (isTouchAllowed) {
                 for(int i = 0; i < defaultTouchInputSource.touchCount; ++i) {
-                    Touch touch = defaultTouchInputSource.GetTouch(i);
-                    shouldActivate |= touch.phase == TouchPhase.Began
-                        || touch.phase == TouchPhase.Moved
-                        || touch.phase == TouchPhase.Stationary;
+                    Rewired.UnityTouch touch = defaultTouchInputSource.GetTouch(i);
+                    shouldActivate |= touch.phase == Rewired.UnityTouch.TouchPhase.Began
+                        || touch.phase == Rewired.UnityTouch.TouchPhase.Moved
+                        || touch.phase == Rewired.UnityTouch.TouchPhase.Stationary;
                 }
             }
 
@@ -686,10 +686,10 @@ namespace Rewired.Integration.UnityUI {
             if (!isTouchAllowed) return false;
 
             for(int i = 0; i < defaultTouchInputSource.touchCount; ++i) {
-                Touch touch = defaultTouchInputSource.GetTouch(i);
+                Rewired.UnityTouch touch = defaultTouchInputSource.GetTouch(i);
 
 #if UNITY_5_3_OR_NEWER
-                if(touch.type == TouchType.Indirect)
+                if(touch.type == Rewired.UnityTouch.TouchType.Indirect)
                     continue;
 #endif
 

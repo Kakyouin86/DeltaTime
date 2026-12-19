@@ -280,7 +280,7 @@ table.supported-controllers-table td {
   color: #aa00aa;
 }
 
-.partial {
+.partial, .nottested {
   color: #777;
 }
 

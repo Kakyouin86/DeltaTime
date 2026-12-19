@@ -1,15 +1,14 @@
 ﻿// Copyright (c) 2024 Augie R. Maddox, Guavaman Enterprises. All rights reserved.
 
-#if UNITY_2017 || UNITY_2018 || UNITY_2019 || UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER
+#if UNITY_2017 || UNITY_2018 || UNITY_2019 || UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER || UNITY_7000 || UNITY_7000_0_OR_NEWER || UNITY_8000 || UNITY_8000_0_OR_NEWER || UNITY_9000 || UNITY_9000_0_OR_NEWER
 #define UNITY_2017_PLUS
 #endif
 
 namespace Rewired.Glyphs.UnityUI.Editor {
     using System;
 
-    public static class EditorMenu {
+    public static partial class EditorMenu {
 
-        private const string logPrefix = "Rewired: ";
         private const string gameObjectMenuCreate = "GameObject/Create Other/Rewired/Glyphs/Unity UI/";
         private const string helpMenuCreate = "Window/Rewired/Create/Glyphs/Unity UI/";
 

@@ -1,6 +1,6 @@
 ﻿// Copyright (c) 2015 Augie R. Maddox, Guavaman Enterprises. All rights reserved.
 
-#if UNITY_2017 || UNITY_2018 || UNITY_2019 || UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER
+#if UNITY_2017 || UNITY_2018 || UNITY_2019 || UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER || UNITY_7000 || UNITY_7000_0_OR_NEWER || UNITY_8000 || UNITY_8000_0_OR_NEWER || UNITY_9000 || UNITY_9000_0_OR_NEWER
 #define UNITY_2017_PLUS
 #endif
 
@@ -1810,7 +1810,7 @@ namespace Rewired.Data {
                             targetElement.type,
                             targetElement.elementIdentifier.id,
                             axisRange,
-                            UnityEngine.KeyCode.None,
+                            KeyboardKeyCode.None,
                             ModifierKeyFlags.None,
                             actionId,
                             axisContribution,
@@ -1834,7 +1834,7 @@ namespace Rewired.Data {
                                         targetElement.type,
                                         targetElement.elementIdentifier.id,
                                         AxisRange.Full,
-                                        UnityEngine.KeyCode.None,
+                                        KeyboardKeyCode.None,
                                         ModifierKeyFlags.None,
                                         actionId,
                                         newAxisContribution,
@@ -1855,7 +1855,7 @@ namespace Rewired.Data {
                                         targetElement.type,
                                         targetElement.elementIdentifier.id,
                                         AxisRange.Positive,
-                                        UnityEngine.KeyCode.None,
+                                        KeyboardKeyCode.None,
                                         ModifierKeyFlags.None,
                                         actionId,
                                         axisContribution,

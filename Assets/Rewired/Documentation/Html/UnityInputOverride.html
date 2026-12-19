@@ -114,6 +114,7 @@
               <li><a href="Overview.html#tested-platforms" title="Tested Platforms">Tested Platforms</a></li>
               <li><a href="Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></li>
               <li><a href="KnownIssues.html">Known Issues</a></li>
+              <li><a href="UnityInputSystem.html">Unity Input System</a></li>
               <li><a href="SpecialPlatformSupport.html" title="Special Platform Support">Special Platform Support</a></li>
 	          <li><a href="Examples.html" title="Examples">Examples</a></li>
               <li><a href="Integration.html">Integrations</a></li>
@@ -148,7 +149,7 @@
 			<!-- InstanceBeginEditable name="MainBody" -->
 
     <p>The Unity Input Override script  reroutes calls to Unity input from most scripts over to Rewired. Simply install it and every script that calls Input.GetButton, Input.GetAxis, etc. will now use Rewired instead of Unity input. This allows you to use Rewired for input without having to change any code in the scripts. This will even work for most assets downloaded from the Unity Asset Store, allowing you to use Rewired as the input source instead of Unity input.</p>
-    <p><strong>IMPORTANT:</strong> Unity Input Override only works for scripts that  were written for the legacy UnityEngine.Input system. This does not apply to scripts written for Unity's new Input System.</p>
+    <p><strong>IMPORTANT:</strong> Unity Input Override only works for scripts that  were written for the legacy Unity Input Manager (UnityEngine.Input). This does not apply to scripts written for Unity's new Input System.</p>
     <p><strong><a name="usage" id="usage"></a>Usage</strong></p>
     <ul>
       <li><a href="#installation">Install the Unity Input Override script</a>.</li>
@@ -212,7 +213,7 @@ UnityInputOverride.playerId = 2; <span class="comment">// change the Rewired Pla
         
     </div>
   <div class="footer clearfix">
-   	<p class="left">Copyright &copy;2014-2021 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
+   	<p class="left">Copyright &copy;2014-2026 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
   	<p class="right"><a href="http://guavaman.com/projects/rewired" title="Return to Rewired Website">Return to Rewired Website</a></p>
   </div>
   <!-- end .content --></div>

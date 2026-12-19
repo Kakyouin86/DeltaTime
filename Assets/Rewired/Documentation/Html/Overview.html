@@ -114,6 +114,7 @@
               <li><a href="Overview.html#tested-platforms" title="Tested Platforms">Tested Platforms</a></li>
               <li><a href="Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></li>
               <li><a href="KnownIssues.html">Known Issues</a></li>
+              <li><a href="UnityInputSystem.html">Unity Input System</a></li>
               <li><a href="SpecialPlatformSupport.html" title="Special Platform Support">Special Platform Support</a></li>
 	          <li><a href="Examples.html" title="Examples">Examples</a></li>
               <li><a href="Integration.html">Integrations</a></li>
@@ -153,9 +154,8 @@
     <ul>
       <li>Works in Unity free and Pro.</li>
       <li>Player-centric input system.</li>
-      <li>Full hot-plugging support on Windows, OSX, Linux, Windows 10 Universal, WebGL, Xbox One, Xbox Series S/X, PS4, PS5, and Nintendo Switch 1 &amp; 2. (Other platforms depend on Unity's input system's support for hot-plugging on that platform.)</li>
+      <li>Full hot-plugging support on Windows, MacOS, Linux, Windows 10 Universal, WebGL, iOS, tvOS,  Xbox One, Xbox Series S/X, PS4, PS5, and Nintendo Switch 1 &amp; 2. (Other platforms depend on Unity's input system's support for hot-plugging on that platform.)</li>
       <li>Extended native input support on several platforms.</li>
-      <li>Optional XInput support for Windows (mandatory for Windows 8 Store).</li>
       <li>Fallback on Unity input for all other platforms. Most features still work.</li>
       <li>Intelligent auto assignment and re-assignment of controllers to players on connect/disconnect with configurable options to tune the assignment to your needs.</li>
       <li>Connect, pre-disconnect, and disconnect events.</li>
@@ -181,7 +181,7 @@
       <li>For any controller not included, you can map an Unknown controller which includes all possible buttons/axes on the platform (Windows 128 buttons &amp; 32 axes, etc.) Regardless of whether you define a map for this, users will always be able to manually map every element on the controller. This means support for the vast majority of USB and Bluetooth controllers. <span style="vertical-align: super; font-size: 65%;">[<a href="#clarifications">1</a>]</span></li>
       <li>Controller template system so you can either choose to create default maps for every controller you wish to explicitly support, or save time and just map the template. All controllers that use that template will be mapped automatically. Rewired comes with controller templates for gamepads, flight controllers, racing wheels, and 6-dof controllers. User can always map any remaining controller elements even if they're not defined on the template.</li>
       <li>Named buttons and controller elements for supported controllers (for help messages and config screens).</li>
-      <li>Vibration (Windows,  Windows 10 Universal, OSX, Linux, XBox One, Xbox Series S/X, PS4, PS5, and Nintendo Switch currently).</li>
+      <li>Vibration (Windows,  Windows 10 Universal, MacOS, Linux, iOS, tvOS, XBox One, Xbox Series S/X, PS4, PS5, and Nintendo Switch currently).</li>
       <li>Advanced controller features such as vibration, touchpad, light, and gyro on the Sony DualShock 4 and DualSense controllers.</li>
       <li>Custom Controllers  - Any source can be used to drive the controller's element values. Custom Controllers can be used for on-screeen touch controllers and more.</li>
     </ul>
@@ -272,7 +272,7 @@
         <li><a href="https://unity3d.com" target="_blank">Unity 5.0</a> or later required for Control Mapper.</li>
         <li><a href="https://unity3d.com" target="_blank">Unity 5.0</a> or later required for Glyphs.</li>
         <li><a href="https://unity3d.com" target="_blank">Unity 5.0</a> or later required for WebGL native input and Touch Controls.</li>
-	    <li>OSX 10.5 or later is required for the OSX Unity editor and OSX Standalone builds.</li>
+	    <li>MacOS 10.11+, iOS 9.0+, tvOS 9.0+, VisionOS 1.0+ required for Game Controller Framework support.</li>
 	    </ul>
     <h4><a name="tested-platforms" id="tested-platforms"></a>Tested Platforms:</h4>
     <p>Rewired has been tested on the following platforms. Others may work but have not been tested. The following table shows which platforms / scripting backends include native input libraries for enhanced reliability and feature support. All non-native platforms will run on top of Unity's input system and still provide most features.</p>
@@ -303,22 +303,23 @@
         <td align="center">--</td>
       </tr>
       <tr>
-        <td>OSX Standalone 32-bit/64-bit/Universal</td>
+        <td>MacOS Standalone 32-bit/64-bit/Universal</td>
         <td align="center"><span class="native">Native<br />
           <span class="note">(controllers)</span>        </span></td>
         <td align="center"><span class="native">Native<br />
             <span class="note">(controllers)</span></span></td>
       </tr>
       <tr>
-        <td>OSX Webplayer</td>
-        <td align="center"><span class="unity-input">Unity</span></td>
+        <td>MacOS Webplayer</td>
+        <td align="center"><span class="unity-input">Unity Input Manager</span></td>
         <td align="center">--</td>
       </tr>
       <tr>
         <td>Linux <span style="vertical-align: super; font-size: 65%">[<a href="#clarifications">3</a>]</span></td>
         <td align="center"><span class="native">Native<br />
           <span class="note">(controllers)</span>        </span></td>
-        <td align="center">--</td>
+        <td align="center"><span class="native">Native<br />
+            <span class="note">(controllers)</span></span></td>
       </tr>
       <tr>
         <td>WebGL</td>
@@ -328,18 +329,28 @@
       </tr>
       <tr>
         <td>Android</td>
-        <td align="center"><span class="unity-input">Unity</span></td>
-        <td align="center"><span class="unity-input">Unity</span></td>
+        <td align="center"><span class="unity-input">Unity Input Manager</span><br />
+          <span class="unity-input">Unity Input System</span></td>
+        <td align="center"><span class="unity-input">Unity Input Manager</span><br />
+          <span class="unity-input">Unity Input System</span></td>
       </tr>
       <tr>
         <td>iOS</td>
-        <td align="center"><span class="unity-input">Unity</span></td>
-        <td align="center"><span class="unity-input">Unity</span></td>
+        <td align="center"><span class="unity-input">Unity Input Manager</span><br /></td>
+        <td align="center"><span class="native">Native<br />
+            <span class="note">(controllers)</span></span></td>
       </tr>
       <tr>
-        <td>Sony PSM (Sony PlayStation Vita)</td>
-        <td align="center"><span class="unity-input">Unity</span></td>
+        <td>Apple TV (tvOS)</td>
+        <td align="center"><span class="unity-input">Unity Input Manager</span></td>
+        <td align="center"><span class="native">Native<br />
+            <span class="note">(controllers)</span></span></td>
+      </tr>
+      <tr>
+        <td>VisionOS</td>
         <td align="center">--</td>
+        <td align="center"><span class="native">Native<br />
+            <span class="note">(controllers)</span></span></td>
       </tr>
       <tr>
         <td>Sony PlayStation 4 <span style="vertical-align: super; font-size: 65%">[<a href="#clarifications">4</a>]</span></td>
@@ -363,41 +374,33 @@
       <tr>
         <td>Microsoft Xbox One, Series S/X (Game Core) <span style="vertical-align: super; font-size: 65%">[<a href="#clarifications">4</a>]</span></td>
         <td align="center">--</td>
-        <td align="center"><span class="native">Native</span></td>
+        <td align="center"><span class="native">Native<br />
+          <span class="note">(controllers)</span>        </span></td>
       </tr>
       <tr>
         <td>Nintendo Switch <span style="vertical-align: super; font-size: 65%">[<a href="#clarifications">4</a>]</span></td>
         <td align="center">--</td>
         <td align="center"><span class="native">Native<br />
-          <span class="note">(keyboard, controllers)</span><br />
+          <span class="note">(controllers, keyboard)</span><br />
         </span></td>
       </tr>
       <tr>
         <td>Nintendo Switch 2 <span style="vertical-align: super; font-size: 65%">[<a href="#clarifications">4</a>]</span></td>
         <td align="center">--</td>
         <td align="center"><span class="native">Native<br />
-          <span class="note">(keyboard, controllers)</span><br />
+          <span class="note">(controllers, keyboard)</span>          <br />
         </span></td>
       </tr>
       <tr>
-        <td>Google Stadia <span style="vertical-align: super; font-size: 65%">[<a href="#clarifications">4</a>]</span></td>
-        <td align="center">--</td>
-        <td align="center"><span class="native">Native<br />
-          <span class="note">(keyboard, mouse, controllers)</span></span></td>
-      </tr>
-      <tr>
-        <td>Apple TV (tvOS)</td>
-        <td align="center"><span class="unity-input">Unity</span></td>
-        <td align="center"><span class="unity-input">Unity</span></td>
-      </tr>
-      <tr>
         <td>Amazon Fire TV</td>
-        <td align="center"><span class="unity-input">Unity</span></td>
-        <td align="center"><span class="unity-input">Unity</span></td>
+        <td align="center"><span class="unity-input">Unity Input Manager</span><br />
+          <span class="unity-input">Unity Input System</span></td>
+        <td align="center"><span class="unity-input">Unity Input Manager</span><br />
+          <span class="unity-input">Unity Input System</span></td>
       </tr>
     </table>
     <p><a name="clarifications" id="clarifications"></a>    </p>
-    <p style="font-size: 65%"><span style="vertical-align: super">1</span> Controller must be compatible with underlying system. On Windows the controller must be compatible with Raw Input, Direct Input, or XInput. On OSX, it must be compatible with I/O Kit. On Linux, it must be compatible with UDev. Support for exotic controller types not guaranteed.</p>
+    <p style="font-size: 65%"><span style="vertical-align: super">1</span> Controller must be compatible with the enabled underlying input APIs on the platform.</p>
     <p style="font-size: 65%"><span class="superscript">2</span> These platforms make use of Unity's special platform-specific input classes which allow for much greater control over input than with just UnityEngine.Input and are functionally equivalent to native input libraries.</p>
     <p style="font-size: 65%">3 Linux native support has been tested under Ubuntu 12.04 amd64, Ubuntu 14.04 x86/amd64, Ubuntu 15.04 amd64, Ubuntu 17.04 amd64, Mint 17.2 amd64, and SteamOS. Compatibility with other distros is not guranteed or implied.    </p>
     <p style="font-size: 65%">4 Platform requires additional plugin. <a href="SpecialPlatformSupport.html">See documentation for details.</a></p>
@@ -412,7 +415,7 @@
         
     </div>
   <div class="footer clearfix">
-   	<p class="left">Copyright &copy;2014-2021 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
+   	<p class="left">Copyright &copy;2014-2026 <a href="http://guavaman.com" title="Guavaman Enterprises">Guavaman Enterprises</a>. All rights reserved. No materials may be reproduced without permission.</p>
   	<p class="right"><a href="http://guavaman.com/projects/rewired" title="Return to Rewired Website">Return to Rewired Website</a></p>
   </div>
   <!-- end .content --></div>

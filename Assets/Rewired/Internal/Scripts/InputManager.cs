@@ -1,6 +1,6 @@
 ﻿// Copyright (c) 2014 Augie R. Maddox, Guavaman Enterprises. All rights reserved.
 
-#if UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER
+#if UNITY_2020 || UNITY_2021 || UNITY_2022 || UNITY_2023 || UNITY_6000 || UNITY_6000_0_OR_NEWER || UNITY_7000 || UNITY_7000_0_OR_NEWER || UNITY_8000 || UNITY_8000_0_OR_NEWER || UNITY_9000 || UNITY_9000_0_OR_NEWER
 #define UNITY_2020_PLUS
 #endif
 
@@ -158,12 +158,16 @@ namespace Rewired {
             platform = Rewired.Platforms.Platform.Blackberry;
 #endif
 
-#if UNITY_IPHONE || UNITY_IOS || UNITY_VISIONOS
+#if UNITY_IPHONE || UNITY_IOS
             platform = Rewired.Platforms.Platform.iOS;
 #endif
 
 #if UNITY_TVOS
             platform = Rewired.Platforms.Platform.tvOS;
+#endif
+
+#if UNITY_VISIONOS
+            platform = Rewired.Platforms.Platform.VisionOS;
 #endif
 
 #if UNITY_PS3

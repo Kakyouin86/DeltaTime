@@ -1,8 +1,8 @@
 # Δt (DeltaTime) — Devlog 01: v3.0 (2026-12-19, ES / EN)
 
-Draft, 2026-12-19, for the v3.0 upload (Leo: "Cuando este buildeo y publicas en Itch"). Not posted yet. Written for players: only what changes when you play; the editor tools, infotips and logs of the revision are left out (they are in `Docs/Revision-DeltaTime-2026-12-19.md`). Every line comes from `Docs/CHANGELOG.md` (2026-12-19).
+Draft, 2026-12-19, for the v3.0 upload (Leo: "Cuando este buildeo y publicas en Itch"). **Posted 2026-12-19:** https://osakastudios.itch.io/deltatime/devlog/1883173 (Major Update; title "ES / EN" in one line, body as HTML with "Español" and "English" headings, as the B.I.O. Siege devlog). Written for players: only what changes when you play; the editor tools, infotips and logs of the revision are left out (they are in `Docs/Revision-DeltaTime-2026-12-19.md`). Every line comes from `Docs/CHANGELOG.md` (2026-12-19).
 
-**Post type:** Update. **Tags:** racing, timetrial, update.
+**Post type:** Major Update. **Tags:** racing, timetrial, update.
 
 ## Text
 

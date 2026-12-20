@@ -4,6 +4,7 @@ Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-
 
 ## 2026-12-19
 
+- #DT-ITCH1 v3.0 on itch.io (21640805 / 21640808 / 21640810 / 21640811, Web played in the browser), the four "Δt (DeltaTime) v2.0" rows deleted; the v3.0 description pasted (it was still the 2025 one); the nine new screenshots up (the five old ones saved as `Marketing/Itch.io Screenshots/Not Used/DeltaTime - Screenshot 0N (v2.0) (Not Used).png`); devlog posted (https://osakastudios.itch.io/deltatime/devlog/1883173).
 - #DT-UNITY63 Unity 6000.3.29f1 (was 6000.2.9f1); packages updated; physics values unchanged (checked).
 - #DT-SCENES1 Scenes `00 - Osaka Studios`, `01 - Stage 01`.
 - #OSAKA-SKIP3 Logo: one load only, no double fade, the cheat key never skips it, skip mode in the settings.

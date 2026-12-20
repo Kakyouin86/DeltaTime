@@ -4,6 +4,7 @@ Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-
 
 ## 2026-12-19
 
+- #DT-ITCH2 Rebuilt v3.0 (zips 21:37 to 21:43, no code change since 1254d97) uploaded over the four itch.io files with the same names: 21642416 Windows, 21642449 Mac, 21642468 Linux, 21642525 Web (played in the browser, re-ticked; the public page embeds it). A duplicate Web upload (21642519) from a timed-out script was deleted. Build leftovers (Mobile_RPAsset, UnityConnectSettings) restored.
 - #DT-ITCH1 v3.0 on itch.io (21640805 / 21640808 / 21640810 / 21640811, Web played in the browser), the four "Δt (DeltaTime) v2.0" rows deleted; the v3.0 description pasted (it was still the 2025 one); the nine new screenshots up (the five old ones saved as `Marketing/Itch.io Screenshots/Not Used/DeltaTime - Screenshot 0N (v2.0) (Not Used).png`); devlog posted (https://osakastudios.itch.io/deltatime/devlog/1883173).
 - #DT-UNITY63 Unity 6000.3.29f1 (was 6000.2.9f1); packages updated; physics values unchanged (checked).
 - #DT-SCENES1 Scenes `00 - Osaka Studios`, `01 - Stage 01`.

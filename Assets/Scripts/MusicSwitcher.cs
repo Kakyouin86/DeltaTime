@@ -6,8 +6,8 @@ using System.Collections;
 
 /// <summary>
 /// Race music: plays one of Tracks (a random first one by default), crossfades to the next on the Rewired action
-/// "Switch Track" or when a song ends, changes the music volume with "Raise Volume" / "Lower Volume", and fades
-/// the song name in and out on screen. In Stage 01 on "Camera Switcher & Sound Control".
+/// "Switch Track" or when the song ends (Settings > When A Song Ends, #DT-SONGS1), changes the music volume with
+/// "Raise Volume" / "Lower Volume", and fades the song name in and out on screen. In Stage 01 on "Camera Switcher & Sound Control".
 /// </summary>
 public class MusicSwitcher : MonoBehaviour
 {
@@ -35,7 +35,7 @@ public class MusicSwitcher : MonoBehaviour
     [Header("UI")]
     [Tooltip("Text that shows the song name (the AudioClip's name) when a song starts. Empty = no name shown.")]
     public TextMeshProUGUI trackNameText;
-    [Tooltip("Seconds the song name stays fully shown (game time: it waits during the pause).")]
+    [Tooltip("Seconds the song name stays fully shown (real time: it also runs in the pause).")]
     public float displayTime = 3f;
     [Tooltip("How fast the song name fades in and out, in alpha per second (4 = a quarter of a second).")]
     public float fadeSpeed = 4f;
@@ -96,7 +96,13 @@ public class MusicSwitcher : MonoBehaviour
             AdjustVolume(-volumeStep);
 
         AudioSource current = tracks[currentTrackIndex];
-        if (current != null && !current.isPlaying && current.time == 0f)
+        if (current == null) return;
+        // (2026-12-25 #DT-SONGS1) Every song looped until T. Now the next one comes in as this one ends, with the same crossfade.
+        // Loop goes by the setting, not by the AudioSource: Repeat = as before.
+        bool repeat = DeltaTimeSettings.RepeatSongs || tracks.Count < 2;
+        if (current.loop != repeat) current.loop = repeat;
+        bool ending = !repeat && current.isPlaying && current.clip != null && current.time >= current.clip.length - crossfadeDuration;
+        if (ending || (!current.isPlaying && current.time == 0f))
         {
             SwitchTrack();
         }
@@ -171,6 +177,8 @@ public class MusicSwitcher : MonoBehaviour
     {
         musicVolume = Mathf.Clamp01(value);
         PlayerPrefs.SetFloat(VolumeKey, musicVolume);
+        if (UIManager.instance != null) UIManager.instance.SaveSoon();   // (2026-12-24 #DT-SAVE1)
+        else PlayerPrefs.Save();
         if (tracks.Count > 0 && tracks[currentTrackIndex] != null)
             tracks[currentTrackIndex].volume = musicVolume;
         if (UIManager.instance != null)

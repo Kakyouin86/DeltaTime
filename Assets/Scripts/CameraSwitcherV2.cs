@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// Changes the view: the Rewired action "Camera Switcher" switches on the next object in Cameras and switches the
-/// others off. Also holds the top-down camera and the Cinemachine camera for SeTarget / SeTargetV2 (no script calls
+/// others off (not in the pause or on the results screen). Also holds the top-down camera and the Cinemachine camera for SeTarget / SeTargetV2 (no script calls
 /// them now). In Stage 01 it is on "Camera Switcher & Sound Control", next to MusicSwitcher.
 /// </summary>
 public class CameraSwitcherV2 : MonoBehaviour
@@ -26,19 +26,42 @@ public class CameraSwitcherV2 : MonoBehaviour
     [Tooltip("Cinemachine camera that SeTarget / SeTargetV2 make follow and look at a new car.")]
     public CinemachineCamera cineCam;
 
+    private CinemachineBrain brain;   // (#DT-SMOOTH1) the follow camera's
+    private CinemachineBrain.UpdateMethods sceneUpdateMethod;
+
+    private int menuPress;   // (#DT-CAMKEY1) frames the button must stay up after a menu
+
     private void Awake()
     {
         instance = this;
         player = ReInput.players.GetPlayer(playerId);
+        if (cameras != null)
+            foreach (GameObject c in cameras)
+                if (brain == null && c != null) brain = c.GetComponentInChildren<CinemachineBrain>(true);
+        if (brain != null) sceneUpdateMethod = brain.UpdateMethod;
     }
 
-    void Start()
+    /// <summary>(2026-12-25 #DT-SMOOTH1) The follow camera moved with the physics, 50 times a second. With Settings > Smooth
+    /// Motion it moves in every frame, after the car. Off = the Update Method of the scene.</summary>
+    void ApplySmoothMotion()
     {
-
+        if (brain == null) return;
+        CinemachineBrain.UpdateMethods wanted = DeltaTimeSettings.SmoothMotionOn ? CinemachineBrain.UpdateMethods.LateUpdate : sceneUpdateMethod;
+        if (brain.UpdateMethod != wanted) brain.UpdateMethod = wanted;
     }
 
     void Update()
     {
+        ApplySmoothMotion();
+
+        // (2026-12-24 #DT-CAMKEY1) The gamepad's A is also the button of the menus: Resume, a slider or Restart changed
+        // the camera too. Not while the pause or the results are up, nor with the press that closed them.
+        if (UIManager.MenuUp) { menuPress = 2; return; }
+        if (menuPress > 0)
+        {
+            menuPress = player.GetButton("Camera Switcher") ? 2 : menuPress - 1;
+            return;
+        }
         if (player.GetButtonDown("Camera Switcher"))
             NextCamera();
     }

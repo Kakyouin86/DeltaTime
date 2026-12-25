@@ -41643,7 +41643,7 @@ GameObject:
   - component: {fileID: 760395007}
   - component: {fileID: 760395006}
   m_Layer: 0
-  m_Name: Cinamechine Camera (Follow)
+  m_Name: Cinemachine Camera (Follow)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

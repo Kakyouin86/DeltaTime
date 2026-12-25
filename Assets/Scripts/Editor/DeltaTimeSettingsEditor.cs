@@ -50,7 +50,7 @@ public class DeltaTimeSettingsEditor : Editor
     }
 
     /// <summary>(#DT-UISFX2) Every field as DrawDefaultInspector draws it (headers, tooltips, the script row), plus the Preview row
-    /// right under the Win Sound Clips and Hover Sound Clips lists (Leo: "Eso deberia estar inmediatamente ABAJO del array").</summary>
+    /// right under the Win, Hover and Confirm Sound Clips lists (Leo: "Eso deberia estar inmediatamente ABAJO del array").</summary>
     void DrawFieldsWithPreviews()
     {
         serializedObject.Update();
@@ -59,6 +59,9 @@ public class DeltaTimeSettingsEditor : Editor
         while (p.NextVisible(enter))
         {
             enter = false;
+            // (2026-12-24 #SETTINGS-HIDE1) The key does nothing while the panel is off. Hidden only: its value stays.
+            if (p.propertyPath == nameof(DeltaTimeSettings.cheatPanelKey) && ((DeltaTimeSettings)target).cheatPanel == DeltaTimeSettings.OnOff.Off)
+                continue;
             using (new EditorGUI.DisabledScope(p.propertyPath == "m_Script"))
                 EditorGUILayout.PropertyField(p, true);
             if (p.propertyPath == "winSoundClips") DrawPreviewRow("Win Sound Preview", DeltaTimeSettings.WinSoundClip);
@@ -101,7 +104,7 @@ public class DeltaTimeSettingsEditor : Editor
         if (m != null) m.Invoke(null, null);
     }
 
-    /// <summary>The cheat panel's sections in its order: Car, Speed, Screen (Go to scene stays in the panel).</summary>
+    /// <summary>The cheat panel's sections in its order: Car, Game keys, Speed, Screen (Go to scene stays in the panel).</summary>
     static void DrawCheats()
     {
         bool ready = Application.isPlaying && DeltaTimeCheatPanel.Ready;

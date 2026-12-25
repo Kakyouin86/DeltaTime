@@ -80,7 +80,7 @@ public class OsakaStudios : MonoBehaviour
         SkipMode mode = DeltaTimeSettings.OsakaStudiosSkip;
         if (mode == SkipMode.NoSkip || !Input.anyKeyDown)
             return false;
-        if (DeltaTimeCheatPanel.IsOpen || DeltaTimeCheatPanel.CheatKeyDownThisFrame)
+        if (DeltaTimeCheatPanel.BlocksGameInput || DeltaTimeCheatPanel.CheatKeyDownThisFrame)   // (#CHEAT-CLOSE2) nor the press that closes it
             return false;
         if (mode == SkipMode.KeyOrButtonOnly && (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2)))
             return false;

@@ -12,15 +12,15 @@ public class UISounds : MonoBehaviour
     static UISounds instance;
     static bool quiet;
 
-    [Tooltip("Played when a button or slider gets selected (mouse over it, or keyboard / gamepad moving to it).")]
+    [Tooltip("Played when a button or slider gets selected (mouse over it, or keyboard / gamepad moving to it). The Hover Sound picked in the settings wins over it.")]
     public AudioClip hover;
-    [Tooltip("Played when a button is pressed (click, Enter, Space or the gamepad's A / Cross).")]
+    [Tooltip("Played when a button is pressed (click, Enter or the gamepad's A / Cross). The Confirm Sound picked in the settings wins over it.")]
     public AudioClip confirm;
     [Tooltip("Played by BACK buttons (SelectOnHover with Back Sound on) and by Esc leaving a sub-list. Empty = Confirm.")]
     public AudioClip back;
-    [Tooltip("Played when the pause opens. Empty = none.")]
+    [Tooltip("Not used: no script plays it (the pause opens in silence).")]
     public AudioClip pauseOpen;
-    [Tooltip("Played when the pause closes (Resume or the pause key). Empty = none.")]
+    [Tooltip("Not used: no script plays it (the pause closes in silence).")]
     public AudioClip pauseClose;
     [Tooltip("Volume of every menu sound (0-1).")]
     [Range(0f, 1f)] public float volume = 0.8f;

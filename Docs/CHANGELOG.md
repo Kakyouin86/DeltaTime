@@ -2,6 +2,21 @@
 
 Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-19.md](Revision-DeltaTime-2026-12-19.md). Rollback tag: `pre-revision-2026-12-19` (local).
 
+## 2026-12-24
+
+Details, how to undo and the test list: [Changelog-2026-12-24.md](Changelog-2026-12-24.md). What was looked at: [Curation-2026-12-24.md](Curation-2026-12-24.md).
+
+- #CHEAT-CLICK1 #CHEAT-INPUT1 #CHEAT-CLOSE2 While F2 is open the game gets no mouse, keys or gamepad; the press that closes it does nothing in the game.
+- #DT-CHEATS2 Reset car and Next gate only during the race; Go to scene from the pause no longer leaves the next scene without engine sound.
+- #DT-CAMKEY1 The gamepad's A on RESUME or RESTART no longer changes the camera.
+- #DT-RESULTS1 Keys and gamepad wait 0.6 s on the results screen.
+- #DT-SAVE1 The volumes are saved half a second after a change.
+- #AUDIO-LOAD1 The six songs stream.
+- #WEB-EXIT1 The unused `QuitGame` does the same as EXIT.
+- #CURSOR-HIDE1 #EDIT-BLACK1 #SETTINGS-HIDE1 Mouse pointer hidden in builds, no black logo scene while editing, F2 key hidden in the settings while the panel is off.
+- #DT-TIPS2 #DT-NAMES2 Infotips that were not true rewritten; `Cinemachine Camera (Follow)` spelled right.
+- #TOOLS-FIX24 #BUILD-ALL12 #FONTS-EVEN1 #EDITOR-PACKAGES1 #GIT-EOL1 Nine shared tools, four fonts, Visual Studio Editor 2.0.31, `.gitattributes`.
+
 ## 2026-12-19
 
 - #DT-ITCH2 Rebuilt v3.0 (zips 21:37 to 21:43, no code change since 1254d97) uploaded over the four itch.io files with the same names: 21642416 Windows, 21642449 Mac, 21642468 Linux, 21642525 Web (played in the browser, re-ticked; the public page embeds it). A duplicate Web upload (21642519) from a timed-out script was deleted. Build leftovers (Mobile_RPAsset, UnityConnectSettings) restored.

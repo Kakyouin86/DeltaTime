@@ -28,12 +28,13 @@ public class DeltaTimeSettings : ScriptableObject
 
     [Header("Cheat panel (every build, release too)")]
     [Tooltip("The Cheat Panel Key (F2 by default) opens the cheat panel in EVERY build, release too: reset car, next gate, "
-        + "clear best lap, game speed, hide UI, go to scene. Off = no cheat panel "
+        + "clear best lap, the game's own keys (computer car and its difficulty, camera, music), game speed, hide UI, go to "
+        + "scene. While it is open the game gets no mouse, keys or gamepad. Off = no cheat panel "
         + "(nothing opens, every cheat back to normal). The Cheat Panel Key again, Esc or a click outside the panel closes it.")]
     public OnOff cheatPanel = OnOff.On;
 
     [Tooltip("The key that opens and closes the cheat panel (default F2: F1 opens the browser's help in the web build). Any key; "
-        + "pick one the game does not use (W, A, S, D, the arrows, Space, N, C, R, T, O, P and Esc are the game's). While the panel is open, Esc or a click "
+        + "pick one the game does not use (W, A, S, D, the arrows, Space, N, C, R, I, T, O, P, keypad + and -, and Esc are the game's). While the panel is open, Esc or a click "
         + "outside it also closes it. This key never skips the Osaka Studios logo. Live in Play.")]
     public KeyCode cheatPanelKey = KeyCode.F2;
 
@@ -45,10 +46,36 @@ public class DeltaTimeSettings : ScriptableObject
         + "a little of the sides. Live in Play.")]
     public GameScreenShape.Mode screenShape = GameScreenShape.Mode.Exact16x9;
 
+    // (2026-12-25 #DT-SMOOTH1) The physics moves the cars 50 times a second.
+    [Tooltip("On (default) = the cars and the camera are drawn in between the physics steps too (50 a second), so they move in "
+        + "every frame of the screen. Off = as before: on a 60 or 144 Hz screen they stood still in some frames. The driving "
+        + "is the same either way. Live in Play.")]
+    public OnOff smoothMotion = OnOff.On;
+
+    [Header("Pause")]
+    [Tooltip("(2026-12-25 #RESUME-CD1) Seconds counted down on the screen after Resume or Esc, with the race still stopped, to get "
+        + "back to the keys: the big numbers of the start. 1 (default); 0 = it goes on at once. Esc during the count opens the pause "
+        + "again. No count while the start's own countdown is running. Live in Play.")]
+    [Range(0f, 5f)] public float resumeCountdown = 1f;
+
+    /// <summary>(#DT-SONGS1) What happens when a song ends.</summary>
+    public enum SongEnd
+    {
+        [Tooltip("The next song of the list.")]
+        NextSong = 0,
+        [Tooltip("The same song again, until T.")]
+        Repeat = 1,
+    }
+
+    [Header("Music")]
+    [Tooltip("(2026-12-25 #DT-SONGS1) When a song ends. Next Song (default) = the next one of the list, with the same crossfade as T. "
+        + "Repeat = the same song again until T, as before. Live in Play.")]
+    public SongEnd whenASongEnds = SongEnd.NextSong;
+
     [Header("Computer car")]
     [Tooltip("(#DT-AI3) How the computer car (key I) drives. Easy = slower, careful in corners. Normal (default). Hard = faster, "
         + "braver in corners. The player can change it in the pause (AI: ...) and in the cheat panel; their pick is remembered "
-        + "on that computer and wins over this one (the cheat panel's Forget AI pick, or deleting the PlayerPrefs, brings this back). Live in Play.")]
+        + "on that computer and wins over this one (deleting the PlayerPrefs brings this back). Live in Play while there is no pick.")]
     public AIDifficulty aiDifficulty = AIDifficulty.Normal;
 
     /// <summary>(#DT-WIN2) The race-win sounds to pick from (the clips are in Win Sound Clips, same order).</summary>
@@ -107,6 +134,23 @@ public class DeltaTimeSettings : ScriptableObject
     [Tooltip("(#DT-UISFX3) One clip per Confirm Sound, in its order (Assets/Racer Assets/Audio/UI). Filled by the game; change only to swap a sound.")]
     public AudioClip[] confirmSoundClips = new AudioClip[0];
 
+    /// <summary>When the mouse pointer hides. (2026-12-24 #CURSOR-HIDE1)</summary>
+    public enum MousePointerMode
+    {
+        [Tooltip("Never hidden.")]
+        AlwaysVisible = 0,
+        [Tooltip("Hidden when a key is used, back when the mouse moves. In the editor too.")]
+        HiddenWithKeys = 1,
+        [Tooltip("The same, in a build only. In the editor the pointer always shows.")]
+        HiddenInBuildsOnly = 2,
+    }
+
+    [Header("Mouse")]
+    [Tooltip("The mouse pointer. Hidden In Builds Only (default): in a build it hides when a key or a gamepad button is used and "
+        + "comes back when the mouse moves or clicks. Hidden With Keys = the same in the editor too. Always Visible = never "
+        + "hidden. The pause, the results screen and the cheat panel always show it. Live in Play.")]
+    public MousePointerMode mousePointer = MousePointerMode.HiddenInBuildsOnly;
+
     [Header("Osaka Studios logo")]
     [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default, as before) = any key, joystick button "
         + "or mouse click. Key Or Button Only = clicks do not skip (in the web build the first click only gives the game "
@@ -114,11 +158,48 @@ public class DeltaTimeSettings : ScriptableObject
         + "it. Live in Play.")]
     public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;
 
+    /// <summary>The black fade screen while you edit. (2026-12-24 #EDIT-BLACK1)</summary>
+    public enum BlackScreensMode
+    {
+        [Tooltip("Not drawn while you edit; a click goes through it.")]
+        Hidden = 0,
+        [Tooltip("Drawn over everything, as in the scene.")]
+        Shown = 1,
+    }
+
+    [Header("Editor")]
+    [Tooltip("The black fade screen of the logo scene while you edit. Hidden (default) = it does not cover the Scene view nor the "
+        + "Game view, and a click goes through it. Shown = drawn over everything. In Play and in builds it is always there, and "
+        + "nothing in the scene changes.")]
+    public BlackScreensMode editModeBlackScreens = BlackScreensMode.Hidden;
+
+#if UNITY_EDITOR
+    /// <summary>Raised after any change in the Inspector of this asset (editor only).</summary>
+    public static event System.Action EditorSettingsChanged;
+
+    private void OnValidate()
+    {
+        UnityEditor.EditorApplication.delayCall += () => EditorSettingsChanged?.Invoke();
+    }
+#endif
+
+    /// <summary>When the mouse pointer hides (no asset: in builds only).</summary>
+    public static MousePointerMode MousePointerChoice { get { return Current.mousePointer; } }
+
     /// <summary>The cheat panel is allowed (no asset: on).</summary>
     public static bool CheatPanelOn { get { return Current.cheatPanel == OnOff.On; } }
 
     /// <summary>The key that opens / closes the cheat panel (no asset: F2).</summary>
     public static KeyCode CheatPanelKey { get { return Current.cheatPanelKey; } }
+
+    /// <summary>(#DT-SMOOTH1) The cars and the camera are drawn in between the physics steps (no asset: yes).</summary>
+    public static bool SmoothMotionOn { get { return Current.smoothMotion == OnOff.On; } }
+
+    /// <summary>(#RESUME-CD1) Seconds counted down before the race goes on (no asset: 1).</summary>
+    public static float ResumeCountdown { get { return Current.resumeCountdown; } }
+
+    /// <summary>(#DT-SONGS1) A song that ends starts again (no asset: no, the next one comes).</summary>
+    public static bool RepeatSongs { get { return Current.whenASongEnds == SongEnd.Repeat; } }
 
     /// <summary>(#SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (GameScreenShape reads it).</summary>
     public static GameScreenShape.Mode ScreenShape { get { return Current.screenShape; } }

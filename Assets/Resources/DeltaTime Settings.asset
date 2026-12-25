@@ -38,4 +38,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: aa7fe158a03a9fe4a970dfa519b759a1, type: 3}
   - {fileID: 8300000, guid: 2a849a125bcd9b4479efcac883a963a3, type: 3}
   - {fileID: 8300000, guid: 6731b757d6921e3419723622da8eedfb, type: 3}
+  mousePointer: 2
   osakaStudiosSkip: 0
+  editModeBlackScreens: 0

@@ -10,6 +10,7 @@ using TMPro;
 /// resumes the race with Esc (time scale 0) unless the cheat panel is open or the race is over. The buttons of the
 /// pause and results screens call ResumeRace / RestartRace / ExitRace (2026-12-19 #DT-RACEEND1). Other scripts reach it
 /// through UIManager.instance. In Stage 01 on "UI".
+/// (2026-12-25 #RESUME-CD1) Resume and Esc count down first (Settings > Resume Countdown, 1 second) with the race still stopped.
 /// </summary>
 public class UIManager : MonoBehaviour
 {
@@ -20,11 +21,11 @@ public class UIManager : MonoBehaviour
     public TMP_Text lapCounterText;
     [Tooltip("Shows the running lap time (00:00.000, minutes:seconds.thousandths).")]
     public TMP_Text currentLapTimeText;
-    [Tooltip("Shows the best lap time (00:00.000), updated at the end of each lap; --:--.--- until the first full lap.")]
+    [Tooltip("Shows the best lap time (00:00.000), kept between sessions, updated at the end of each lap; --:--.--- until the first full lap.")]
     public TMP_Text bestLapTimeText;
     [Tooltip("Shows the race position (position/cars); only written while rivals are on (RaceManager).")]
     public TMP_Text positionText;
-    [Tooltip("Shows the start countdown numbers; hidden when the countdown reaches 0.")]
+    [Tooltip("Shows the start countdown numbers, and the ones after the pause (#RESUME-CD1); hidden when the countdown reaches 0.")]
     public TMP_Text countDownText;
     [Tooltip("Switched on when the countdown reaches 0 (GO); DisableOverTime on it hides it again.")]
     public TMP_Text goText;
@@ -38,7 +39,7 @@ public class UIManager : MonoBehaviour
     public GameObject pauseScreen;
     [Tooltip("Hidden on the results screen (one track only: nothing to unlock).")]
     public GameObject trackUnlockedMessage;
-    [Tooltip("(#DT-RACEEND1) Button selected when the results screen opens, for keyboard / gamepad (Restart).")]
+    [Tooltip("(#DT-RACEEND1) Button selected on the results screen, for keyboard / gamepad (Restart); 0.6 s after it opens (#DT-RESULTS1).")]
     public Button resultsFirstButton;
     [Tooltip("(#DT-RACEEND1) Button selected when the pause opens, for keyboard / gamepad (Resume).")]
     public Button pauseFirstButton;
@@ -77,8 +78,48 @@ public class UIManager : MonoBehaviour
     [Tooltip("Runtime: on while the race is paused with Esc; the time scale is 0 then (read only, set by the game).")]
     public bool isPaused;
 
-    // (#DT-PAUSE4) AudioListener.pause outlives the scene and Play mode: never leave it on.
-    void OnDestroy() { if (isPaused) AudioListener.pause = false; }
+    /// <summary>(2026-12-24 #DT-CAMKEY1) The pause or the results are on the screen: the gamepad's A presses their buttons.</summary>
+    public static bool MenuUp
+    {
+        get { return (instance != null && instance.isPaused) || (RaceManager.instance != null && RaceManager.instance.raceFinished); }
+    }
+
+    // (2026-12-24 #DT-SAVE1) The volumes are written to disk half a second after the last change (a slider changes them
+    // many times a second); a crash or a closed web tab lost them before.
+    const float SaveDelay = 0.5f;
+    float saveAt = -1f;
+
+    /// <summary>(#DT-SAVE1) A volume changed: PlayerPrefs.Save in half a second (real time).</summary>
+    public void SaveSoon() { saveAt = Time.unscaledTime + SaveDelay; }
+
+    void SaveNow()
+    {
+        if (saveAt < 0f) return;
+        saveAt = -1f;
+        PlayerPrefs.Save();
+    }
+
+    // (2026-12-24 #DT-RESULTS1) A press meant for the race, as the last lap ends, pressed Restart or moved the choice: the
+    // keys and the gamepad wait this long on the results screen. The mouse does not.
+    const float ResultsKeysWait = 0.6f;
+
+    System.Collections.IEnumerator SelectResultsButton()
+    {
+        EventSystem es = EventSystem.current;
+        Select(null);
+        if (es != null) es.sendNavigationEvents = false;
+        yield return new WaitForSecondsRealtime(ResultsKeysWait);
+        if (es != null) es.sendNavigationEvents = true;
+        if (es == null || es.currentSelectedGameObject == null)   // the mouse may be on a button already
+            Select(resultsFirstButton);
+    }
+
+    void OnDestroy()
+    {
+        // (#DT-PAUSE4) AudioListener.pause outlives the scene and Play mode: never leave it on.
+        if (isPaused) AudioListener.pause = false;
+        SaveNow();
+    }
 
     private void Awake()
     {
@@ -99,7 +140,7 @@ public class UIManager : MonoBehaviour
     {
         MusicSwitcher music = FindFirstObjectByType<MusicSwitcher>();
         if (music != null) music.SetVolume(value);
-        else PlayerPrefs.SetFloat(MusicSwitcher.VolumeKey, Mathf.Clamp01(value));
+        else { PlayerPrefs.SetFloat(MusicSwitcher.VolumeKey, Mathf.Clamp01(value)); SaveSoon(); }
     }
 
     /// <summary>(#DT-SOUND2) The music volume changed (O / P, the cheat panel): the slider follows.</summary>
@@ -113,6 +154,7 @@ public class UIManager : MonoBehaviour
     {
         value = Mathf.Clamp01(value);
         PlayerPrefs.SetFloat(SfxKey, value);
+        SaveSoon();
         ApplySfx(value);
     }
 
@@ -139,15 +181,17 @@ public class UIManager : MonoBehaviour
     }
     void Update()
     {
+        if (saveAt >= 0f && Time.unscaledTime >= saveAt) SaveNow();   // (#DT-SAVE1)
         // (2026-12-19 #DT-PAUSE1) Esc while the cheat panel is open only closes the panel.
         // (#DT-RACEEND1) And no pause once the race is over (the results screen is up).
         bool over = RaceManager.instance != null && RaceManager.instance.raceFinished;
         bool pausePressed = Input.GetKeyDown(pauseKey) || (padPause && PadPausePressed());   // (#DT-PAUSE5) the pad pauses too
-        if(pausePressed && !DeltaTimeCheatPanel.IsOpen && !over)
+        if(pausePressed && !DeltaTimeCheatPanel.BlocksGameInput && !over)
         {
             if (isPaused && controlsPanel != null && controlsPanel.activeSelf) { UISounds.Back(); HideControls(); }   // (#DT-KEYS2) Esc on the list: back to the pause
             else PauseUnpause();
         }
+        else CountDown();   // (#RESUME-CD1)
     }
     /// <summary>(2026-12-19 #DT-PAUSE5) Menu / Options (the gamepad template's Start) pressed this frame on any gamepad.</summary>
     static bool PadPausePressed()
@@ -161,9 +205,53 @@ public class UIManager : MonoBehaviour
         return false;
     }
 
+    // (2026-12-25 #RESUME-CD1) Resume was pressed: the number is on the screen and the race still stopped (Is Paused stays on).
+    bool counting;
+    float countLeft;
+
+    /// <summary>(#RESUME-CD1) The pause menu goes, the number comes. False = no count (0 in Settings, or the start is still counting).</summary>
+    bool StartResumeCount()
+    {
+        countLeft = DeltaTimeSettings.ResumeCountdown;
+        if (countLeft <= 0f || countDownText == null || (RaceManager.instance != null && RaceManager.instance.isStarting)) return false;
+        counting = true;
+        pauseScreen.SetActive(false);
+        if (goText != null) goText.gameObject.SetActive(false);   // the GO! of the start, if it was still there
+        countDownText.gameObject.SetActive(true);
+        Select(null);
+        ShowCount();
+        return true;
+    }
+
+    void ShowCount() { countDownText.text = Mathf.CeilToInt(countLeft).ToString(); }
+
+    void StopResumeCount()
+    {
+        if (!counting) return;
+        counting = false;
+        countDownText.gameObject.SetActive(false);
+    }
+
+    /// <summary>(#RESUME-CD1) Real time, never a jump after a long frame. The cheat panel, while open, holds the count.</summary>
+    void CountDown()
+    {
+        if (!counting || DeltaTimeCheatPanel.BlocksGameInput) return;
+        countLeft -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        if (countLeft > 0f) { ShowCount(); return; }
+        StopResumeCount();
+        SetPaused(false);
+    }
+
     public void PauseUnpause()
     {
-        isPaused = !isPaused;
+        if (counting) { StopResumeCount(); SetPaused(true); return; }   // Esc during the count: the menu again
+        if (isPaused && StartResumeCount()) return;
+        SetPaused(!isPaused);
+    }
+
+    void SetPaused(bool paused)
+    {
+        isPaused = paused;
 
         pauseScreen.SetActive(isPaused);
         if (controlsPanel != null) controlsPanel.SetActive(false);
@@ -226,7 +314,7 @@ public class UIManager : MonoBehaviour
             raceResultText.text = "TIME  " + FormatTime(totalTime) + "\nBEST LAP  " + FormatTime(bestLap);
         if (trackUnlockedMessage != null) trackUnlockedMessage.SetActive(false);
         if (resultsScreen != null) resultsScreen.SetActive(true);
-        Select(resultsFirstButton);
+        StartCoroutine(SelectResultsButton());   // (#DT-RESULTS1)
     }
 
     /// <summary>The HUD's time format: 00:00.000 (minutes:seconds.thousandths; #DT-TIME1, Leo: the m and s looked ugly).</summary>
@@ -251,9 +339,9 @@ public class UIManager : MonoBehaviour
         RaceManager.instance.ExitRace();
     }
 
+    /// <summary>The same as Exit (no button calls it now). (2026-12-24 #WEB-EXIT1) It closed the game with no web case.</summary>
     public void QuitGame()
     {
-        Application.Quit();
-        Debug.Log("Game Quit");
+        ExitRace();
     }
 }

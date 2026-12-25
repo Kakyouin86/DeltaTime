@@ -341,11 +341,14 @@ public class CarController : MonoBehaviour
 
     public void LateUpdate()
     {
-        transform.position = theRB.position;
+        // (2026-12-25 #DT-SMOOTH1) The sphere's Transform is where it is drawn between two physics steps (its Interpolate is on);
+        // theRB.position only moves 50 times a second.
+        transform.position = DeltaTimeSettings.SmoothMotionOn ? theRB.transform.position : theRB.position;
     }
 
     public void FixedUpdate()
     {
+        if (DeltaTimeSettings.SmoothMotionOn) transform.position = theRB.position;   // (#DT-SMOOTH1) the ground rays start where the physics has the car
         grounded = false;
 
         RaycastHit hit;

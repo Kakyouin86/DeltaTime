@@ -1,26 +1,28 @@
 /*
  *  DeltaTimeCheatPanel.cs  (runtime, 2026-12-19 #DT-CHEATS1)
  *
- *  The same panel and look as the other games' cheat panels: top-left, solid dark background, bold centered yellow
- *  titles, buttons share the row, ON switches green with white bold text, the hovered button's explanation by the mouse,
- *  the scene list in its own box to the right. What this game can use: reset car, next gate, clear best lap, game speed,
- *  hide UI, go to scene.
+ *  Top-left, solid dark background, bold centered yellow titles, buttons share the row, ON switches green with white
+ *  bold text, the hovered button's explanation by the mouse, the scene list in its own box to the right. What this game
+ *  can use: reset car, next gate, clear best lap, the game's own keys (computer car and its difficulty, camera, music),
+ *  game speed, hide UI, go to scene.
  *
  *  The Cheat Panel Key (DeltaTimeSettings, F2 by default) opens / closes it in every build, release too.
  *  DeltaTimeSettings > Cheat Panel = Off turns it off for a build without cheats. Nothing to place in a scene: it spawns
  *  itself once (DontDestroyOnLoad) after the first scene loads. Esc or a click outside the panel also closes it. While it
- *  is open the EventSystem's input module is off, so a click on the panel does not also click something behind it; it
- *  goes back on when the panel closes. The game keeps running. Esc closes the panel only: it does not also pause the race.
+ *  is open the game gets no mouse, keys or gamepad: the menus read an input that does nothing and Rewired's controllers
+ *  are off (2026-12-24 #CHEAT-CLICK1 #CHEAT-INPUT1). They come back when the press that closed the panel is let go
+ *  (#CHEAT-CLOSE2). The game keeps running. Esc closes the panel only: it does not also pause the race.
  *
  *  Every button except Go to scene is also in Tools ▸ DeltaTime Settings ("QA cheats (Play only)"): both call the
  *  shared Do / PickSpeed below. Every cheat is logged as [Cheats] and as a [Diag] EVENT [Cheats] line.
- *  The old key I (turn on the computer car) was removed from the game (#DT-AIKEY1).
  */
 
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 
 public class DeltaTimeCheatPanel : MonoBehaviour
 {
@@ -36,8 +38,15 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     private static readonly float[] Speeds = { 0.25f, 0.5f, 1f, 2f, 3f, 4f, 5f, 6f };   // one row, as in the other panels
     private static bool hideUi;
 
-    // What the panel switched off, so closing it puts back only that.
+    // What the panel switched off, so closing it puts back only that: menus read through a module of the old input
+    // (the logo's scene), menus of the Input System (the stage), and Rewired's controllers (#CHEAT-INPUT1).
     private static readonly List<BaseInputModule> mutedModules = new List<BaseInputModule>();
+    private static readonly List<InputActionAsset> mutedActions = new List<InputActionAsset>();
+    private static readonly List<Rewired.Controller> offControllers = new List<Rewired.Controller>();
+    // (2026-12-24 #CHEAT-CLOSE2) The click or key that closes the panel is not for the game either: nothing comes back
+    // until it is let go.
+    private static bool returning;
+    private static int closedFrame = -10;
     // What Hide UI switched off: overlay canvases moved to a display nothing draws, camera canvases disabled.
     private static readonly Dictionary<Canvas, int> movedCanvases = new Dictionary<Canvas, int>();
     private static readonly List<Canvas> disabledCanvases = new List<Canvas>();
@@ -55,6 +64,10 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     /// <summary>The panel is open: the game ignores the presses made on it (the logo's skip).</summary>
     public static bool IsOpen { get { return open; } }
 
+    /// <summary>The panel is open, or the press that closed it is still down: the game reads no clicks, keys or gamepad.
+    /// Everything that reads Unity's Input by itself asks this.</summary>
+    public static bool BlocksGameInput { get { return open || returning || Time.frameCount - closedFrame <= 1; } }
+
     /// <summary>The key that opens / closes the panel (DeltaTimeSettings > Cheat Panel Key, F2 by default).</summary>
     public static KeyCode CheatKey { get { return DeltaTimeSettings.CheatPanelKey; } }
 
@@ -67,13 +80,18 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     /// <summary>Cheat Panel is On in DeltaTimeSettings.</summary>
     public static bool Allowed { get { return DeltaTimeSettings.CheatPanelOn; } }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
         instance = null;
         open = false;
         speed = 1f;
         hideUi = false;
+        returning = false;
+        closedFrame = -10;
         mutedModules.Clear();
+        mutedActions.Clear();
+        offControllers.Clear();
         movedCanvases.Clear();
         disabledCanvases.Clear();
     }
@@ -93,6 +111,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         if (instance == this)
         {
             SetOpen(false);
+            ReturnGameInput(true);
             SetHideUi(false);
             if (speed != 1f) SetSpeed(1f);
             instance = null;
@@ -112,6 +131,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         {
             // Cheat Panel turned Off during Play: everything back to normal.
             if (open) SetOpen(false);
+            ReturnGameInput(false);
             if (speed != 1f) SetSpeed(1f);
             if (hideUi) SetHideUi(false);
             return;
@@ -122,8 +142,9 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         if (Input.GetKeyDown(CheatKey))
             SetOpen(!open);
 
-        if (open)
-            MuteInputModules();   // a scene change brings a new EventSystem
+        if (open || returning)
+            StopGameInput();      // a scene change brings a new EventSystem, a pad can be plugged in
+        ReturnGameInput(false);
 
         if (hideUi && Time.unscaledTime >= nextUiScan)
         {
@@ -148,16 +169,67 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         open = value;
         if (value)
         {
+            returning = false;
             status = "";
-            MuteInputModules();
+            StopGameInput();
             Log("Panel open (" + CheatKeyName + ").");
         }
-        else
+        else if (wasOpen)
         {
-            RestoreInputModules();
-            if (wasOpen)
-                Log("Panel closed (game input back).");
+            returning = true;   // ReturnGameInput ends it
+            closedFrame = Time.frameCount;
+            Log("Panel closed (game input back).");
         }
+    }
+
+    /// <summary>(2026-12-24 #CHEAT-CLOSE2) The game listens again once the click or key that closed the panel is up.
+    /// <paramref name="now"/> = without waiting (the panel is going away).</summary>
+    private static void ReturnGameInput(bool now)
+    {
+        if (!returning)
+            return;
+        if (!now && (Time.frameCount - closedFrame <= 1
+            || Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2)
+            || Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1) || Input.GetMouseButtonUp(2)
+            || Input.GetKey(KeyCode.Escape) || Input.GetKey(CheatKey)))
+            return;
+        returning = false;
+        RestoreInputModules();
+        for (int i = 0; i < offControllers.Count; i++)
+            if (offControllers[i] != null)
+                offControllers[i].enabled = true;
+        offControllers.Clear();
+    }
+
+    /// <summary>(2026-12-24 #CHEAT-INPUT1) No mouse, keys or gamepad for the game: the menus, and Rewired (car, camera,
+    /// music). What reads Unity's Input by itself (pause key, the logo's skip) asks BlocksGameInput.</summary>
+    private static void StopGameInput()
+    {
+        MuteInputModules();
+        if (!Rewired.ReInput.isReady)
+            return;
+        foreach (Rewired.Controller c in Rewired.ReInput.controllers.Controllers)
+        {
+            if (c == null || !c.enabled)
+                continue;
+            c.enabled = false;
+            if (!offControllers.Contains(c))
+                offControllers.Add(c);
+        }
+    }
+
+    // (2026-12-24 #CHEAT-CLICK1) Switching the module off was not enough: the EventSystem keeps its current module and goes
+    // on using it. It now reads from a mouse and keys that do nothing.
+    private sealed class NoInput : BaseInput
+    {
+        public override bool mousePresent { get { return false; } }
+        public override bool GetMouseButtonDown(int button) { return false; }
+        public override bool GetMouseButtonUp(int button) { return false; }
+        public override bool GetMouseButton(int button) { return false; }
+        public override Vector2 mouseScrollDelta { get { return Vector2.zero; } }
+        public override int touchCount { get { return 0; } }
+        public override float GetAxisRaw(string axisName) { return 0f; }
+        public override bool GetButtonDown(string buttonName) { return false; }
     }
 
     private static void MuteInputModules()
@@ -166,19 +238,37 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         if (es == null)
             return;
         BaseInputModule module = es.GetComponent<BaseInputModule>();
-        if (module != null && module.enabled)
+        InputSystemUIInputModule ui = module as InputSystemUIInputModule;
+        if (ui != null)
         {
-            module.enabled = false;
-            mutedModules.Add(module);
+            // The Input System's module does not look at inputOverride: its actions stop.
+            InputActionAsset actions = ui.actionsAsset;
+            if (actions != null && actions.enabled)
+            {
+                actions.Disable();
+                if (!mutedActions.Contains(actions))
+                    mutedActions.Add(actions);
+            }
+            return;
         }
+        if (module == null || module.inputOverride is NoInput)
+            return;
+        NoInput none = es.GetComponent<NoInput>();
+        module.inputOverride = none != null ? none : es.gameObject.AddComponent<NoInput>();
+        if (!mutedModules.Contains(module))
+            mutedModules.Add(module);
     }
 
     private static void RestoreInputModules()
     {
         for (int i = 0; i < mutedModules.Count; i++)
             if (mutedModules[i] != null)
-                mutedModules[i].enabled = true;
+                mutedModules[i].inputOverride = null;
         mutedModules.Clear();
+        for (int i = 0; i < mutedActions.Count; i++)
+            if (mutedActions[i] != null)
+                mutedActions[i].Enable();
+        mutedActions.Clear();
     }
 
     // ── GUI ─────────────────────────────────────────────────────────────────────────────
@@ -526,6 +616,12 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         CarControllerV2 car = FindFirstObjectByType<CarControllerV2>();
         bool noRace = car == null || RaceManager.instance == null || RaceManager.instance.allCheckpoints == null
             || RaceManager.instance.allCheckpoints.Length == 0;
+        // (2026-12-24 #DT-CHEATS2) After the last lap, or before GO, a gate gave a lap of 00:00.000 as the best one.
+        if (!noRace && (cheat == Cheat.ResetCar || cheat == Cheat.NextGate))
+        {
+            if (RaceManager.instance.raceFinished) { p.Say("The race is over: Restart first."); return; }
+            if (RaceManager.instance.isStarting) { p.Say("Wait for GO."); return; }
+        }
         switch (cheat)
         {
             case Cheat.ResetCar:
@@ -537,6 +633,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
             case Cheat.NextGate:
                 if (noRace) { p.Say("No race in this scene."); break; }
                 int gate = car.nextCheckpoint;
+                car.MarkLapAsCheated();   // (2026-12-25 #DT-BESTLAP1) this lap is not kept as the best one
                 car.PlaceAtGate(gate);
                 p.Say(gate == 0 ? "Car on the finish line: the lap ends (its time is not a real one: Clear best lap)."
                                 : "Car on gate {0} of {1}: it counts as passed.", gate + 1, RaceManager.instance.allCheckpoints.Length);
@@ -673,7 +770,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         {
             case Cheat.ResetCar: return "Puts the car back on the last lap gate it passed, stopped and facing the road (as R does, without its 2 s wait).";
             case Cheat.NextGate: return "Moves the car onto the next lap gate, facing the road: it counts as passed. On the finish line the lap ends (its time is not a real one).";
-            case Cheat.ClearBestLap: return "Clears the best lap time (after laps made with Next gate).";
+            case Cheat.ClearBestLap: return "Clears the best lap time, the one kept between sessions too.";
             case Cheat.HideUi: return "Hides the HUD (lap, times, track name) for clean shots. Click again to show it.";
             case Cheat.ComputerCar: return "Switches the computer car on (it drives the track by itself, as key I) or off (key I cannot switch it off).";
             case Cheat.NextCamera: return "Changes to the next camera view, as key C. The button shows the view in use.";
@@ -949,6 +1046,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     private void GoToScene(int buildIndex, string sceneName)
     {
         if (UIManager.instance != null) UIManager.instance.isPaused = false;   // the pause stays with the old scene
+        AudioListener.pause = false;   // (2026-12-24 #DT-CHEATS2) from the pause, the next scene had no engine or hits
         Time.timeScale = speed;
         UnityEngine.SceneManagement.SceneManager.LoadScene(buildIndex);
         Say("Loading {0}.", sceneName);

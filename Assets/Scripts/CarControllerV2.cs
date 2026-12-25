@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// The player car: a Rigidbody pushed by force, with steering modes, side grip, Brake / Handbrake, step-up, ground
-/// rays, mesh tilt, wheels, dust, engine / skid sounds, lap timing (laps go on, best lap shown), Reset to the last lap
+/// rays, mesh tilt, wheels, dust, engine / skid sounds, lap timing (best lap shown; the race ends after Race Manager > Total Laps), Reset to the last lap
 /// gate and the fall reset. In Stage 01 it is on "Player (Star Sparrow)", the car the player drives ("Player (Car) v2"
 /// is a switched-off copy). Key I (Rewired action "Enable AI") switches on The AI, the computer car.
 /// </summary>
@@ -213,11 +213,11 @@ public class CarControllerV2 : MonoBehaviour
     public bool beforeFirstLine = true;
     [Tooltip("Runtime: lap number shown on the HUD as lap/total, starting at 1; after the last lap (Race Manager > Total Laps) the race ends (read only, set by the game).")]
     public int currentLap = 1;
-    [Tooltip("(2026-12-19 #DT-RACEEND1) Runtime: seconds since GO, all laps together; the time on the results screen (read only, set by the game).")]
+    [Tooltip("(2026-12-19 #DT-RACEEND1) Runtime: seconds since the car first crossed the start line (#DT-LAP2), all laps together; the time on the results screen (read only, set by the game).")]
     public float raceTime;
     [Tooltip("Runtime: seconds on the current lap (read only, set by the game).")]
     public float lapTime;
-    [Tooltip("Runtime: best lap in seconds, 0 = none yet (read only, set by the game).")]
+    [Tooltip("Runtime: best lap in seconds, 0 = none yet; it starts with the one kept from other sessions (#DT-BESTLAP1; read only, set by the game).")]
     public float bestLapTime;
 
     [Header("Reset To Track")]
@@ -259,10 +259,13 @@ public class CarControllerV2 : MonoBehaviour
     [Tooltip("Runtime: on while the Rewired action \"Brake\" is held (read only, set by the game).")]
     public bool brakeInput;
 
+    private RigidbodyInterpolation sceneInterpolation;   // (#DT-SMOOTH1)
+
     void Awake()
     {
         player = ReInput.players.GetPlayer(playerId);
         theRB = GetComponent<Rigidbody>();
+        sceneInterpolation = theRB.interpolation;
         originalMass = theRB.mass;
         originalLinearDamping = theRB.linearDamping;
         originalAngularDamping = theRB.angularDamping;
@@ -277,6 +280,10 @@ public class CarControllerV2 : MonoBehaviour
     {
         // (2026-12-19 #DT-AWAKE1) Was in Awake: UIManager.instance could still be empty there (Awake order is not fixed).
         ShowLap();
+
+        // (2026-12-25 #DT-BESTLAP1) The best lap of other sessions (it was forgotten at every restart).
+        bestLapTime = PlayerPrefs.GetFloat(BestLapKey, 0f);
+        if (bestLapTime > 0f) UIManager.instance.bestLapTimeText.text = UIManager.FormatTime(bestLapTime);
 
         // (#DT-FALL1) The fall line: under the lowest checkpoint of the track.
         if (fallResetDepth > 0f && RaceManager.instance != null)
@@ -470,8 +477,18 @@ public class CarControllerV2 : MonoBehaviour
         }
     }
 
+    /// <summary>(2026-12-25 #DT-SMOOTH1) With Settings > Smooth Motion the car is drawn in between the physics steps.
+    /// Off = the Rigidbody's Interpolate of the scene.</summary>
+    void ApplySmoothMotion()
+    {
+        RigidbodyInterpolation wanted = DeltaTimeSettings.SmoothMotionOn ? RigidbodyInterpolation.Interpolate : sceneInterpolation;
+        if (theRB.interpolation != wanted) theRB.interpolation = wanted;
+    }
+
     void Update()
     {
+        ApplySmoothMotion();
+
         // (#DT-PAUSE1) While the race is paused (Esc) nothing here runs: R moved the car under the pause screen.
         if (UIManager.instance != null && UIManager.instance.isPaused)
             return;
@@ -513,10 +530,11 @@ public class CarControllerV2 : MonoBehaviour
             UIManager.instance.currentLapTimeText.text = string.Format("{0:00}:{1:00}.{2:000}", ts.Minutes, ts.Seconds, ts.Milliseconds);
 
             // --- Calculate movement from position ---
-            Vector3 deltaPos = transform.position - lastPosition;
+            // (#DT-SMOOTH1) By the physics position, not the drawn one: the dust is the same with Smooth Motion on or off.
+            Vector3 deltaPos = theRB.position - lastPosition;
             float movedDistance = deltaPos.magnitude;
             bool isMoving = movedDistance > 0.01f;
-            lastPosition = transform.position;
+            lastPosition = theRB.position;
 
             float turnInput = player.GetAxis("Horizontal");
             bool slowingDown = isMoving && movedDistance < lastMovedDistance;
@@ -663,8 +681,27 @@ public class CarControllerV2 : MonoBehaviour
         }
     }
 
+    /// <summary>(2026-12-25 #DT-BESTLAP1) Where the best lap is kept between sessions, in seconds.</summary>
+    public const string BestLapKey = "DeltaTime.BestLap";
+    private bool lapWithCheat;   // Next gate was used in this lap: its time is not a real one, it is not kept
+
+    /// <summary>(#DT-BESTLAP1) The F2 panel's Next gate: this lap does not count as a record.</summary>
+    public void MarkLapAsCheated() { lapWithCheat = true; }
+
+    /// <summary>(#DT-BESTLAP1) A real lap faster than the kept one replaces it, on disk at once.</summary>
+    void KeepBestLap(float seconds)
+    {
+        float kept = PlayerPrefs.GetFloat(BestLapKey, 0f);
+        if (seconds <= 0f || (kept > 0f && seconds >= kept)) return;
+        PlayerPrefs.SetFloat(BestLapKey, seconds);
+        PlayerPrefs.Save();
+        GameDiagnostics.Event("Race", "New best lap kept: " + seconds.ToString("F3") + " s", this);
+    }
+
     public void LapCompleted()
     {
+        if (!lapWithCheat) KeepBestLap(lapTime);
+        lapWithCheat = false;
         GameDiagnostics.Event("Race", "Lap " + currentLap + " in " + lapTime.ToString("F3") + " s", this);
         currentLap++;
 
@@ -691,7 +728,6 @@ public class CarControllerV2 : MonoBehaviour
         ShowLap();
     }
 
-    /// <summary>(#DT-RACEEND1) The HUD lap counter: "lap/total" (just the lap when Total Laps is 0).</summary>
     /// <summary>Switches the computer car (The AI) on or off: key I (on only) and the F2 panel's Computer car switch (#DT-KEYS1).</summary>
     public void SetComputerCar(bool on, string how)
     {
@@ -701,6 +737,7 @@ public class CarControllerV2 : MonoBehaviour
         GameDiagnostics.Event("Race", "Computer car switched " + (on ? "on" : "off") + " (" + how + ")", this);
     }
 
+    /// <summary>(#DT-RACEEND1) The HUD lap counter: "lap/total" (just the lap when Total Laps is 0).</summary>
     void ShowLap()
     {
         int total = RaceManager.instance != null ? RaceManager.instance.totalLaps : 0;
@@ -763,6 +800,8 @@ public class CarControllerV2 : MonoBehaviour
     public void ClearBestLap()
     {
         bestLapTime = 0f;
+        PlayerPrefs.DeleteKey(BestLapKey);   // (#DT-BESTLAP1)
+        PlayerPrefs.Save();
         UIManager.instance.bestLapTimeText.text = "--:--.---";   // (#DT-TIME1) as at the start: no best lap yet
     }
 }

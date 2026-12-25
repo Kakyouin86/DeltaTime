@@ -122,7 +122,9 @@ public class CarControllerV2 : MonoBehaviour
     [Tooltip("Speed in m/s at which steering reaches full strength in With Inertia and Speed Scaled; slower = weaker turning. Lower = sharper turns at low speed.")]
     public float inertiaFactor = 10f;
     private Vector3 lastPosition;
-    private float lastMovedDistance;
+    private float movedDistance;       // (#DT-DUST2) by physics step, not by frame
+    private bool isMoving, slowingDown;
+    private float lastDustStepTime;
 
     [Header("Brake Settings")]
     [Tooltip("Normal = full Brake Force. Soft = Brake Force x Soft Brake Factor.")]
@@ -531,14 +533,20 @@ public class CarControllerV2 : MonoBehaviour
 
             // --- Calculate movement from position ---
             // (#DT-SMOOTH1) By the physics position, not the drawn one: the dust is the same with Smooth Motion on or off.
-            Vector3 deltaPos = theRB.position - lastPosition;
-            float movedDistance = deltaPos.magnitude;
-            bool isMoving = movedDistance > 0.01f;
-            lastPosition = theRB.position;
+            // (#DT-DUST2) Only on frames with a new physics step, and per step: on a fast screen the body stands still between steps, so
+            // "slowing down" was never true from about 100 fps and the braking dust did not show.
+            int steps = Mathf.RoundToInt((Time.fixedTime - lastDustStepTime) / Time.fixedDeltaTime);
+            if (steps > 0)
+            {
+                float moved = (theRB.position - lastPosition).magnitude / steps;
+                isMoving = moved > 0.01f;
+                slowingDown = isMoving && moved < movedDistance;
+                movedDistance = moved;
+                lastPosition = theRB.position;
+                lastDustStepTime = Time.fixedTime;
+            }
 
             float turnInput = player.GetAxis("Horizontal");
-            bool slowingDown = isMoving && movedDistance < lastMovedDistance;
-            lastMovedDistance = movedDistance;
 
             if (debugMode == DebugMode.On)
             {

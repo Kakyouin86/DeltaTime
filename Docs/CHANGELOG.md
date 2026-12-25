@@ -2,6 +2,10 @@
 
 Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-19.md](Revision-DeltaTime-2026-12-19.md). Rollback tag: `pre-revision-2026-12-19` (local).
 
+## 2026-12-25
+
+- #DT-VSYNC1 Project Settings ▸ Quality: vertical sync on (VSync Count = Every V Blank) in the two levels, as in the other games. Without it the picture could tear and the graphics card worked at full speed for nothing. The race does not change: it runs on the fixed step. Not seen in a build. To test: a Windows build, turn fast: no horizontal cut in the picture. To undo: VSync Count = Don't Sync.
+
 ## 2026-12-24
 
 Details, how to undo and the test list: [Changelog-2026-12-24.md](Changelog-2026-12-24.md). What was looked at: [Curation-2026-12-24.md](Curation-2026-12-24.md).

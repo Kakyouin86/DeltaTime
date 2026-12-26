@@ -55,6 +55,10 @@ public class UIManager : MonoBehaviour
     public string sfxParameter = "SFX Volume";
     [Tooltip("Pause button text that shows the computer car's difficulty (AI: EASY / NORMAL / HARD); the button changes it.")]
     public TMP_Text aiDifficultyText;
+    [Tooltip("(#VIBRATE2) Pause button text: VIBRATION: ON / OFF. The button is hidden while Settings > Vibration is Off.")]
+    public TMP_Text vibrationText;
+    [Tooltip("(#VSYNC1) Pause button text: VSYNC: ON / OFF. The button is hidden on the web, where the page always follows the screen.")]
+    public TMP_Text vSyncText;
     [Tooltip("(#DT-KEYS2) The controls list (the game's keys), shown by the pause's CONTROLS button; BACK or Esc closes it.")]
     public GameObject controlsPanel;
     [Tooltip("(#DT-KEYS2) The pause's CONTROLS button (selected again when the list closes).")]
@@ -133,6 +137,7 @@ public class UIManager : MonoBehaviour
         if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(SfxKey, 1f));
         if (musicSlider != null) musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(MusicSwitcher.VolumeKey, 1f));
         ShowAIDifficulty();
+        ShowSwitches();
     }
 
     /// <summary>(#DT-SOUND2) Music slider: the music volume, as O / P.</summary>
@@ -171,6 +176,35 @@ public class UIManager : MonoBehaviour
         DeltaTimeSettings.PickAIDifficulty(next);
         ShowAIDifficulty();
         GameDiagnostics.Event("AI", "Difficulty " + next + " (pause)", this);
+    }
+
+    /// <summary>(#VIBRATE2) Pause button: vibration on or off (remembered).</summary>
+    public void ToggleVibration()
+    {
+        GameVibration.On = !GameVibration.On;
+        ShowSwitches();
+    }
+
+    /// <summary>(#VSYNC1) Pause button: vertical sync on or off (remembered).</summary>
+    public void ToggleVSync()
+    {
+        GameVSync.On = !GameVSync.On;
+        ShowSwitches();
+    }
+
+    /// <summary>(#VIBRATE2, #VSYNC1) Writes both options on their buttons, and hides the ones this machine cannot use.</summary>
+    void ShowSwitches()
+    {
+        if (vibrationText != null)
+        {
+            vibrationText.text = "VIBRATION: " + (GameVibration.On ? "ON" : "OFF");
+            vibrationText.transform.parent.gameObject.SetActive(GameVibration.CanBeOffered);
+        }
+        if (vSyncText != null)
+        {
+            vSyncText.text = "VSYNC: " + (GameVSync.On ? "ON" : "OFF");
+            vSyncText.transform.parent.gameObject.SetActive(GameVSync.CanBeOffered);
+        }
     }
 
     /// <summary>(#DT-AI3) Writes the difficulty on the pause button.</summary>
@@ -330,12 +364,10 @@ public class UIManager : MonoBehaviour
             UISounds.SelectQuietly(button != null ? button.gameObject : null);   // (#DT-UISFX1) no Hover sound for the menu's own pick
     }
 
-    /// <summary>Exit button (pause and results screens): see RaceManager.ExitRace.</summary>
+    /// <summary>Exit button (pause and results screens): see RaceManager.ExitRace. (2026-12-25 #DT-EXITSFX1) The game stays
+    /// paused until the Confirm sound ends; RaceManager lets the time and the sound run again just before leaving.</summary>
     public void ExitRace()
     {
-        Time.timeScale = 1f;
-        isPaused = false;
-        AudioListener.pause = false;   // (#DT-PAUSE4)
         RaceManager.instance.ExitRace();
     }
 

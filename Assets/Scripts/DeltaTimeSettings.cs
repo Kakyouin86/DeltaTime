@@ -52,6 +52,14 @@ public class DeltaTimeSettings : ScriptableObject
         + "is the same either way. Live in Play.")]
     public OnOff smoothMotion = OnOff.On;
 
+    // (2026-12-25 #VIBRATE1)
+    [Header("Vibration")]
+    [Tooltip("What vibrates with a crash, a landing and the end of the race: the gamepad, the phone, or both (default). Only what is being played with; with the "
+        + "keyboard nothing. An iPhone does not let a web page vibrate it. Live in Play.")]
+    public GameVibration.Mode vibration = GameVibration.Mode.GamepadAndPhone;
+    [Tooltip("How strong all the vibrations are: 1 = as made, 0 = nothing. Live in Play.")]
+    [Range(0f, 1f)] public float vibrationStrength = 1f;
+
     [Header("Pause")]
     [Tooltip("(2026-12-25 #RESUME-CD1) Seconds counted down on the screen after Resume or Esc, with the race still stopped, to get "
         + "back to the keys: the big numbers of the start. 1 (default); 0 = it goes on at once. Esc during the count opens the pause "

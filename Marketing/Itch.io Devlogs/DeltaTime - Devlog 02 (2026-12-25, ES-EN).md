@@ -1,0 +1,49 @@
+# Δt (DeltaTime) — Devlog 02: v3.01 (2026-12-25, ES / EN)
+
+**NOT POSTED.** It goes up with the 3.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
+
+**Before posting:** the vibration felt on a real gamepad; the mist seen in the web build.
+
+**The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
+
+**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
+
+**Post type:** Update. **Tags:** racing, timetrial, update.
+
+## Text to paste
+
+```text
+TÍTULO: Δt (DeltaTime) v3.01: Tu Mejor Vuelta Queda Guardada
+
+Una carrera más suave, y con memoria.
+
+- Tu mejor vuelta queda guardada aunque cierres el juego.
+- El joystick vibra con los choques, al caer de un salto y al terminar la carrera. Cuanto más fuerte el choque, más vibra.
+- En la pausa podés apagar la vibración y el VSync.
+- El auto y la cámara se mueven suaves en cualquier monitor.
+- Una cuenta de un segundo al volver de la pausa.
+- Al terminar una canción, entra la siguiente.
+- El botón A en la pausa ya no cambia la cámara, y un click en el fondo ya no deja las teclas muertas.
+- Un botón apretado justo en la meta ya no reinicia la carrera.
+- El volumen queda como lo dejaste.
+- Letra nueva en toda la pantalla, y una niebla que ya no se corta en líneas rectas ni en cuadrados.
+- El sonido de EXIT se escucha entero.
+
+--------
+
+TITLE: Δt (DeltaTime) v3.01: Your Best Lap Is Now Saved
+
+A smoother race, and one that remembers.
+
+- Your best lap is kept even if you close the game.
+- The gamepad vibrates with crashes, landings and the end of the race. The harder the crash, the stronger it is.
+- In the pause you can turn off vibration and VSync.
+- The car and the camera move smoothly on any monitor.
+- A one second countdown when you come back from the pause.
+- When a song ends, the next one starts.
+- The A button in the pause no longer changes the camera, and a click on the background no longer leaves the keys dead.
+- A button pressed right at the finish no longer restarts the race.
+- The volume stays as you left it.
+- New lettering on every screen, and mist that no longer cuts in straight lines or squares.
+- The EXIT sound plays to the end.
+```

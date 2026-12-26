@@ -147,7 +147,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 3.0
+  bundleVersion: 3.01
   preloadedAssets:
   - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   metroInputSource: 0
@@ -864,14 +864,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: WipeOut
+  metroPackageName: DeltaTime
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: WipeOut
+  metroApplicationDescription: DeltaTime
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0
@@ -945,7 +945,7 @@ PlayerSettings:
   cloudProjectId: 56ac6a30-1a58-4964-a864-863e1271df65
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: WipeOut 2025-09-27_10-11-31
+  projectName: DeltaTime
   organizationId: unity_db4p0qdwz4xrea
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

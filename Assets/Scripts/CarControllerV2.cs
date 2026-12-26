@@ -262,6 +262,8 @@ public class CarControllerV2 : MonoBehaviour
     public bool brakeInput;
 
     private RigidbodyInterpolation sceneInterpolation;   // (#DT-SMOOTH1)
+    private const float LandingAirSeconds = 0.35f;
+    private float airTime;   // (#VIBRATE1)
 
     void Awake()
     {
@@ -305,6 +307,12 @@ public class CarControllerV2 : MonoBehaviour
         currentSpeed = theRB.linearVelocity.magnitude;
 
         GroundCheck();
+
+        // (2026-12-25 #VIBRATE1) Down again after a real jump: a bump does not count, nor the drop at the start.
+        if (isGrounded && airTime > LandingAirSeconds && RaceManager.instance != null && !RaceManager.instance.isStarting
+            && RaceManager.instance.playerCarV2 == this)
+            GameVibration.Play(playerId, 0.4f, 0.12f);
+        airTime = isGrounded ? 0f : airTime + Time.fixedDeltaTime;
 
         if (isGrounded)
         {

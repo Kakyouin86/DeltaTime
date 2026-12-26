@@ -62,6 +62,8 @@ public class DeltaTimeSettingsEditor : Editor
             // (2026-12-24 #SETTINGS-HIDE1) The key does nothing while the panel is off. Hidden only: its value stays.
             if (p.propertyPath == nameof(DeltaTimeSettings.cheatPanelKey) && ((DeltaTimeSettings)target).cheatPanel == DeltaTimeSettings.OnOff.Off)
                 continue;
+            if (p.propertyPath == nameof(DeltaTimeSettings.vibrationStrength) && ((DeltaTimeSettings)target).vibration == GameVibration.Mode.Off)
+                continue;
             using (new EditorGUI.DisabledScope(p.propertyPath == "m_Script"))
                 EditorGUILayout.PropertyField(p, true);
             if (p.propertyPath == "winSoundClips") DrawPreviewRow("Win Sound Preview", DeltaTimeSettings.WinSoundClip);

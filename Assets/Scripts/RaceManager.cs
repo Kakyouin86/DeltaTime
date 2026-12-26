@@ -198,6 +198,7 @@ public class RaceManager : MonoBehaviour
         float best = playerCarV2 != null ? playerCarV2.bestLapTime : 0f;
         GameDiagnostics.Event("Race", "Finished: " + totalLaps + " laps in " + total.ToString("F3") + " s, best lap " + best.ToString("F3") + " s", this);
         UIManager.instance.ShowResults(total, best);
+        GameVibration.Play(playerCarV2 != null ? playerCarV2.playerId : 0, 0.5f, 0.3f);   // (2026-12-25 #VIBRATE1)
         if (winSound != null)   // (#DT-WIN1)
         {
             AudioClip pick = DeltaTimeSettings.WinSoundClip;   // (#DT-WIN2) the one picked in Settings
@@ -241,10 +242,23 @@ public class RaceManager : MonoBehaviour
     }
 
     /// <summary>(#DT-RACEEND1) Exit (results screen and pause): closes the game. The web build cannot close its page,
-    /// so there it goes back to the start (the Osaka Studios logo). In the Editor it stops Play.</summary>
+    /// so there it goes back to the start (the Osaka Studios logo). In the Editor it stops Play.
+    /// (2026-12-25 #DT-EXITSFX1) It waits for the button's Confirm sound first: closing at once cut it.</summary>
     public void ExitRace()
     {
+        if (leaving) return;   // a second press while the sound plays
+        leaving = true;
         GameDiagnostics.Event("Race", "Exit", this);
+        StartCoroutine(LeaveAfterConfirm());
+    }
+
+    private bool leaving;
+
+    private System.Collections.IEnumerator LeaveAfterConfirm()
+    {
+        yield return new WaitForSecondsRealtime(UISounds.ConfirmSeconds);
+        Time.timeScale = 1f;
+        AudioListener.pause = false;   // (#DT-PAUSE4)
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #elif UNITY_WEBGL

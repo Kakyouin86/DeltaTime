@@ -5,6 +5,7 @@
 | Document | What it is |
 |---|---|
 | [CHANGELOG.md](CHANGELOG.md) | Everything in short, newest on top |
+| [Changelog-2026-12-26-Fingers.md](Changelog-2026-12-26-Fingers.md) | The race with fingers on a phone: buttons, the screen of a phone, the web page (TAP TO PLAY, full screen, the game's icon) (#DT-TOUCH1, #DT-WEB-PHONE1) |
 | [Changelog-2026-12-25-Vibration.md](Changelog-2026-12-25-Vibration.md) | The gamepad and the phone vibrate; Vibration and VSync in the pause; the old name out of Project Settings; version 3.01 (#VIBRATE1, #VIBRATE2, #VSYNC1, #OLD-NAME1, #VERSION-01) |
 | [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | Pause buttons after a click on nothing, braking dust on fast screens, why the two spaceship packs are not updated, EXIT lets its sound end (#DT-EXITSFX1), the new lettering and its licence (#DT-FONT1), softer mist (#DT-MIST1), snowflakes with no square (#DT-SNOW1), nine pictures for the page (#SHOTS-NEW1) |
 | [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | F2 panel, gamepad in the menus, results screen, volumes, smooth motion, countdown after the pause, best lap kept, songs one after another, music in memory, mouse pointer, tools, fonts; what to test and how to undo |

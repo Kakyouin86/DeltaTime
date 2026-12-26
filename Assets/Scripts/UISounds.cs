@@ -43,6 +43,17 @@ public class UISounds : MonoBehaviour
         AudioClip pick = DeltaTimeSettings.ConfirmSoundClip;
         instance.Play(pick != null ? pick : instance.confirm);
     }
+    /// <summary>(2026-12-25 #DT-EXITSFX1) How long the Confirm sound lasts, at most 1.5 s (0 without one): Exit waits for it.</summary>
+    public static float ConfirmSeconds
+    {
+        get
+        {
+            if (instance == null) return 0f;
+            AudioClip clip = DeltaTimeSettings.ConfirmSoundClip;
+            if (clip == null) clip = instance.confirm;
+            return clip != null ? Mathf.Min(clip.length, 1.5f) : 0f;
+        }
+    }
     public static void Back() { if (instance != null) instance.Play(instance.back != null ? instance.back : instance.confirm); }
     public static void PauseOpen() { if (instance != null) instance.Play(instance.pauseOpen); }
     public static void PauseClose() { if (instance != null) instance.Play(instance.pauseClose); }

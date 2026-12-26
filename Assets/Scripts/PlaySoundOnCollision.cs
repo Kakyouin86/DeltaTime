@@ -13,6 +13,8 @@ public class PlaySoundOnCollision : MonoBehaviour
     [Tooltip("Highest random pitch for a hit (1 = normal pitch).")]
     public float maxPitch = 1.2f;
 
+    const float HardHitSpeed = 25f;   // metres per second for the strongest vibration
+
     void Start()
     {
         
@@ -30,6 +32,10 @@ public class PlaySoundOnCollision : MonoBehaviour
             soundToPlay.Stop();
             soundToPlay.pitch = Random.Range(minPitch, maxPitch);
             soundToPlay.Play();
+            // (2026-12-25 #VIBRATE1) The player's own car only: the harder the hit, the stronger.
+            CarControllerV2 car = GetComponentInParent<CarControllerV2>();
+            if (car != null && RaceManager.instance != null && car == RaceManager.instance.playerCarV2)
+                GameVibration.Play(car.playerId, Mathf.Lerp(0.2f, 1f, other.relativeVelocity.magnitude / HardHitSpeed), 0.2f);
         }
     }
 }

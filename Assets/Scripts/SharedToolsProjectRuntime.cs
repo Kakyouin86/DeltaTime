@@ -49,4 +49,9 @@ public static class SharedToolsProjectRuntime
     // ── Screen shape (GameScreenShape, #SCREEN-SHAPE1) ─────────────────────────────────────────
     /// <summary>How the picture fits a screen that is not 16:9. This game: DeltaTime Settings > Screen.</summary>
     public static GameScreenShape.Mode ScreenShape => DeltaTimeSettings.ScreenShape;
+
+    // ── Vibration (GameVibration, #VIBRATE1) ──
+    /// <summary>What may vibrate, and how strong (0-1). This game: its settings > Vibration.</summary>
+    public static GameVibration.Mode Vibration => DeltaTimeSettings.Current.vibration;
+    public static float VibrationStrength => DeltaTimeSettings.Current.vibrationStrength;
 }

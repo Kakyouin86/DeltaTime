@@ -5,6 +5,7 @@
 | Document | What it is |
 |---|---|
 | [CHANGELOG.md](CHANGELOG.md) | Everything in short, newest on top |
+| [Changelog-2026-12-26.md](Changelog-2026-12-26.md) | The last full pass before the 3.01 builds: sound on phones, the pause by itself when the page is hidden, F2 panel, a held stick in the menus, leftovers; what to test and how to undo (#WEB-SOUND2, #AUTO-PAUSE1, #CHEAT-CLOSE3, #CHEAT-HELD1, #CHEAT-HINT1, #DT-MENUSTICK1, #DT-FREEZE1, #DT-CHEATS3, #DT-BESTLAP2, #DT-AIOFF1, #DT-LEFTOVERS1); silence while the web page is hidden (#WEB-SOUND3) |
 | [Changelog-2026-12-26-Fingers.md](Changelog-2026-12-26-Fingers.md) | The race with fingers on a phone: buttons, the screen of a phone, the web page (TAP TO PLAY, full screen, the game's icon) (#DT-TOUCH1, #DT-WEB-PHONE1) |
 | [Changelog-2026-12-25-Vibration.md](Changelog-2026-12-25-Vibration.md) | The gamepad and the phone vibrate; Vibration and VSync in the pause; the old name out of Project Settings; version 3.01 (#VIBRATE1, #VIBRATE2, #VSYNC1, #OLD-NAME1, #VERSION-01) |
 | [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | Pause buttons after a click on nothing, braking dust on fast screens, why the two spaceship packs are not updated, EXIT lets its sound end (#DT-EXITSFX1), the new lettering and its licence (#DT-FONT1), softer mist (#DT-MIST1), snowflakes with no square (#DT-SNOW1), nine pictures for the page (#SHOTS-NEW1) |

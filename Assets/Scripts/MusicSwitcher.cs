@@ -86,13 +86,13 @@ public class MusicSwitcher : MonoBehaviour
     {
         if (tracks.Count == 0) return;
 
-        if (player.GetButtonDown("Switch Track") || DeltaTimeTouchControls.Down("Switch Track"))   // (#DT-TOUCH1) the Next Song button
+        if ((player.GetButtonDown("Switch Track") && !DeltaTimeCheatPanel.StillHeld("Switch Track")) || DeltaTimeTouchControls.Down("Switch Track"))   // (#DT-TOUCH1) the Next Song button
             SwitchTrack();
 
-        if (player.GetButtonDown("Raise Volume"))
+        if (player.GetButtonDown("Raise Volume") && !DeltaTimeCheatPanel.StillHeld("Raise Volume"))
             AdjustVolume(volumeStep);
 
-        if (player.GetButtonDown("Lower Volume"))
+        if (player.GetButtonDown("Lower Volume") && !DeltaTimeCheatPanel.StillHeld("Lower Volume"))
             AdjustVolume(-volumeStep);
 
         AudioSource current = tracks[currentTrackIndex];

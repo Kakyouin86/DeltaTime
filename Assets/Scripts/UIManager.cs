@@ -1,6 +1,8 @@
 ﻿using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
@@ -11,6 +13,8 @@ using TMPro;
 /// pause and results screens call ResumeRace / RestartRace / ExitRace (2026-12-19 #DT-RACEEND1). Other scripts reach it
 /// through UIManager.instance. In Stage 01 on "UI".
 /// (2026-12-25 #RESUME-CD1) Resume and Esc count down first (Settings > Resume Countdown, 1 second) with the race still stopped.
+/// (2026-12-26 #AUTO-PAUSE1) In a browser, on a phone or tablet: a page that was hidden (a call, another app or tab, a locked
+/// screen) comes back with the pause open. Settings > Touch Controls > Pause When Hidden.
 /// </summary>
 public class UIManager : MonoBehaviour
 {
@@ -111,17 +115,58 @@ public class UIManager : MonoBehaviour
     {
         EventSystem es = EventSystem.current;
         Select(null);
+        waitLetGo = false;
         if (es != null) es.sendNavigationEvents = false;
         yield return new WaitForSecondsRealtime(ResultsKeysWait);
-        if (es != null) es.sendNavigationEvents = true;
+        letGoFrames = 0;
+        waitLetGo = true;   // (#DT-MENUSTICK1) the keys and the gamepad come back once let go
         if (es == null || es.currentSelectedGameObject == null)   // the mouse may be on a button already
             Select(resultsFirstButton);
+    }
+
+    // (2026-12-26 #DT-MENUSTICK1) A stick or a key that is held as a menu opens (steering, W) moved the choice off RESUME at once, and
+    // A left the game: the menus follow what is only held too. No keys or gamepad for the menu until all is let go. The mouse and the
+    // fingers do not wait. The same when the F2 panel closes over a menu.
+    const int LetGoFrames = 3;   // the Input System needs a frame to see what is held
+    bool waitLetGo;
+    int letGoFrames;
+
+    void HoldMenuKeys()
+    {
+        if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = false;
+        waitLetGo = true;
+        letGoFrames = 0;
+    }
+
+    void ReleaseMenuKeys()
+    {
+        if (DeltaTimeCheatPanel.BlocksGameInput && MenuUp && !waitLetGo && EventSystem.current != null && EventSystem.current.sendNavigationEvents)
+            HoldMenuKeys();
+        if (!waitLetGo || DeltaTimeCheatPanel.BlocksGameInput) return;
+        letGoFrames = MenuKeyHeld() ? 0 : letGoFrames + 1;
+        if (letGoFrames < LetGoFrames) return;
+        waitLetGo = false;
+        letGoFrames = 0;
+        if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = true;
+    }
+
+    static bool MenuKeyHeld()
+    {
+        InputSystemUIInputModule ui = EventSystem.current != null ? EventSystem.current.currentInputModule as InputSystemUIInputModule : null;
+        if (ui == null) return false;
+        return (ui.move != null && ui.move.action.ReadValue<Vector2>().sqrMagnitude > 0.04f)
+            || (ui.submit != null && ui.submit.action.IsPressed());
     }
 
     void OnDestroy()
     {
         // (#DT-PAUSE4) AudioListener.pause outlives the scene and Play mode: never leave it on.
-        if (isPaused) AudioListener.pause = false;
+        // (2026-12-26 #DT-FREEZE1) Nor the time at 0: a pause in the very frame of a scene change left the next scene frozen.
+        if (isPaused)
+        {
+            AudioListener.pause = false;
+            Time.timeScale = 1f;
+        }
         SaveNow();
     }
 
@@ -129,6 +174,39 @@ public class UIManager : MonoBehaviour
     {
         instance = this;
     }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    // (2026-12-26 #AUTO-PAUSE1) The page says if it was hidden since the last question (Plugins/WebGL/GamePageHidden.jslib). It is
+    // asked at the very start of every frame, in every scene: before Unity counts the time (the first frame after a hide is worth
+    // up to a third of a second, and the car would drive on that long), and so that a hide in the logo does not pause the race.
+    [System.Runtime.InteropServices.DllImport("__Internal")] private static extern int GamePageWasHidden();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void WatchPage()
+    {
+        PlayerLoopSystem loop = PlayerLoop.GetCurrentPlayerLoop();
+        var steps = new System.Collections.Generic.List<PlayerLoopSystem>(loop.subSystemList);
+        steps.Insert(0, new PlayerLoopSystem { type = typeof(UIManager), updateDelegate = AskPage });
+        loop.subSystemList = steps.ToArray();
+        PlayerLoop.SetPlayerLoop(loop);
+    }
+
+    private static void AskPage()
+    {
+        DeltaTimeTouchControls.NoteFingers();
+        if (GamePageWasHidden() == 0)
+            return;
+        DeltaTimeTouchControls.ForgetFingers();
+        // In the count after Resume: the menu again, as Esc. With the pause open, on the results or while leaving: nothing. The
+        // cheat panel does not stop it: the pause waits behind.
+        if (instance == null || instance.leaving || (instance.isPaused && !instance.counting)
+            || RaceManager.instance == null || RaceManager.instance.raceFinished
+            || !DeltaTimeSettings.PauseWhenHiddenOn || !DeltaTimeTouchControls.OnPhoneOrTablet)
+            return;
+        GameDiagnostics.Event("Race", "The page was hidden", instance);
+        instance.PauseUnpause();
+    }
+#endif
 
     void Start()
     {
@@ -138,6 +216,7 @@ public class UIManager : MonoBehaviour
         if (musicSlider != null) musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(MusicSwitcher.VolumeKey, 1f));
         ShowAIDifficulty();
         ShowSwitches();
+        DeltaTimeCheatPanel.WaitForLetGo();   // (#CHEAT-HELD1) the button that skipped the logo is not a press here
     }
 
     /// <summary>(#DT-SOUND2) Music slider: the music volume, as O / P.</summary>
@@ -216,11 +295,14 @@ public class UIManager : MonoBehaviour
     void Update()
     {
         if (saveAt >= 0f && Time.unscaledTime >= saveAt) SaveNow();   // (#DT-SAVE1)
+        DeltaTimeCheatPanel.ForgetLetGo();   // (#CHEAT-HELD1)
+        ReleaseMenuKeys();   // (#DT-MENUSTICK1)
         // (2026-12-19 #DT-PAUSE1) Esc while the cheat panel is open only closes the panel.
         // (#DT-RACEEND1) And no pause once the race is over (the results screen is up).
         bool over = RaceManager.instance != null && RaceManager.instance.raceFinished;
         bool pausePressed = Input.GetKeyDown(pauseKey) || (padPause && PadPausePressed())   // (#DT-PAUSE5) the pad pauses too
             || DeltaTimeTouchControls.Down("Pause");   // (#DT-TOUCH1) the Pause button of the fingers
+        if (leaving) return;   // (#DT-FREEZE1)
         if(pausePressed && !DeltaTimeCheatPanel.BlocksGameInput && !over)
         {
             if (isPaused && controlsPanel != null && controlsPanel.activeSelf) { UISounds.Back(); HideControls(); }   // (#DT-KEYS2) Esc on the list: back to the pause
@@ -235,10 +317,13 @@ public class UIManager : MonoBehaviour
         foreach (Rewired.Joystick j in Rewired.ReInput.controllers.Joysticks)
         {
             Rewired.IGamepadTemplate pad = j.GetTemplate<Rewired.IGamepadTemplate>();
-            if (pad != null && pad.start.justPressed) return true;
+            if (pad != null && pad.start.justPressed) return !DeltaTimeCheatPanel.StillHeld(DeltaTimeCheatPanel.PadStart);   // (#CHEAT-HELD1)
         }
         return false;
     }
+
+    // (2026-12-26 #DT-FREEZE1) Exit or Restart was pressed: Esc, Start or Resume in the moment before leaving do nothing.
+    private bool leaving;
 
     // (2026-12-25 #RESUME-CD1) Resume was pressed: the number is on the screen and the race still stopped (Is Paused stays on).
     bool counting;
@@ -301,6 +386,7 @@ public class UIManager : MonoBehaviour
         {
             Time.timeScale = 0f;
             Select(pauseFirstButton);
+            HoldMenuKeys();   // (#DT-MENUSTICK1)
         } else
         {
             Time.timeScale = 1f;
@@ -329,13 +415,14 @@ public class UIManager : MonoBehaviour
     /// <summary>(#DT-RACEEND1) Resume button of the pause screen.</summary>
     public void ResumeRace()
     {
-        if (isPaused) PauseUnpause();
+        if (isPaused && !leaving) PauseUnpause();
     }
 
     /// <summary>(#DT-RACEEND1) Restart button (pause and results screens): the stage again from the countdown.</summary>
     public void RestartRace()
     {
         GameDiagnostics.Event("Race", "Restart", this);
+        leaving = true;
         Time.timeScale = 1f;
         isPaused = false;
         AudioListener.pause = false;   // (#DT-PAUSE4) it outlives the scene
@@ -369,6 +456,7 @@ public class UIManager : MonoBehaviour
     /// paused until the Confirm sound ends; RaceManager lets the time and the sound run again just before leaving.</summary>
     public void ExitRace()
     {
+        leaving = true;
         RaceManager.instance.ExitRace();
     }
 

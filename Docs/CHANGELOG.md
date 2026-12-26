@@ -4,7 +4,14 @@ Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-
 
 ## 2026-12-26
 
-Details, what was checked, how to undo and the test list: [Changelog-2026-12-26-Fingers.md](Changelog-2026-12-26-Fingers.md).
+The last full pass: [Changelog-2026-12-26.md](Changelog-2026-12-26.md). The fingers: [Changelog-2026-12-26-Fingers.md](Changelog-2026-12-26-Fingers.md). Both say what was checked, how to undo and what to test.
+
+- #WEB-SOUND2 The game was silent on phones after TAP TO PLAY; now it sounds.
+- #AUTO-PAUSE1 On a phone or tablet the race pauses by itself when the page is hidden (Settings > Touch Controls > Pause When Hidden).
+- #CHEAT-CLOSE3 #CHEAT-HELD1 #CHEAT-HINT1 #DT-CHEATS3 F2: a click outside closes it anywhere on the screen; a key held while it closes is not a press; the hint goes away with its button; grey buttons where they do nothing.
+- #DT-BESTLAP2 #DT-AIOFF1 A lap at another speed is not kept as the best lap; the computer car switched off leaves nothing on the road.
+- #DT-MENUSTICK1 #DT-FREEZE1 A stick or key held as a menu opens does not move the choice; a pause during a scene change no longer freezes the next scene.
+- #DT-LEFTOVERS1 Pieces of a Unity template with missing scripts out of `Assets/Settings`.
 
 - #DT-TOUCH1 The race with fingers on a phone or tablet: arrows bottom left; Accelerate, Brake / Reverse and Handbrake bottom right; Pause, Camera, Reset Car, Next Song and AI top right. Only with fingers; a key or the gamepad hides them. While fingers play: the mouse buttons (Brake, Handbrake) do nothing, LAP 1/3 and the song name move out of the thumbs' way, the controls list shows the buttons, no black side bars. Settings > Touch Controls.
 - #DT-TOUCH1 The HUD canvas on Expand: on a screen wider than 16:9 the whole pause fits (PAUSED and SFX were cut). 16:9 and narrower: as before.

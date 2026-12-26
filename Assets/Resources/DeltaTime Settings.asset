@@ -15,6 +15,13 @@ MonoBehaviour:
   cheatPanel: 1
   cheatPanelKey: 283
   screenShape: 1
+  smoothMotion: 1
+  vibration: 3
+  vibrationStrength: 1
+  touchControls: 1
+  pauseWhenHidden: 1
+  resumeCountdown: 1
+  whenASongEnds: 0
   aiDifficulty: 1
   winSound: 3
   winSoundClips:

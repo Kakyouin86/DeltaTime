@@ -19,7 +19,8 @@ using UnityEngine.UI;
 /// while fingers play, the mouse maps of the input are off, so a thumb on Accelerate does not brake too.</para>
 /// <para>While the buttons show: the LAP counter moves under BEST LAP and the song name above the right thumb (Make Room),
 /// and the pause's controls list shows the finger list. Everything goes back when they hide.</para>
-/// The buttons are in Stage 01, "Touch Controls" (made by Tools ▸ Build ▸ DeltaTime Touch Controls): places, sizes and
+/// <para>(2026-12-26 #AUTO-PAUSE1) A finger that was down when the page was hidden counts again only when it touches again.</para>
+/// The buttons are in Stage 01, "Touch Controls" (made once by Editor/DeltaTimeTouchControlsBuilder): places, sizes and
 /// colours are changed there. Pictures: Assets/Touch Controls.
 /// </summary>
 [AddComponentMenu("DeltaTime/Touch Controls")]
@@ -82,6 +83,8 @@ public class DeltaTimeTouchControls : MonoBehaviour
     static float s_lastFinger = float.NegativeInfinity;
     static double s_lastFingerRewired = double.NegativeInfinity;
     static bool s_mouseMapsOff;
+    static bool s_touched;   // a finger touched the screen, with Touch Controls on or off
+    static readonly HashSet<int> s_forgotten = new HashSet<int>();
 
     readonly Dictionary<int, Side> _owners = new Dictionary<int, Side>();
     readonly bool[] _held = new bool[Jobs];
@@ -102,6 +105,8 @@ public class DeltaTimeTouchControls : MonoBehaviour
         s_lastFinger = float.NegativeInfinity;
         s_lastFingerRewired = double.NegativeInfinity;
         s_mouseMapsOff = false;
+        s_touched = false;
+        s_forgotten.Clear();
     }
 
     static bool Allowed => DeltaTimeSettings.TouchControlsOn;
@@ -149,9 +154,50 @@ public class DeltaTimeTouchControls : MonoBehaviour
         }
     }
 
+    /// <summary>(#AUTO-PAUSE1) A phone or a tablet. An iPad says it is a Mac: a Mac with fingers on its screen is one. A Windows
+    /// computer with a touch screen is not.</summary>
+    public static bool OnPhoneOrTablet => Application.isMobilePlatform || (s_touched && SystemInfo.operatingSystem.Contains("Mac"));
+
+    /// <summary>(#AUTO-PAUSE1) Every frame, in every scene: was there ever a finger?</summary>
+    public static void NoteFingers()
+    {
+        if (!s_touched && Input.touchCount > 0)
+            s_touched = true;
+    }
+
+    /// <summary>(#AUTO-PAUSE1) The page was hidden: the browser may never tell that these fingers left.</summary>
+    public static void ForgetFingers()
+    {
+        for (int i = 0; i < Input.touchCount; i++)
+            s_forgotten.Add(Input.GetTouch(i).fingerId);
+    }
+
+    /// <summary>The fingers on the screen, without the forgotten ones. A forgotten one counts again when it touches again.</summary>
+    static int FingerCount()
+    {
+        int count = Input.touchCount;
+        if (s_forgotten.Count == 0)
+            return count;
+        if (count == 0)
+        {
+            s_forgotten.Clear();
+            return 0;
+        }
+        int counted = 0;
+        for (int i = 0; i < count; i++)
+        {
+            Touch touch = Input.GetTouch(i);
+            if (touch.phase == TouchPhase.Began)
+                s_forgotten.Remove(touch.fingerId);
+            if (!s_forgotten.Contains(touch.fingerId))
+                counted++;
+        }
+        return counted;
+    }
+
     static void SeeFingers()
     {
-        if (Input.touchCount == 0)
+        if (FingerCount() == 0)
             return;
         s_fingerSeen = true;
         s_lastFinger = Time.unscaledTime;
@@ -298,11 +344,13 @@ public class DeltaTimeTouchControls : MonoBehaviour
         Array.Copy(_held, _was, Jobs);
         Array.Clear(_held, 0, Jobs);
         Array.Clear(_down, 0, Jobs);
-        if (Input.touchCount == 0)
+        if (FingerCount() == 0)
             _owners.Clear();
         for (int i = 0; i < Input.touchCount; i++)
         {
             Touch touch = Input.GetTouch(i);
+            if (s_forgotten.Contains(touch.fingerId))
+                continue;
             if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
             {
                 _owners.Remove(touch.fingerId);

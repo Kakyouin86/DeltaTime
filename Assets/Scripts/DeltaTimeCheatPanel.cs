@@ -11,7 +11,8 @@
  *  itself once (DontDestroyOnLoad) after the first scene loads. Esc or a click outside the panel also closes it. While it
  *  is open the game gets no mouse, keys or gamepad: the menus read an input that does nothing and Rewired's controllers
  *  are off (2026-12-24 #CHEAT-CLICK1 #CHEAT-INPUT1). They come back when the press that closed the panel is let go
- *  (#CHEAT-CLOSE2). The game keeps running. Esc closes the panel only: it does not also pause the race.
+ *  (#CHEAT-CLOSE2); a one-press button still held then (camera, song, reset, Start...) counts again once it is let go
+ *  (#CHEAT-HELD1). The game keeps running. Esc closes the panel only: it does not also pause the race.
  *
  *  Every button except Go to scene is also in Tools ▸ DeltaTime Settings ("QA cheats (Play only)"): both call the
  *  shared Do / PickSpeed below. Every cheat is logged as [Cheats] and as a [Diag] EVENT [Cheats] line.
@@ -47,6 +48,12 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     // until it is let go.
     private static bool returning;
     private static int closedFrame = -10;
+    // (2026-12-26 #CHEAT-HELD1) Rewired takes a button that is still held as pressed now when its controllers come back: C, T, R, I
+    // or the gamepad's Start held while the panel closed changed the camera, the song... or opened the pause.
+    public const string PadStart = "Pad Start";
+    private static readonly string[] OnePress = { "Camera Switcher", "Switch Track", "Raise Volume", "Lower Volume", "Enable AI", "Reset", PadStart };
+    private static readonly HashSet<string> stillHeld = new HashSet<string>();
+    private static float heldSince;
     // What Hide UI switched off: overlay canvases moved to a display nothing draws, camera canvases disabled.
     private static readonly Dictionary<Canvas, int> movedCanvases = new Dictionary<Canvas, int>();
     private static readonly List<Canvas> disabledCanvases = new List<Canvas>();
@@ -89,6 +96,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         hideUi = false;
         returning = false;
         closedFrame = -10;
+        stillHeld.Clear();
         mutedModules.Clear();
         mutedActions.Clear();
         offControllers.Clear();
@@ -199,6 +207,38 @@ public class DeltaTimeCheatPanel : MonoBehaviour
             if (offControllers[i] != null)
                 offControllers[i].enabled = true;
         offControllers.Clear();
+        WaitForLetGo();
+    }
+
+    /// <summary>(#CHEAT-HELD1) What is held now is not a press until it is let go: the panel closed, or the stage begins with the
+    /// button that skipped the logo still down.</summary>
+    public static void WaitForLetGo()
+    {
+        heldSince = Time.unscaledTime;
+        stillHeld.UnionWith(OnePress);
+    }
+
+    /// <summary>(#CHEAT-HELD1) This one-press action has been held since then: not a press.</summary>
+    public static bool StillHeld(string action) { return stillHeld.Contains(action); }
+
+    /// <summary>(#CHEAT-HELD1) Every frame of the stage (UIManager): the buttons that are up count again. Rewired needs a moment to
+    /// see what is held.</summary>
+    public static void ForgetLetGo()
+    {
+        if (stillHeld.Count > 0 && Time.unscaledTime - heldSince > 0.1f && Rewired.ReInput.isReady)
+            stillHeld.RemoveWhere(LetGo);
+    }
+
+    private static bool LetGo(string action)
+    {
+        if (action != PadStart)
+            return !Rewired.ReInput.players.GetPlayer(0).GetButton(action);
+        foreach (Rewired.Joystick j in Rewired.ReInput.controllers.Joysticks)
+        {
+            Rewired.IGamepadTemplate pad = j.GetTemplate<Rewired.IGamepadTemplate>();
+            if (pad != null && pad.start.value) return false;
+        }
+        return true;
     }
 
     /// <summary>(2026-12-24 #CHEAT-INPUT1) No mouse, keys or gamepad for the game: the menus, and Rewired (car, camera,
@@ -309,8 +349,9 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         }
         if (e.type == EventType.MouseDown && _panelRects.Count > 0)
         {
+            Vector2 mouse = e.mousePosition - window.position;   // the boxes were measured inside the panel's area
             for (int i = 0; i < _panelRects.Count; i++)
-                if (_panelRects[i].Contains(e.mousePosition))
+                if (_panelRects[i].Contains(mouse))
                     return null;
             e.Use();
             return "a click outside the panel";
@@ -338,7 +379,10 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         GUI.contentColor = Color.white;
         GUI.backgroundColor = Color.white;
         if (Event.current.type == EventType.Repaint)
+        {
             _panelRects.Clear(); // DrawPanelBox fills it again
+            _hint = null;        // the button under the mouse writes it again
+        }
 
         // The scene list opens and closes between frames, never inside one window's events.
         if (toggleScenes && Event.current.type == EventType.Layout)
@@ -356,8 +400,10 @@ public class DeltaTimeCheatPanel : MonoBehaviour
             DrawPanelBox("GO TO SCENE", DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
-        string closeBy = CloseRequest(); // after the boxes: their buttons take their own clicks first
         GUILayout.EndArea();
+        // After the boxes: their buttons take their own clicks first. (2026-12-26 #CHEAT-CLOSE3) And after the area: inside it Unity
+        // hides the clicks that fall beyond its edge, so on the right part of the screen a click did not close the panel.
+        string closeBy = CloseRequest();
         DrawHintBox(scale); // the hovered button's explanation, by the mouse
         GUI.matrix = prev;
         GUI.color = prevColor;
@@ -527,16 +573,20 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     void Plain(Cheat cheat)
     {
         _nextTip = Explain(cheat);
+        GUI.enabled = CanDo(cheat);
         if (Button(Label(cheat)))
             Do(cheat);
+        GUI.enabled = true;
     }
 
     /// <summary>A switch: green while it is ON.</summary>
     void Toggle(Cheat cheat)
     {
         _nextTip = Explain(cheat);
+        GUI.enabled = CanDo(cheat);
         if (Button(Label(cheat), IsOn(cheat)))
             Do(cheat);
+        GUI.enabled = true;
     }
 
     // ── shared with Tools ▸ DeltaTime Settings ────────────────────────────────────────────────────────────────
@@ -603,9 +653,21 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         }
     }
 
+    /// <summary>The cheat can do something now; its button is grey while it cannot (2026-12-26 #DT-CHEATS3): in the logo's scene
+    /// there is no car, no camera and no race music.</summary>
     public static bool CanDo(Cheat cheat)
     {
-        return Ready;
+        if (!Ready)
+            return false;
+        RaceManager race = RaceManager.instance;
+        switch (cheat)
+        {
+            case Cheat.HideUi:
+            case Cheat.AIDifficulty: return true;
+            case Cheat.ResetCar:
+            case Cheat.NextGate: return race != null && !race.isStarting && !race.raceFinished;
+            default: return race != null;
+        }
     }
 
     public static void Do(Cheat cheat)
@@ -686,6 +748,8 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         DeltaTimeCheatPanel p = instance;
         if (p == null || !Ready)
             return;
+        CarControllerV2 car = FindFirstObjectByType<CarControllerV2>();
+        if (car != null && value != speed) car.MarkLapAsCheated();   // (2026-12-26 #DT-BESTLAP2) a lap in slow motion was kept as the best one
         SetSpeed(value);
         p.Say("Game speed {0}.", SpeedLabel(value));
     }
@@ -711,8 +775,10 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     }
 
     // ── What a button does, in a small box next to the mouse ─────────────────────────────────────────────────────
-    // Every button carries its explanation as a GUIContent tooltip. After the panel's boxes, OnGUI reads the hovered one
-    // (GUI.tooltip, Repaint only) and draws it in a box by the mouse, outside the layout: the panel keeps its size.
+    // Every button notes its explanation while the mouse is over it. After the panel's boxes, OnGUI draws it in a box by the
+    // mouse (Repaint only), outside the layout: the panel keeps its size. (2026-12-26 #CHEAT-HINT1) Not GUI.tooltip: in a build
+    // Unity keeps the last one, and the hint went on beside the mouse with no button under it.
+    [System.NonSerialized] string _hint;      // the explanation of the button under the mouse
     [System.NonSerialized] string _nextTip;   // the next Button's explanation (that Button takes it)
     [System.NonSerialized] string _rowTip;    // every Button of a row (speeds, the scene list) until cleared
     [System.NonSerialized] GUIStyle _hintStyle;
@@ -725,11 +791,18 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         return t;
     }
 
+    /// <summary>(#CHEAT-HINT1) Right after a button is drawn: its explanation, if the mouse is over it.</summary>
+    void NoteHint(string tip)
+    {
+        if (Event.current.type == EventType.Repaint && GUILayoutUtility.GetLastRect().Contains(Event.current.mousePosition))
+            _hint = tip;
+    }
+
     void DrawHintBox(float scale)
     {
         if (Event.current.type != EventType.Repaint)
             return;
-        string tip = GUI.tooltip;
+        string tip = _hint;
         if (string.IsNullOrEmpty(tip))
             return;
         if (_hintStyle == null)
@@ -759,7 +832,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         GUI.Label(new Rect(x, y, width, height), tip, _hintStyle);
     }
 
-    private const string SpeedTip = "Game speed: x1 = normal, lower = slow motion, higher = fast forward.";
+    private const string SpeedTip = "Game speed: x1 = normal, lower = slow motion, higher = fast forward. A lap driven at another speed is not kept as the best lap.";
     private const string ListTip = "Opens or closes the list of scenes on the right; a click on a scene loads it.";
     private const string SceneTip = "Loads this scene now.";
 
@@ -768,16 +841,16 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     {
         switch (cheat)
         {
-            case Cheat.ResetCar: return "Puts the car back on the last lap gate it passed, stopped and facing the road (as R does, without its 2 s wait).";
-            case Cheat.NextGate: return "Moves the car onto the next lap gate, facing the road: it counts as passed. On the finish line the lap ends (its time is not a real one).";
+            case Cheat.ResetCar: return "Puts the car back on the last lap gate it passed, stopped and facing the road (as R does, without its 2 s wait). From GO to the finish.";
+            case Cheat.NextGate: return "Moves the car onto the next lap gate, facing the road: it counts as passed. On the finish line the lap ends (its time is not a real one, and it is not kept as the best lap). From GO to the finish.";
             case Cheat.ClearBestLap: return "Clears the best lap time, the one kept between sessions too.";
             case Cheat.HideUi: return "Hides the HUD (lap, times, track name) for clean shots. Click again to show it.";
             case Cheat.ComputerCar: return "Switches the computer car on (it drives the track by itself, as key I) or off (key I cannot switch it off).";
             case Cheat.NextCamera: return "Changes to the next camera view, as key C. The button shows the view in use.";
             case Cheat.AIDifficulty: return "How the computer car drives: Easy (slower, careful in corners) > Normal > Hard (faster, braver). Same as the pause's AI button; remembered on this computer.";
             case Cheat.NextSong: return "Fades to the next music track, as key T.";
-            case Cheat.VolumeDown: return "Music volume down one step, as key O.";
-            case Cheat.VolumeUp: return "Music volume up one step, as key P.";
+            case Cheat.VolumeDown: return "Music volume down one step, as key O; remembered on this computer.";
+            case Cheat.VolumeUp: return "Music volume up one step, as key P; remembered on this computer.";
         }
         return "";
     }
@@ -837,7 +910,9 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         }
         Color was = GUI.backgroundColor;
         GUI.backgroundColor = Color.white;   // a tint would darken the green
-        bool clicked = GUILayout.Button(new GUIContent(label, TakeTip()), Narrowed(_onStyle), GUILayout.MinWidth(0f), GUILayout.MaxWidth(EqualSplit));
+        string tip = TakeTip();
+        bool clicked = GUILayout.Button(label, Narrowed(_onStyle), GUILayout.MinWidth(0f), GUILayout.MaxWidth(EqualSplit));
+        NoteHint(tip);
         GUI.backgroundColor = was;
         return clicked;
     }
@@ -914,7 +989,10 @@ public class DeltaTimeCheatPanel : MonoBehaviour
             FitButton(buttonStyle);
         }
         // Min 0 / max EqualSplit: the buttons of a row get equal parts; a long label wraps onto a second line.
-        return GUILayout.Button(new GUIContent(label, TakeTip()), Narrowed(buttonStyle), GUILayout.MinWidth(0f), GUILayout.MaxWidth(EqualSplit));
+        string tip = TakeTip();
+        bool clicked = GUILayout.Button(label, Narrowed(buttonStyle), GUILayout.MinWidth(0f), GUILayout.MaxWidth(EqualSplit));
+        NoteHint(tip);
+        return clicked;
     }
 
     // A label that does not fit goes on two lines instead of being cut; a one-line button is ButtonHeight tall.

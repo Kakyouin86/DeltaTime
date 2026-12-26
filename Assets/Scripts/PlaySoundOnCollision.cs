@@ -15,16 +15,6 @@ public class PlaySoundOnCollision : MonoBehaviour
 
     const float HardHitSpeed = 25f;   // metres per second for the strongest vibration
 
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
-
     private void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.layer != LayerMask.NameToLayer("Ground"))

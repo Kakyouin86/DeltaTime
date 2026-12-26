@@ -190,6 +190,16 @@ public class CarController : MonoBehaviour
         resetCounter = resetCooldown;
     }
 
+    // (2026-12-26 #DT-AIOFF1) The sphere that drives the car is on its own in the scene (Start): switched off with the F2 panel, the
+    // computer car left it on the road, not seen, and the player's car could crash into it. It goes off and on with the car.
+    void OnEnable() { SwitchSphere(true); }
+    void OnDisable() { SwitchSphere(false); }
+
+    void SwitchSphere(bool on)
+    {
+        if (theRB != null && !theRB.transform.IsChildOf(transform)) theRB.gameObject.SetActive(on);
+    }
+
     void Update()
     {
         if (player.GetButton("Enable AI") && theAI != null)

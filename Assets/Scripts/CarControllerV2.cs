@@ -287,6 +287,7 @@ public class CarControllerV2 : MonoBehaviour
 
         // (2026-12-25 #DT-BESTLAP1) The best lap of other sessions (it was forgotten at every restart).
         bestLapTime = PlayerPrefs.GetFloat(BestLapKey, 0f);
+        lapWithCheat = DeltaTimeCheatPanel.CurrentSpeed != 1f;   // (2026-12-26 #DT-BESTLAP2)
         if (bestLapTime > 0f) UIManager.instance.bestLapTimeText.text = UIManager.FormatTime(bestLapTime);
 
         // (#DT-FALL1) The fall line: under the lowest checkpoint of the track.
@@ -507,7 +508,7 @@ public class CarControllerV2 : MonoBehaviour
             return;
 
         // Key I (Enable AI): switches on the computer car (the itch.io page: "una IA que maneja sola para ver la pista").
-        if ((player.GetButton("Enable AI") || DeltaTimeTouchControls.Down("Enable AI")) && theAI != null && !theAI.activeSelf)
+        if (((player.GetButton("Enable AI") && !DeltaTimeCheatPanel.StillHeld("Enable AI")) || DeltaTimeTouchControls.Down("Enable AI")) && theAI != null && !theAI.activeSelf)
             SetComputerCar(true, "key I");
 
         // (#DT-FALL1) Off the edge of the map: back to the last gate (it fell for good before).
@@ -524,7 +525,7 @@ public class CarControllerV2 : MonoBehaviour
                 resetCounter -= Time.deltaTime;
             }
 
-            if ((player.GetButton("Reset") || DeltaTimeTouchControls.Down("Reset")) && resetCounter <= 0)
+            if (((player.GetButton("Reset") && !DeltaTimeCheatPanel.StillHeld("Reset")) || DeltaTimeTouchControls.Down("Reset")) && resetCounter <= 0)
             {
                 ResetToTrack();   // (#DT-RESET1) also puts the mesh straight
             }
@@ -699,9 +700,9 @@ public class CarControllerV2 : MonoBehaviour
 
     /// <summary>(2026-12-25 #DT-BESTLAP1) Where the best lap is kept between sessions, in seconds.</summary>
     public const string BestLapKey = "DeltaTime.BestLap";
-    private bool lapWithCheat;   // Next gate was used in this lap: its time is not a real one, it is not kept
+    private bool lapWithCheat;   // Next gate or another game speed was used in this lap: its time is not a real one, it is not kept
 
-    /// <summary>(#DT-BESTLAP1) The F2 panel's Next gate: this lap does not count as a record.</summary>
+    /// <summary>(#DT-BESTLAP1) The F2 panel's Next gate, and its Speed (#DT-BESTLAP2): this lap does not count as a record.</summary>
     public void MarkLapAsCheated() { lapWithCheat = true; }
 
     /// <summary>(#DT-BESTLAP1) A real lap faster than the kept one replaces it, on disk at once.</summary>
@@ -717,7 +718,7 @@ public class CarControllerV2 : MonoBehaviour
     public void LapCompleted()
     {
         if (!lapWithCheat) KeepBestLap(lapTime);
-        lapWithCheat = false;
+        lapWithCheat = DeltaTimeCheatPanel.CurrentSpeed != 1f;   // (#DT-BESTLAP2) another speed goes on into this lap
         GameDiagnostics.Event("Race", "Lap " + currentLap + " in " + lapTime.ToString("F3") + " s", this);
         currentLap++;
 

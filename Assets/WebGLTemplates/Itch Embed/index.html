@@ -10,7 +10,7 @@
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
     <link rel="stylesheet" href="TemplateData/style.css">
-    <style>/* itch embed: the game fills the frame, no Unity footer */html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#unity-container.unity-desktop{position:absolute;left:0;top:0;width:100%;height:100%;transform:none}#unity-canvas{display:block;width:100%;height:100%;background:#000}#unity-footer{display:none}#tap-to-play{display:none;position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;align-items:center;justify-content:center;flex-direction:column;background:#000;color:#2ca5c4;font:bold 26px Arial,sans-serif;letter-spacing:1px;cursor:pointer}#tap-to-play:before{content:"";border-style:solid;border-width:34px 0 34px 58px;border-color:transparent transparent transparent #2ca5c4;margin:0 0 22px 14px}#full-screen{display:none;position:absolute;right:calc(127px + 11vh);top:2.6vh;z-index:3;width:44px;height:44px;opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M10 18V10h8M26 10h8v8M34 26v8h-8M18 34h-8v-8'/%3E%3C/svg%3E") center/contain;cursor:pointer}</style>
+    <style>/* itch embed: the game fills the frame, no Unity footer */html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#unity-container.unity-desktop{position:absolute;left:0;top:0;width:100%;height:100%;transform:none}#unity-canvas{display:block;width:100%;height:100%;background:#000}#unity-footer{display:none}#tap-to-play{display:none;position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;align-items:center;justify-content:center;flex-direction:column;background:#000;color:#2ca5c4;font:bold 26px Arial,sans-serif;letter-spacing:1px;cursor:pointer}#tap-to-play:before{content:"";border-style:solid;border-width:34px 0 34px 58px;border-color:transparent transparent transparent #2ca5c4;margin:0 0 22px 14px}/* #DT-WEB-PHONE1: left of the top row of finger buttons (Pause x-90 ... AI x-650, 120 wide, y-90, on a 1920x1080 Expand canvas) */#full-screen{display:none;position:absolute;right:calc(min(66.7vh,37.5vw) + 4px);top:calc(min(8.33vh,4.69vw) - 22px);z-index:3;width:44px;height:44px;opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M10 18V10h8M26 10h8v8M34 26v8h-8M18 34h-8v-8'/%3E%3C/svg%3E") center/contain;cursor:pointer}</style>
 #if SHOW_DIAGNOSTICS
     <link rel="stylesheet" href="<<<TemplateData/diagnostics.css>>>">
     <script src="<<<TemplateData/diagnostics.js>>>"></script>
@@ -153,9 +153,19 @@
       if (SoundOutput) {
         window.AudioContext = window.webkitAudioContext = function () {
           if (!sound) sound = new SoundOutput();
+          // (2026-12-26 #WEB-SOUND2) Unity 6 plays nothing until the output tells it "I woke up". After "tap to play" it is awake
+          // before Unity takes it and never says so again: the whole game was silent on phones. So it is told once more.
+          if (sound.state === "running") setTimeout(function () { sound.dispatchEvent(new Event("statechange")); }, 0);
           return sound;
         };
         ["touchend", "click", "keydown"].forEach(function (name) { window.addEventListener(name, wakeSound, true); });
+        // (2026-12-26 #WEB-SOUND3) With the page hidden (another tab or app, a locked screen) the song went on sounding. Now the
+        // sound waits for the player. Always asked, whatever its state: a quick return comes before the sound is really stopped.
+        document.addEventListener("visibilitychange", function () {
+          if (!sound || sound.state === "closed") return;
+          var change = document.hidden ? sound.suspend() : sound.resume();
+          if (change && change.catch) change.catch(function () {});
+        });
       }
 
       function loadGame() {

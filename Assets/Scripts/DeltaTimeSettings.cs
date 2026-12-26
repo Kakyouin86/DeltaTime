@@ -68,6 +68,10 @@ public class DeltaTimeSettings : ScriptableObject
         + "the gamepad. Off = never. With a mouse, keys or a gamepad nothing changes either way. Places and sizes: Stage 01, Touch "
         + "Controls. Live in Play.")]
     public OnOff touchControls = OnOff.On;
+    [Tooltip("(2026-12-26 #AUTO-PAUSE1) On (default) = on a phone or tablet the game pauses by itself when its page is hidden: a call, "
+        + "another app or tab, a locked screen. The pause is open when the player comes back. A click outside the game does not pause it. "
+        + "Off = the game goes on as soon as the page is seen again. Computers do not use it. Live in Play.")]
+    public OnOff pauseWhenHidden = OnOff.On;
 
     [Header("Pause")]
     [Tooltip("(2026-12-25 #RESUME-CD1) Seconds counted down on the screen after Resume or Esc, with the race still stopped, to get "
@@ -214,6 +218,9 @@ public class DeltaTimeSettings : ScriptableObject
 
     /// <summary>(#DT-TOUCH1) The finger buttons may show.</summary>
     public static bool TouchControlsOn { get { return Current.touchControls == OnOff.On; } }
+
+    /// <summary>(#AUTO-PAUSE1) A hidden page pauses the race on a phone or tablet (no asset: yes).</summary>
+    public static bool PauseWhenHiddenOn { get { return Current.pauseWhenHidden == OnOff.On; } }
 
     /// <summary>(#RESUME-CD1) Seconds counted down before the race goes on (no asset: 1).</summary>
     public static float ResumeCountdown { get { return Current.resumeCountdown; } }

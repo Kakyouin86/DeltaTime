@@ -38,7 +38,7 @@ On a phone the pause and results buttons answered to a finger, but the car could
 
 - No zoom with two fingers, no selecting with a long press.
 - **TAP TO PLAY** (TOCA PARA JUGAR in Spanish browsers) on a phone whose sound is still asleep: an iPhone lets a page sound only after a tap. The game's sound is woken in every tap, click and key.
-- A **full screen** button on phones and tablets that allow it (Android, iPad); not on an iPhone, which allows it only for videos. Hidden when the game already fills the screen.
+- A **full screen** button on phones and tablets that allow it (Android, iPad); not on an iPhone, which allows it only for videos. Hidden when the game already fills the screen. It sits at the left of the AI button, in the same row as the finger buttons, at any screen size.
 - The picture is drawn at 2 pixels per point at most (a phone has 3: 9 times the work for nothing).
 - The tab icon is the game's logo (`TemplateData/favicon.ico`, `apple-touch-icon.png`) instead of Unity's; the old one is `Assets/Not Used/Web Page Icon Of Unity (Not Used) - 01.ico`. Inside itch.io the tab shows itch.io's icon.
 
@@ -58,7 +58,7 @@ In a separate copy of the project (`C:/Leo/Probe/DeltaTime`, never in the repo),
 
 ## Not checked
 
-Nothing was played on a real phone, and no sound was heard (the test browser has no sound card). Nobody felt the vibration of a real phone. The results screen with fingers was not reached (three laps at 3 frames a second): the buttons hide there by the same rule as in the pause. TAP TO PLAY and the full screen button are the same page as the other games that have them.
+Nothing was played on a real phone, and no sound was heard (the test browser has no sound card). Nobody felt the vibration of a real phone. The results screen with fingers was not reached (three laps at 3 frames a second): the buttons hide there by the same rule as in the pause. TAP TO PLAY is the same page as the other games that have it. The full screen button was not pressed; it was seen (forced on) at 812 x 375, 667 x 375 and 1024 x 768, at the left of AI with no overlap.
 
 ## To test (Leo)
 

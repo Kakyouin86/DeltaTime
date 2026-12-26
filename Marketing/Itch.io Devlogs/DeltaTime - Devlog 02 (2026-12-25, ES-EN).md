@@ -4,7 +4,7 @@
 
 **Before posting:** Leo's try on a real phone, and the vibration felt on a real gamepad; the mist seen in the web build. "Mobile friendly": **yes**. Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
 
-**The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09. In the YouTube text, take out the line that says it does not run on phones.
+**The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09. YouTube: the text of `Marketing/YouTube/Next Build/DeltaTime.txt` in every video of the game, once the build is up.
 
 **Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-25-Vibration.md, Changelog-2026-12-26-Fingers.md, Changelog-2026-12-26.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 

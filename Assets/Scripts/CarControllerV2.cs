@@ -330,8 +330,8 @@ public class CarControllerV2 : MonoBehaviour
 
         // (#DT-RACEEND1) After the last lap the controls let go: the car rolls to a stop under the results screen.
         bool finished = RaceManager.instance.raceFinished;
-        moveInput = finished ? 0f : player.GetAxis("Vertical"); // W/S
-        turnInputLocal = finished ? 0f : player.GetAxis("Horizontal"); // A/D
+        moveInput = finished ? 0f : Mathf.Clamp(player.GetAxis("Vertical") + DeltaTimeTouchControls.Axis("Vertical"), -1f, 1f); // W/S (#DT-TOUCH1: and the finger buttons)
+        turnInputLocal = finished ? 0f : Mathf.Clamp(player.GetAxis("Horizontal") + DeltaTimeTouchControls.Axis("Horizontal"), -1f, 1f); // A/D
         brakeInput = player.GetButton("Brake");
 
         // --- Calculate forward force ---
@@ -379,7 +379,7 @@ public class CarControllerV2 : MonoBehaviour
         }
 
         // --- Handbrake (rear wheels only) ---
-        bool handbrakeInput = player.GetButton("Handbrake");
+        bool handbrakeInput = player.GetButton("Handbrake") || DeltaTimeTouchControls.Held("Handbrake");
         if (handbrakeInput && rearForcePoint != null && theRB.linearVelocity.sqrMagnitude > 0.01f)
         {
             Vector3 rearVel = theRB.GetPointVelocity(rearForcePoint.position);
@@ -507,7 +507,7 @@ public class CarControllerV2 : MonoBehaviour
             return;
 
         // Key I (Enable AI): switches on the computer car (the itch.io page: "una IA que maneja sola para ver la pista").
-        if (player.GetButton("Enable AI") && theAI != null && !theAI.activeSelf)
+        if ((player.GetButton("Enable AI") || DeltaTimeTouchControls.Down("Enable AI")) && theAI != null && !theAI.activeSelf)
             SetComputerCar(true, "key I");
 
         // (#DT-FALL1) Off the edge of the map: back to the last gate (it fell for good before).
@@ -524,7 +524,7 @@ public class CarControllerV2 : MonoBehaviour
                 resetCounter -= Time.deltaTime;
             }
 
-            if (player.GetButton("Reset") && resetCounter <= 0)
+            if ((player.GetButton("Reset") || DeltaTimeTouchControls.Down("Reset")) && resetCounter <= 0)
             {
                 ResetToTrack();   // (#DT-RESET1) also puts the mesh straight
             }
@@ -554,7 +554,7 @@ public class CarControllerV2 : MonoBehaviour
                 lastDustStepTime = Time.fixedTime;
             }
 
-            float turnInput = player.GetAxis("Horizontal");
+            float turnInput = Mathf.Clamp(player.GetAxis("Horizontal") + DeltaTimeTouchControls.Axis("Horizontal"), -1f, 1f);
 
             if (debugMode == DebugMode.On)
             {

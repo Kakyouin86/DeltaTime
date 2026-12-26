@@ -59,10 +59,10 @@ public class CameraSwitcherV2 : MonoBehaviour
         if (UIManager.MenuUp) { menuPress = 2; return; }
         if (menuPress > 0)
         {
-            menuPress = player.GetButton("Camera Switcher") ? 2 : menuPress - 1;
+            menuPress = player.GetButton("Camera Switcher") || DeltaTimeTouchControls.Held("Camera Switcher") ? 2 : menuPress - 1;
             return;
         }
-        if (player.GetButtonDown("Camera Switcher"))
+        if (player.GetButtonDown("Camera Switcher") || DeltaTimeTouchControls.Down("Camera Switcher"))   // (#DT-TOUCH1) the Camera button
             NextCamera();
     }
 

@@ -2,6 +2,14 @@
 
 Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-19.md](Revision-DeltaTime-2026-12-19.md). Rollback tag: `pre-revision-2026-12-19` (local).
 
+## 2026-12-26
+
+Details, what was checked, how to undo and the test list: [Changelog-2026-12-26-Fingers.md](Changelog-2026-12-26-Fingers.md).
+
+- #DT-TOUCH1 The race with fingers on a phone or tablet: arrows bottom left; Accelerate, Brake / Reverse and Handbrake bottom right; Pause, Camera, Reset Car, Next Song and AI top right. Only with fingers; a key or the gamepad hides them. While fingers play: the mouse buttons (Brake, Handbrake) do nothing, LAP 1/3 and the song name move out of the thumbs' way, the controls list shows the buttons, no black side bars. Settings > Touch Controls.
+- #DT-TOUCH1 The HUD canvas on Expand: on a screen wider than 16:9 the whole pause fits (PAUSED and SFX were cut). 16:9 and narrower: as before.
+- #DT-WEB-PHONE1 Web page: no zoom, TAP TO PLAY on a phone whose sound is asleep, full screen button where allowed, the game's icon instead of Unity's (old one in `Assets/Not Used`).
+
 ## 2026-12-25
 
 - #DT-VSYNC1 Project Settings ▸ Quality: vertical sync on (VSync Count = Every V Blank) in the two levels, as in the other games. Without it the picture could tear and the graphics card worked at full speed for nothing. The race does not change: it runs on the fixed step. Not seen in a build. To test: a Windows build, turn fast: no horizontal cut in the picture. To undo: VSync Count = Don't Sync.

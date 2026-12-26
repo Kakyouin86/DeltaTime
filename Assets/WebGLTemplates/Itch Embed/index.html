@@ -3,10 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>{{{ PRODUCT_NAME }}}</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
     <link rel="stylesheet" href="TemplateData/style.css">
-    <style>/* itch embed: the game fills the frame, no Unity footer */html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}#unity-container.unity-desktop{position:absolute;left:0;top:0;width:100%;height:100%;transform:none}#unity-canvas{display:block;width:100%;height:100%;background:#000}#unity-footer{display:none}</style>
+    <style>/* itch embed: the game fills the frame, no Unity footer */html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#unity-container.unity-desktop{position:absolute;left:0;top:0;width:100%;height:100%;transform:none}#unity-canvas{display:block;width:100%;height:100%;background:#000}#unity-footer{display:none}#tap-to-play{display:none;position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;align-items:center;justify-content:center;flex-direction:column;background:#000;color:#2ca5c4;font:bold 26px Arial,sans-serif;letter-spacing:1px;cursor:pointer}#tap-to-play:before{content:"";border-style:solid;border-width:34px 0 34px 58px;border-color:transparent transparent transparent #2ca5c4;margin:0 0 22px 14px}#full-screen{display:none;position:absolute;right:calc(127px + 11vh);top:2.6vh;z-index:3;width:44px;height:44px;opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M10 18V10h8M26 10h8v8M34 26v8h-8M18 34h-8v-8'/%3E%3C/svg%3E") center/contain;cursor:pointer}</style>
 #if SHOW_DIAGNOSTICS
     <link rel="stylesheet" href="<<<TemplateData/diagnostics.css>>>">
     <script src="<<<TemplateData/diagnostics.js>>>"></script>
@@ -25,6 +29,8 @@
         </div>
       </div>
       <div id="unity-warning"> </div>
+      <div id="tap-to-play"></div>
+      <div id="full-screen"></div>
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
@@ -109,16 +115,11 @@
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas:
 
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
 
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+        // (2026-12-25 #WEB-PHONE1) A phone has 3 pixels per point: 9 times the picture to draw. 2 is enough for this game's pixels.
+        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 
 #if SHOW_DIAGNOSTICS
         // position the diagnostics icon in the corner on the canvas
@@ -138,6 +139,26 @@
 #if BACKGROUND_FILENAME
       canvas.style.background = "url('" + buildUrl + "/{{{ BACKGROUND_FILENAME.replace(/'/g, '%27') }}}') center / cover";
 #endif
+      // (2026-12-25 #WEB-SOUND1) A phone lets a page sound only after a whole tap on it: on an iPhone the game's first sound
+      // waited, silent, and came out late, at the first tap. So the game always uses this one sound output, which is woken up
+      // inside every tap, click or key; and a phone where it is asleep shows "tap to play" before the game loads.
+      var SoundOutput = window.AudioContext || window.webkitAudioContext;
+      var sound = null;
+      function wakeSound() {
+        if (sound && sound.state !== "running" && sound.state !== "closed") {
+          var waking = sound.resume();
+          if (waking && waking.catch) waking.catch(function () {});
+        }
+      }
+      if (SoundOutput) {
+        window.AudioContext = window.webkitAudioContext = function () {
+          if (!sound) sound = new SoundOutput();
+          return sound;
+        };
+        ["touchend", "click", "keydown"].forEach(function (name) { window.addEventListener(name, wakeSound, true); });
+      }
+
+      function loadGame() {
       document.querySelector("#unity-loading-bar").style.display = "block";
 
       var script = document.createElement("script");
@@ -198,7 +219,51 @@
             };
 
       document.body.appendChild(script);
+      }
 
+      var fingers = navigator.maxTouchPoints > 0 && window.matchMedia && matchMedia("(pointer: coarse)").matches;
+      if (fingers && SoundOutput) {
+        new AudioContext();
+        setTimeout(function () {   // a page that may sound already is awake by now
+          if (sound.state === "running") { loadGame(); return; }
+          var tap = document.querySelector("#tap-to-play");
+          tap.textContent = /^es/i.test(navigator.language || "") ? "TOCA PARA JUGAR" : "TAP TO PLAY";
+          tap.style.display = "flex";
+          tap.addEventListener("click", function () {
+            wakeSound();
+            tap.style.display = "none";
+            loadGame();
+          }, { once: true });
+        }, 250);
+      } else {
+        loadGame();
+      }
+
+      // (2026-12-25 #WEB-FULL1) Full screen with a finger: a button on phones and tablets that allow it (Android, iPad). It hides
+      // in full screen; the phone's own gesture leaves it. An iPhone allows it only for videos, so there the button does not
+      // show: the page added to its home screen opens without Safari's bars (the two "web-app-capable" lines above).
+      (function () {
+        var page = document.documentElement;
+        var button = document.querySelector("#full-screen");
+        var enter = page.requestFullscreen || page.webkitRequestFullscreen;
+        if (!fingers || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+        function fillsTheScreen() {   // also when itch.io already opened the game in full screen
+          return Math.min(innerWidth, innerHeight) >= Math.min(screen.width, screen.height) - 1
+              && Math.max(innerWidth, innerHeight) >= Math.max(screen.width, screen.height) - 1;
+        }
+        function show() {
+          button.style.display = document.fullscreenElement || document.webkitFullscreenElement || fillsTheScreen() ? "none" : "block";
+        }
+        window.addEventListener("resize", show);
+        ["fullscreenchange", "webkitfullscreenchange"].forEach(function (name) { document.addEventListener(name, show); });
+        button.addEventListener("click", function () {
+          var entering = enter.call(page);
+          if (entering && entering.then) entering.then(function () {
+            if (screen.orientation && screen.orientation.lock) return screen.orientation.lock("landscape");
+          }).catch(function () {});
+        });
+        show();
+      })();
     </script>
   </body>
 </html>

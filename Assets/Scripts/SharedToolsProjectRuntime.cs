@@ -47,8 +47,11 @@ public static class SharedToolsProjectRuntime
     public static string DefaultsCheckerLogGroupTitle(int group) => "";
 
     // ── Screen shape (GameScreenShape, #SCREEN-SHAPE1) ─────────────────────────────────────────
-    /// <summary>How the picture fits a screen that is not 16:9. This game: DeltaTime Settings > Screen.</summary>
-    public static GameScreenShape.Mode ScreenShape => DeltaTimeSettings.ScreenShape;
+    /// <summary>How the picture fits a screen that is not 16:9. This game: DeltaTime Settings > Screen.
+    /// (2026-12-26 #DT-TOUCH1) Played with fingers, Exact 16x9 becomes Keep 16x9 Picture: a phone is wider than 16:9, and its
+    /// black side bars took a fifth of the screen; now that room shows more of the track, under the thumbs' buttons.</summary>
+    public static GameScreenShape.Mode ScreenShape => DeltaTimeSettings.ScreenShape == GameScreenShape.Mode.Exact16x9 && DeltaTimeTouchControls.InUse
+        ? GameScreenShape.Mode.Keep16x9Picture : DeltaTimeSettings.ScreenShape;
 
     // ── Vibration (GameVibration, #VIBRATE1) ──
     /// <summary>What may vibrate, and how strong (0-1). This game: its settings > Vibration.</summary>

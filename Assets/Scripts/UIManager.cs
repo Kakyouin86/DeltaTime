@@ -198,7 +198,7 @@ public class UIManager : MonoBehaviour
         if (vibrationText != null)
         {
             vibrationText.text = "VIBRATION: " + (GameVibration.On ? "ON" : "OFF");
-            vibrationText.transform.parent.gameObject.SetActive(GameVibration.CanBeOffered);
+            vibrationText.transform.parent.gameObject.SetActive(GameVibration.CanBeOffered && DeltaTimeTouchControls.VibrationCanBeOffered);   // (#DT-TOUCH1) not on an iPhone played with fingers
         }
         if (vSyncText != null)
         {
@@ -219,7 +219,8 @@ public class UIManager : MonoBehaviour
         // (2026-12-19 #DT-PAUSE1) Esc while the cheat panel is open only closes the panel.
         // (#DT-RACEEND1) And no pause once the race is over (the results screen is up).
         bool over = RaceManager.instance != null && RaceManager.instance.raceFinished;
-        bool pausePressed = Input.GetKeyDown(pauseKey) || (padPause && PadPausePressed());   // (#DT-PAUSE5) the pad pauses too
+        bool pausePressed = Input.GetKeyDown(pauseKey) || (padPause && PadPausePressed())   // (#DT-PAUSE5) the pad pauses too
+            || DeltaTimeTouchControls.Down("Pause");   // (#DT-TOUCH1) the Pause button of the fingers
         if(pausePressed && !DeltaTimeCheatPanel.BlocksGameInput && !over)
         {
             if (isPaused && controlsPanel != null && controlsPanel.activeSelf) { UISounds.Back(); HideControls(); }   // (#DT-KEYS2) Esc on the list: back to the pause

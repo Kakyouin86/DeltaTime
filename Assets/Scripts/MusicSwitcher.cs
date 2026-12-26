@@ -86,7 +86,7 @@ public class MusicSwitcher : MonoBehaviour
     {
         if (tracks.Count == 0) return;
 
-        if (player.GetButtonDown("Switch Track"))
+        if (player.GetButtonDown("Switch Track") || DeltaTimeTouchControls.Down("Switch Track"))   // (#DT-TOUCH1) the Next Song button
             SwitchTrack();
 
         if (player.GetButtonDown("Raise Volume"))
@@ -188,6 +188,7 @@ public class MusicSwitcher : MonoBehaviour
     public void ShowTrackName(string name)
     {
         if (trackNameText == null) return;
+        GameDiagnostics.Event("Music", "Song: " + name, this);   // (#DT-TOUCH1) seen in the log when Next Song is tested
 
         if (fadeCoroutine != null)
             StopCoroutine(fadeCoroutine);

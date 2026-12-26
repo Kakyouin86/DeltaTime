@@ -60,6 +60,15 @@ public class DeltaTimeSettings : ScriptableObject
     [Tooltip("How strong all the vibrations are: 1 = as made, 0 = nothing. Live in Play.")]
     [Range(0f, 1f)] public float vibrationStrength = 1f;
 
+    // (2026-12-26 #DT-TOUCH1)
+    [Header("Touch Controls")]
+    [Tooltip("On (default) = on a phone or tablet the race is driven with buttons on the screen: the arrows for the left thumb; "
+        + "Accelerate, Brake / Reverse and Handbrake for the right one; Pause, Camera, Reset Car, Next Song and Computer Car at the "
+        + "top right. They show only once a finger touches the screen (or the game runs on a phone), and hide again with a key or "
+        + "the gamepad. Off = never. With a mouse, keys or a gamepad nothing changes either way. Places and sizes: Stage 01, Touch "
+        + "Controls. Live in Play.")]
+    public OnOff touchControls = OnOff.On;
+
     [Header("Pause")]
     [Tooltip("(2026-12-25 #RESUME-CD1) Seconds counted down on the screen after Resume or Esc, with the race still stopped, to get "
         + "back to the keys: the big numbers of the start. 1 (default); 0 = it goes on at once. Esc during the count opens the pause "
@@ -202,6 +211,9 @@ public class DeltaTimeSettings : ScriptableObject
 
     /// <summary>(#DT-SMOOTH1) The cars and the camera are drawn in between the physics steps (no asset: yes).</summary>
     public static bool SmoothMotionOn { get { return Current.smoothMotion == OnOff.On; } }
+
+    /// <summary>(#DT-TOUCH1) The finger buttons may show.</summary>
+    public static bool TouchControlsOn { get { return Current.touchControls == OnOff.On; } }
 
     /// <summary>(#RESUME-CD1) Seconds counted down before the race goes on (no asset: 1).</summary>
     public static float ResumeCountdown { get { return Current.resumeCountdown; } }

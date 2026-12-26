@@ -44,6 +44,10 @@ Every script of the game read again, every scene, texture, sound, material, sett
 - **The song:** on a computer it comes back further ahead, as if it had played in silence (hidden for 10 s, 10 s ahead). Unity 6 does it on purpose, so that the song and the game agree on when it ends. On a phone, with the pause, it goes on from the same second.
 - **Checked:** In Chrome, with another tab really in front, as a computer and as a phone. After four quick changes of tab it still sounds.
 
+## 7. No name twice (#NAMES-ORDER1)
+
+- Leo: a file must not exist twice, once marked (Not Used) and once not. The stored copy of the mist's material had the name of the one in use: it is now `WeatherMakerSnowMistMaterial - 01 (Not Used).mat`. Same file, same id; the game does not use it.
+
 ## Checked
 
 In a separate copy of the project (never in the repo), web builds with 0 errors and no warning from the game's scripts, before and after the changes, opened in headless Chrome:

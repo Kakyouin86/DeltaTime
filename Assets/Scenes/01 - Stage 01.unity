@@ -33851,7 +33851,7 @@ MonoBehaviour:
     touchAnchor: {x: 1, y: 1}
     touchPosition: {x: -370, y: -210}
   controlsListText: {fileID: 90880752}
-  fingerList: '<color=#FFD24A>ACTION<pos=40%>FINGERS</color>
+  fingerList: '<size=140%><color=#FFD24A>ACTION<pos=40%>FINGERS</color>
 
     ACCELERATE<pos=40%>BLUE
     BUTTON, BOTTOM RIGHT

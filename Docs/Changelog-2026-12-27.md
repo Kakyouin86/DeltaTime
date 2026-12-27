@@ -24,6 +24,12 @@ From the first try on a real iPhone. The version is the same. Nothing was publis
 - **Checked:** before and after at the same time on the computer: the snow and the newer web mode took a frame from 6.2 to 4.0 ms; the scenery, from 9.2 to 8.0 ms with the computer busy, and 14% fewer orders to the graphics card. The snow looks the same in the photos. Seen again in the finished web build, beside the one before: the same track, mountains and gym.
 - **To undo:** remove the Snow In Parts component; untick Static Batching.
 
+## The list of finger controls, bigger (#CONTROLS-BIG1)
+
+- **Why:** on a phone the letters of pause > CONTROLS were tiny, with half the screen empty under them.
+- **Now:** with fingers they are 40 % bigger. The list of keys and gamepad is the same.
+- **Where:** `Touch Controls` > Finger List in `01 - Stage 01` (it starts with size=140%).
+
 ## Less work for the phone, the same in every game (#DIAG-PHONE1, #STUTTER-CAP1)
 
 - **Diagnostics:** the [Diag] lines are no longer written in the browser of a phone, where nobody can read them and each one costs time. The Editor, the PC, the Mac and the web page on a computer keep them all. Errors are written everywhere.

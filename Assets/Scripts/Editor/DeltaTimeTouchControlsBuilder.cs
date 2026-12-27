@@ -19,7 +19,7 @@ public static class DeltaTimeTouchControlsBuilder
     const string Pictures = "Assets/Touch Controls/";
 
     const string FingerList =
-        "<color=#FFD24A>ACTION<pos=40%>FINGERS</color>\n" +
+        "<size=140%><color=#FFD24A>ACTION<pos=40%>FINGERS</color>\n" +
         "ACCELERATE<pos=40%>BLUE BUTTON, BOTTOM RIGHT\n" +
         "BRAKE / REVERSE<pos=40%>RED BUTTON\n" +
         "STEER<pos=40%>THE ARROWS, BOTTOM LEFT\n" +

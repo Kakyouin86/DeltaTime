@@ -237,11 +237,24 @@
         setTimeout(function () {   // a page that may sound already is awake by now
           if (sound.state === "running") { loadGame(); return; }
           var tap = document.querySelector("#tap-to-play");
-          tap.textContent = /^es/i.test(navigator.language || "") ? "TOCA PARA JUGAR" : "TAP TO PLAY";
+          // (2026-12-27 #WEB-LANG1) These texts follow the language of the phone; English for any other.
+          var words = {
+            es: ["TOCA PARA JUGAR", "Diseñado para computadora. Para la mejor experiencia, juégalo ahí.", "¿No suena? Quita el modo silencio."],
+            pt: ["TOQUE PARA JOGAR", "Criado para computador. Para a melhor experiência, jogue lá.", "Sem som? Desative o modo silencioso."],
+            fr: ["TOUCHEZ POUR JOUER", "Conçu pour ordinateur. Pour la meilleure expérience, jouez-y sur ordinateur.", "Pas de son ? Désactivez le mode silencieux."],
+            de: ["TIPPEN ZUM SPIELEN", "Für den Computer entwickelt. Dort spielt es sich am besten.", "Kein Ton? Stummmodus ausschalten."],
+            it: ["TOCCA PER GIOCARE", "Pensato per computer. Per la migliore esperienza, giocalo lì.", "Nessun suono? Disattiva la modalità silenziosa."],
+            ja: ["タップしてプレイ", "パソコン向けに作られたゲームです。パソコンでのプレイがおすすめです。", "音が出ないときは、消音モードを解除してください。"]
+          }[(navigator.language || "").slice(0, 2).toLowerCase()] || ["TAP TO PLAY", "Designed for desktop first. For the best experience, play it on a computer.", "No sound? Turn off silent mode."];
+          tap.textContent = words[0];
+          // (2026-12-26 #WEB-DESKTOP1) On a phone or tablet: the game was made for a computer first.
+          var desktop = document.createElement("small");
+          desktop.textContent = words[1];
+          tap.appendChild(desktop);
           // (2026-12-26 #WEB-SILENT1) An iPhone or iPad in silent mode plays no sound of a web game, and says nothing: a line tells it.
           if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
             var note = document.createElement("small");
-            note.textContent = /^es/i.test(navigator.language || "") ? "¿No suena? Quita el modo silencio." : "No sound? Turn off silent mode.";
+            note.textContent = words[2];
             tap.appendChild(note);
           }
           tap.style.display = "flex";

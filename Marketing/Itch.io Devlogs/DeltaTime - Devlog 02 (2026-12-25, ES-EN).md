@@ -19,7 +19,7 @@ Una carrera más suave, y con memoria.
 
 En el celular
 - Se corre en el navegador con los dedos y el teléfono acostado: flechas para doblar, y botones para acelerar, frenar o ir en reversa y el freno de mano. Arriba, la pausa, la cámara, resetear, cambiar de canción y la IA.
-- En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
+- En iPhone, tocá la pantalla una vez al empezar para que haya sonido. Hace falta iOS 16.4 o más nuevo.
 - En Android vibra el celular.
 - Si te llaman o cambiás de app, el juego queda en pausa y en silencio.
 
@@ -44,7 +44,7 @@ A smoother race, and one that remembers.
 
 On a phone
 - Race in the browser with your fingers, the phone held sideways: arrows to steer, and buttons for the gas, the brake or reverse and the handbrake. At the top, the pause, the camera, reset, change song and the AI.
-- On an iPhone, tap the screen once at the start to get the sound.
+- On an iPhone, tap the screen once at the start to get the sound. It needs iOS 16.4 or newer.
 - On Android the phone vibrates.
 - If you get a call or switch apps, the game waits on pause, in silence.
 

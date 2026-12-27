@@ -26,7 +26,7 @@ Pausa: Esc / Menu, Options
 
 En el celular, desde el navegador y con el teléfono acostado: flechas para doblar, y botones para acelerar, frenar o ir en reversa y el freno de mano; arriba, la pausa, la cámara, resetear, cambiar de canción y la IA.
 
-En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
+En iPhone, tocá la pantalla una vez al empezar para que haya sonido. Hace falta iOS 16.4 o más nuevo.
 
 Créditos. Por orden alfabético del apellido.
 Game design y programación: Leonardo Jorge Monge (Osaka Studios)
@@ -66,7 +66,7 @@ Pause: Esc / Menu, Options
 
 On a phone, in the browser and held sideways: arrows to steer, and buttons for the gas, the brake or reverse and the handbrake; at the top, the pause, the camera, reset, change song and the AI.
 
-On an iPhone, tap the screen once at the start to get the sound.
+On an iPhone, tap the screen once at the start to get the sound. It needs iOS 16.4 or newer.
 
 Credits. In alphabetical order by last name.
 Game design & programming: Leonardo Jorge Monge (Osaka Studios)

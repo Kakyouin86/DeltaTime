@@ -77,3 +77,11 @@ A real phone (sound, a call, a locked screen, the vibration in the hand), Safari
 
 - **The pause by itself:** DeltaTime Settings > Touch Controls > Pause When Hidden = Off.
 - **Anything else:** look for its tag in the files named above, or restore those files from git.
+
+## No sound on an iPhone: a line under TAP TO PLAY (#WEB-SILENT1)
+
+- **Why:** Leo heard nothing on his iPhone. It was in silent mode, which mutes web games without saying so. With it off, the game sounds.
+- **Now:** on an iPhone or iPad, under TAP TO PLAY: "No sound? Turn off silent mode.", "¿No suena? Quita el modo silencio." in Spanish. On Android and on a computer it does not show.
+- **Why not force the sound:** it could stop the player's own music, or play aloud where it should not.
+- **File:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed.
+- **Checked:** the page opened as a pretend iPhone: the line is there. As a pretend Android phone in two of the games: it is not. Not seen on an iPad.

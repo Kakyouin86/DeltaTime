@@ -219,6 +219,7 @@ public class CarControllerV2 : MonoBehaviour
     public float raceTime;
     [Tooltip("Runtime: seconds on the current lap (read only, set by the game).")]
     public float lapTime;
+    private float nextLapTimeShown;   // (#HUD-RATE1)
     [Tooltip("Runtime: best lap in seconds, 0 = none yet; it starts with the one kept from other sessions (#DT-BESTLAP1; read only, set by the game).")]
     public float bestLapTime;
 
@@ -537,8 +538,13 @@ public class CarControllerV2 : MonoBehaviour
                 raceTime += Time.deltaTime;   // (#DT-RACEEND1)
             }
 
-            var ts = System.TimeSpan.FromSeconds(lapTime);
-            UIManager.instance.currentLapTimeText.text = string.Format("{0:00}:{1:00}.{2:000}", ts.Minutes, ts.Seconds, ts.Milliseconds);
+            // (2026-12-28 #HUD-RATE1) With fingers (a phone) ten times a second, not on every frame: each change draws the HUD again.
+            if (!DeltaTimeTouchControls.InUse || Time.unscaledTime >= nextLapTimeShown)
+            {
+                nextLapTimeShown = Time.unscaledTime + 0.1f;
+                var ts = System.TimeSpan.FromSeconds(lapTime);
+                UIManager.instance.currentLapTimeText.text = string.Format("{0:00}:{1:00}.{2:000}", ts.Minutes, ts.Seconds, ts.Milliseconds);
+            }
 
             // --- Calculate movement from position ---
             // (#DT-SMOOTH1) By the physics position, not the drawn one: the dust is the same with Smooth Motion on or off.

@@ -33,7 +33,7 @@ public class UISounds : MonoBehaviour
     // (#DT-UISFX2) The Hover clip picked in Settings > Menu sounds wins over the one on this object.
     public static void Hover()
     {
-        if (quiet || instance == null) return;
+        if (quiet || instance == null || GameFingerHover.Quiet) return;   // (2026-12-28 #FINGER-HOVER1) a finger does not hover
         AudioClip pick = DeltaTimeSettings.HoverSoundClip;
         instance.Play(pick != null ? pick : instance.hover);
     }

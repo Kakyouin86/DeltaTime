@@ -254,6 +254,17 @@ public class DeltaTimeTouchControls : MonoBehaviour
     static bool PhoneCan() => Application.isMobilePlatform;
 #endif
 
+    // (2026-12-28 #TOUCH-UPRIGHT1) A phone held upright: the buttons grow to a thumb's size, on the black under the picture. Lying
+    // down they stay as drawn.
+    readonly GameTouchFit _fit = new GameTouchFit { MostUpright = 1.45f };
+
+    void Awake()
+    {
+        foreach (TouchButton button in buttons)
+            if (button != null)
+                _fit.Add(button.area);
+    }
+
     void OnEnable()
     {
         s_active = this;
@@ -339,6 +350,7 @@ public class DeltaTimeTouchControls : MonoBehaviour
             Show(on);
         if (!on)
             return;
+        _fit.Keep(0f);
         RefreshComputerCarButton();
 
         Array.Copy(_held, _was, Jobs);

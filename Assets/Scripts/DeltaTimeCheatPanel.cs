@@ -163,6 +163,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
 
     private void LateUpdate()
     {
+        GameOpenPanel.Keep(ref _drawer, this, open, DrawPanel);
         // The panel needs the pointer.
         if (open)
         {
@@ -365,7 +366,10 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         Debug.Log("[Cheats] Panel closed with " + how + ".");
     }
 
-    private void OnGUI()
+    // (2026-12-28 #GUI-OPEN1) Drawn by a component that is on only while the panel is open: closed, it costs nothing.
+    private GameOpenPanel _drawer;
+
+    private void DrawPanel()
     {
         if (!open)
             return;
@@ -393,11 +397,11 @@ public class DeltaTimeCheatPanel : MonoBehaviour
 
         GUILayout.BeginArea(new Rect(window.x, window.y, WindowWidth * 2f + 8f, VirtualHeight - window.y));
         GUILayout.BeginHorizontal();
-        DrawPanelBox(string.Format("CHEATS  ({0} / Esc / click outside)", CheatKeyName), DrawWindow);
+        DrawPanelBox(string.Format("Cheats  ({0} / Esc / click outside)", CheatKeyName), DrawWindow);
         if (showScenes)
         {
             GUILayout.Space(8f);
-            DrawPanelBox("GO TO SCENE", DrawScenesWindow);
+            DrawPanelBox("Go to scene", DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
         GUILayout.EndArea();
@@ -623,17 +627,17 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         switch (cheat)
         {
             case Cheat.ResetCar: return "Reset car (R)";
-            case Cheat.ComputerCar: return IsOn(cheat) ? "Computer car (I): ON" : "Computer car (I): off";
+            case Cheat.ComputerCar: return IsOn(cheat) ? "Computer car (I): On" : "Computer car (I): off";
             case Cheat.NextCamera:   // (#DT-KEYS1) the camera in use, by name (Leo: "ponele nombre a la camara que tengo usada")
                 CameraSwitcherV2 cs = CameraSwitcherV2.instance != null ? CameraSwitcherV2.instance : FindFirstObjectByType<CameraSwitcherV2>();
                 return cs != null ? "Camera (C): " + cs.CurrentName : "Camera (C)";
-            case Cheat.AIDifficulty: return "AI: " + DeltaTimeSettings.AIDifficultyNow.ToString().ToUpperInvariant();
+            case Cheat.AIDifficulty: return "AI: " + DeltaTimeSettings.AIDifficultyNow.ToString();
             case Cheat.NextSong: return "Next song (T)";
             case Cheat.VolumeDown: return "Volume - (O)";
             case Cheat.VolumeUp: return "Volume + (P)";
             case Cheat.NextGate: return "Next gate >";
             case Cheat.ClearBestLap: return "Clear best lap";
-            case Cheat.HideUi: return IsOn(cheat) ? "UI: HIDDEN" : "UI: shown";
+            case Cheat.HideUi: return IsOn(cheat) ? "UI: hidden" : "UI: shown";
             default: return cheat.ToString();
         }
     }
@@ -841,8 +845,8 @@ public class DeltaTimeCheatPanel : MonoBehaviour
     {
         switch (cheat)
         {
-            case Cheat.ResetCar: return "Puts the car back on the last lap gate it passed, stopped and facing the road (as R does, without its 2 s wait). From GO to the finish.";
-            case Cheat.NextGate: return "Moves the car onto the next lap gate, facing the road: it counts as passed. On the finish line the lap ends (its time is not a real one, and it is not kept as the best lap). From GO to the finish.";
+            case Cheat.ResetCar: return "Puts the car back on the last lap gate it passed, stopped and facing the road (as R does, without its 2 s wait). From go to the finish.";
+            case Cheat.NextGate: return "Moves the car onto the next lap gate, facing the road: it counts as passed. On the finish line the lap ends (its time is not a real one, and it is not kept as the best lap). From go to the finish.";
             case Cheat.ClearBestLap: return "Clears the best lap time, the one kept between sessions too.";
             case Cheat.HideUi: return "Hides the HUD (lap, times, track name) for clean shots. Click again to show it.";
             case Cheat.ComputerCar: return "Switches the computer car on (it drives the track by itself, as key I) or off (key I cannot switch it off).";
@@ -1016,7 +1020,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         }
         if (!firstHeader) GUILayout.Space(8);
         firstHeader = false;
-        GUILayout.Label(label.ToUpperInvariant(), headerStyle);
+        GUILayout.Label(label, headerStyle);
     }
 
     /// <summary>The status line, also written to the log.</summary>

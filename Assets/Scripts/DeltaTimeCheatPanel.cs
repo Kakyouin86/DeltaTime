@@ -627,7 +627,7 @@ public class DeltaTimeCheatPanel : MonoBehaviour
         switch (cheat)
         {
             case Cheat.ResetCar: return "Reset car (R)";
-            case Cheat.ComputerCar: return IsOn(cheat) ? "Computer car (I): On" : "Computer car (I): off";
+            case Cheat.ComputerCar: return IsOn(cheat) ? "Computer car (I): On" : "Computer car (I): Off";
             case Cheat.NextCamera:   // (#DT-KEYS1) the camera in use, by name (Leo: "ponele nombre a la camara que tengo usada")
                 CameraSwitcherV2 cs = CameraSwitcherV2.instance != null ? CameraSwitcherV2.instance : FindFirstObjectByType<CameraSwitcherV2>();
                 return cs != null ? "Camera (C): " + cs.CurrentName : "Camera (C)";

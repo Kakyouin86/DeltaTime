@@ -159,6 +159,47 @@
           return sound;
         };
         ["touchend", "click", "keydown"].forEach(function (name) { window.addEventListener(name, wakeSound, true); });
+        // (2026-12-28 #WEB-MUSIC1) A long song goes through a player of the browser, and an iPhone starts one only within a few seconds
+        // of a tap: a song asked for later (after a logo, a story, a loading) was refused, and the game was left without music until
+        // something asked again. So every tap allows the players there are and some spare ones for the songs to come, and a song
+        // that was refused starts at the next tap.
+        var Player = window.Audio, media = window.HTMLMediaElement && HTMLMediaElement.prototype;
+        var play = media && media.play, pause = media && media.pause, spare = [], fresh = [], refused = [];
+        var allowMusic = function () {
+          while (spare.length < 8) { var one = new Player(); spare.push(one); fresh.push(one); }
+          fresh.splice(0).forEach(function (player) {
+            if (player.getAttribute("src")) return;
+            var asked = play.call(player);
+            if (asked && asked.catch) asked.catch(function () {});
+            pause.call(player);
+          });
+          refused.splice(0).forEach(function (player) {
+            var asked = player.play();
+            if (asked && asked.catch) asked.catch(function () {});
+          });
+        };
+        if (Player && play) {
+          window.Audio = function (src) {
+            var player = spare.pop();
+            if (!player) { player = new Player(); fresh.push(player); }
+            if (src !== undefined) player.src = src;
+            return player;
+          };
+          window.Audio.prototype = Player.prototype;
+          media.play = function () {
+            var player = this, asked = play.call(player);
+            if (asked && asked.catch) asked.catch(function (error) {
+              if (error.name === "NotAllowedError" && refused.indexOf(player) < 0) refused.push(player);
+            });
+            return asked;
+          };
+          media.pause = function () {
+            var stopped = this;
+            refused = refused.filter(function (player) { return player !== stopped; });
+            return pause.call(stopped);
+          };
+          ["touchend", "click", "keydown"].forEach(function (name) { window.addEventListener(name, allowMusic, true); });
+        }
         // (2026-12-26 #WEB-SOUND3) With the page hidden (another tab or app, a locked screen) the song went on sounding. Now the
         // sound waits for the player. Always asked, whatever its state: a quick return comes before the sound is really stopped.
         document.addEventListener("visibilitychange", function () {

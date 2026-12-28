@@ -2,6 +2,13 @@
 
 The version is the same. Nothing was published.
 
+## Music on an iPhone without waiting for a tap (#WEB-MUSIC1)
+
+- **Why:** this Unity plays long songs through a player of the browser, and an iPhone starts one only within a few seconds of a tap. A song asked for later, after a logo, a story or a loading, was refused, and the game said nothing.
+- **Now:** every tap allows the players of the songs to come, and a song that was refused starts at the next tap.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** a browser made to refuse songs as an iPhone does: the song asked for without a tap sounds. **To be heard:** on a real iPhone; the start at the next tap after a refusal was not tried.
+
 ## The hand brake says what it is (#TOUCH-HANDBRAKE1)
 
 - **Before:** the button had a P in a circle, the sign of the hand brake on a dashboard. Leo did not know what it was.

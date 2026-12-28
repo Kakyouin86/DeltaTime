@@ -121,3 +121,14 @@ The version is the same. Nothing was published.
 - **Before:** the titles were turned into capitals by the code, and some switches were typed in capitals to stand out.
 - **Now:** titles and switches are written like the rest of the game: "No damage: On".
 - **Checked:** only the texts changed in the code. The names of the keys stay as they are.
+
+## A pressed button is seen, and a button that changes the scene waits for its sound (#MENU-PRESS1, #MENU-BLINK1, #PAUSE-SOUND1)
+
+- **Before:** the action came in the same frame as the press. The menu went away before the press was seen, and the sound was lost under the change of scene.
+- **A press:** the button looks pressed for 0.12 seconds and then does its action. The sound is heard at once.
+- **A button that goes to another scene, or closes the game** (Restart and Exit, in the pause and the results): it blinks while its sound is heard, between 0.35 and 0.66 seconds, and then it goes. Closing the menu in that moment stops it.
+- **Meanwhile** the other buttons take no press. The switches (VSync, Vibration, AI) still change at once.
+- **The pause:** it opened and closed in silence. It has a sound for each now. Settings > Menu sounds: Pause Open Sound and Pause Close Sound. Empty = silent. The button Resume keeps its own sound.
+- **To change it:** the times are at the top of `GameButtonPress.cs`.
+- **Where:** `GameButtonPress.cs` (new), `UIManager.cs`, `UISounds.cs`, `RaceManager.cs`, `DeltaTimeSettings.cs`.
+- **Checked:** by a script in a copy, every button of the pause: the sound at the press, the look, the time and the scene it goes to. Not on a real phone. The results use the same code and were not run.

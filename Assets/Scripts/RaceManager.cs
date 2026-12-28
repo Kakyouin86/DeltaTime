@@ -256,7 +256,7 @@ public class RaceManager : MonoBehaviour
 
     private System.Collections.IEnumerator LeaveAfterConfirm()
     {
-        yield return new WaitForSecondsRealtime(UISounds.ConfirmSeconds);
+        yield return new WaitForSecondsRealtime(Mathf.Max(0f, UISounds.ConfirmSeconds - GameButtonPress.LastSeconds));   // (#MENU-BLINK1) the button blinked meanwhile
         Time.timeScale = 1f;
         AudioListener.pause = false;   // (#DT-PAUSE4)
 #if UNITY_EDITOR

@@ -18,9 +18,9 @@ public class UISounds : MonoBehaviour
     public AudioClip confirm;
     [Tooltip("Played by BACK buttons (SelectOnHover with Back Sound on) and by Esc leaving a sub-list. Empty = Confirm.")]
     public AudioClip back;
-    [Tooltip("Not used: no script plays it (the pause opens in silence).")]
+    [Tooltip("Played when the pause opens. The one picked in the settings wins over it.")]
     public AudioClip pauseOpen;
-    [Tooltip("Not used: no script plays it (the pause closes in silence).")]
+    [Tooltip("Played when the pause closes with its key. The one picked in the settings wins over it.")]
     public AudioClip pauseClose;
     [Tooltip("Volume of every menu sound (0-1).")]
     [Range(0f, 1f)] public float volume = 1f;
@@ -57,8 +57,19 @@ public class UISounds : MonoBehaviour
         }
     }
     public static void Back() { if (instance != null) instance.Play(instance.back != null ? instance.back : instance.confirm); }
-    public static void PauseOpen() { if (instance != null) instance.Play(instance.pauseOpen); }
-    public static void PauseClose() { if (instance != null) instance.Play(instance.pauseClose); }
+    // (2026-12-28 #PAUSE-SOUND1) The pause opened and closed in silence.
+    public static void PauseOpen()
+    {
+        if (instance == null) return;
+        AudioClip pick = DeltaTimeSettings.Current.pauseOpenSound;
+        instance.Play(pick != null ? pick : instance.pauseOpen);
+    }
+    public static void PauseClose()
+    {
+        if (instance == null) return;
+        AudioClip pick = DeltaTimeSettings.Current.pauseCloseSound;
+        instance.Play(pick != null ? pick : instance.pauseClose);
+    }
 
     /// <summary>Selects a control without the Hover sound (a menu opening and picking its first button).</summary>
     public static void SelectQuietly(GameObject go)

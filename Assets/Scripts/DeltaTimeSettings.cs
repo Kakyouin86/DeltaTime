@@ -154,6 +154,11 @@ public class DeltaTimeSettings : ScriptableObject
     public ConfirmSound confirmSound = ConfirmSound.ArcadePulse;
     [Tooltip("(#DT-UISFX3) One clip per Confirm Sound, in its order (Assets/Racer Assets/Audio/UI). Filled by the game; change only to swap a sound.")]
     public AudioClip[] confirmSoundClips = new AudioClip[0];
+    // (2026-12-28 #PAUSE-SOUND1)
+    [Tooltip("Played when the pause opens, at the volume of the other menu sounds. Empty = silent. Live in Play.")]
+    public AudioClip pauseOpenSound;
+    [Tooltip("Played when the pause closes with its key (the button Resume has its own sound). Empty = silent. Live in Play.")]
+    public AudioClip pauseCloseSound;
 
     /// <summary>When the mouse pointer hides. (2026-12-24 #CURSOR-HIDE1)</summary>
     public enum MousePointerMode

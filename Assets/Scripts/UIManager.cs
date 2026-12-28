@@ -217,6 +217,14 @@ public class UIManager : MonoBehaviour
         ShowAIDifficulty();
         ShowSwitches();
         DeltaTimeCheatPanel.WaitForLetGo();   // (#CHEAT-HELD1) the button that skipped the logo is not a press here
+        // (2026-12-28 #MENU-PRESS1, #MENU-BLINK1) A press is seen before it does its action; Restart and Exit blink while the sound lasts.
+        // Not the switches, which stay where they are and change at once.
+        foreach (Button button in transform.root.GetComponentsInChildren<Button>(true))
+        {
+            string action = button.onClick.GetPersistentEventCount() > 0 ? button.onClick.GetPersistentMethodName(0) : "Toggle";
+            if (!action.StartsWith("Toggle") && action != "NextAIDifficulty")
+                GameButtonPress.Hold(button, UISounds.ConfirmSeconds, "RestartRace", "ExitRace");
+        }
     }
 
     /// <summary>(#DT-SOUND2) Music slider: the music volume, as O / P.</summary>
@@ -327,7 +335,11 @@ public class UIManager : MonoBehaviour
         if(pausePressed && !DeltaTimeCheatPanel.BlocksGameInput && !over)
         {
             if (isPaused && controlsPanel != null && controlsPanel.activeSelf) { UISounds.Back(); HideControls(); }   // (#DT-KEYS2) Esc on the list: back to the pause
-            else PauseUnpause();
+            else
+            {
+                if (isPaused && !counting) UISounds.PauseClose(); else UISounds.PauseOpen();   // (2026-12-28 #PAUSE-SOUND1)
+                PauseUnpause();
+            }
         }
         else CountDown();   // (#RESUME-CD1)
     }

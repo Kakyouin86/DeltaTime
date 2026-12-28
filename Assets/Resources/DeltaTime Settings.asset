@@ -48,3 +48,5 @@ MonoBehaviour:
   mousePointer: 2
   osakaStudiosSkip: 0
   editModeBlackScreens: 0
+  pauseOpenSound: {fileID: 8300000, guid: a93b25dd6a05d8227bcc857a04df8050, type: 3}
+  pauseCloseSound: {fileID: 8300000, guid: 81b73eb526aa20930fb5cbd690f86478, type: 3}

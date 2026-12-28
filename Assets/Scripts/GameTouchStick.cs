@@ -21,8 +21,8 @@ public sealed class GameTouchStick
 
     private static int s_chosen = -1;
 
-    /// <summary>What a game starts with, until the player chooses.</summary>
-    public static bool ByDefault;
+    /// <summary>What a game starts with, until the player chooses: the stick (#TOUCH-STICK2). False = the arrows.</summary>
+    public static bool ByDefault = true;
 
     private RectTransform ring, knob;
     private Image ringPicture, knobPicture;

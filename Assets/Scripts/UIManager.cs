@@ -349,7 +349,7 @@ public class UIManager : MonoBehaviour
     // (2026-12-25 #RESUME-CD1) Resume was pressed: the number is on the screen and the race still stopped (Is Paused stays on).
     bool counting;
     float countLeft;
-    const float ResumeCountSize = 130f;   // fits its box, five characters wide (#RESUME-CD3)
+    const float ResumeCountSize = 112f;   // four digits and the point fit its box (#RESUME-CD3)
     bool startAutoSize;                   // the look of the 3, 2, 1, given back after the count
     float startSize;
 
@@ -376,7 +376,7 @@ public class UIManager : MonoBehaviour
     void ShowCount()
     {
         int thousandths = Mathf.CeilToInt(countLeft * 1000f);
-        countDownText.SetText("<size=40%>RESUMING</size>\n<mspace=0.7em>{0:0}.{1:000}</mspace>", thousandths / 1000, thousandths % 1000);
+        countDownText.SetText("<size=40%>RESUMING</size>\n<mspace=0.94em>{0:0}</mspace>.<mspace=0.94em>{1:000}</mspace>", thousandths / 1000, thousandths % 1000);   // a digit of this font is 0.84 wide
     }
 
     void StopResumeCount()

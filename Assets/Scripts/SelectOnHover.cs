@@ -9,15 +9,35 @@ using UnityEngine.UI;
 /// (#DT-UISFX1) It also plays the menu sounds (UISounds).
 /// </summary>
 [RequireComponent(typeof(Selectable))]
-public class SelectOnHover : MonoBehaviour, IPointerEnterHandler, ISelectHandler, IPointerClickHandler, ISubmitHandler
+public class SelectOnHover : MonoBehaviour, IPointerEnterHandler, IPointerMoveHandler, IPointerDownHandler, ISelectHandler, IPointerClickHandler, ISubmitHandler
 {
     [Tooltip("(#DT-UISFX1) On = this button plays the Back sound instead of Confirm (BACK on the controls list).")]
     public bool backSound;
 
-    public void OnPointerEnter(PointerEventData eventData)
+    // (2026-12-28 #MENU-STILL1) A menu that appears under a mouse or a finger that is still does not choose that button: BACK of
+    // the controls list is over other buttons of the pause. The pointer chooses from when it moves, or when it presses.
+    const float PointerMoves = 4f;   // pixels
+    static bool pointerWaits;
+    static Vector2 pointerAtStart;
+
+    void OnEnable()
     {
+        pointerWaits = true;
+        pointerAtStart = Input.mousePosition;
+    }
+
+    public void OnPointerEnter(PointerEventData eventData) { PointAt(eventData); }
+    public void OnPointerMove(PointerEventData eventData) { if (pointerWaits) PointAt(eventData); }
+    public void OnPointerDown(PointerEventData eventData) { pointerWaits = false; PointAt(eventData); }
+
+    void PointAt(PointerEventData eventData)
+    {
+        if (pointerWaits && (eventData.position - pointerAtStart).sqrMagnitude <= PointerMoves * PointerMoves)
+            return;
+        pointerWaits = false;
         Selectable selectable = GetComponent<Selectable>();
-        if (selectable == null || !selectable.IsInteractable() || EventSystem.current == null)
+        if (selectable == null || !selectable.IsInteractable() || EventSystem.current == null
+            || EventSystem.current.currentSelectedGameObject == gameObject)
             return;
         EventSystem.current.SetSelectedGameObject(gameObject);
     }

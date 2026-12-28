@@ -2,6 +2,20 @@
 
 The version is the same. Nothing was published.
 
+## The hand brake says what it is (#TOUCH-HANDBRAKE1)
+
+- **Before:** the button had a P in a circle, the sign of the hand brake on a dashboard. Leo did not know what it was.
+- **Now:** a hand brake lever, with "HAND BRAKE" beside it, as Brake / Reverse has.
+- **Where:** `Touch Handbrake - 02.png` and the text in "01 - Stage 01". The old picture stays as `Touch Handbrake - 01 (Not Used).png`.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: the picture and the words are seen in the race. Not on a real phone.
+
+## A mouse that does not move does not choose (#MENU-STILL1)
+
+- **Before:** coming back from a page, the menu opened under the mouse, and the button that was there lit up instead of the one the player came from. With a finger it was the same.
+- **Now:** a menu that opens under a still mouse or finger keeps its own button. The mouse chooses again when it moves 4 pixels or presses.
+- **Where:** `SelectOnHover.cs`.
+- **Checked:** by a script in a copy, with a mouse of the Input System and the page's Back over another button. Not on a real phone.
+
 ## Button sounds as clear as the music (#MENU-LOUD1)
 
 - **Why:** measured in the web build, the press of a button came out about 18 dB under the music: it was not heard.
@@ -30,13 +44,14 @@ The version is the same. Nothing was published.
 - **Seen by Leo on his iPhone:** leaving the pause, a "1" stayed there.
 - **Why:** the count is one second long and only the whole number was written: "1" until the end.
 - **Now:** it runs with thousandths, 1.000 to 0.000, as in the other games. The 3, 2, 1 of the start is the same as before.
+- **Later the same day:** the digits were one over another. Each had 0.70 of the size of the letter and the digits of this font are 0.84 wide; now 0.94, with the size at 112 so the whole count fits.
 - **Where:** `UIManager.cs`, `ShowCount`.
-- **Checked:** the web build at phone size, lying down, with simulated fingers: the count runs with thousandths ("0.598") and the race goes on.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: the count runs with thousandths ("0.598") and the race goes on. With the new width: "0.607", every digit apart.
 
 ## A button that changes the arrows for a stick (#TOUCH-STICK1, #TOUCH-SWAP1)
 
 - **Asked by Leo:** to choose, on a phone, between arrows and a stick.
-- **Now:** on a phone or a tablet, in the pause, under AI, the button "STEER: D-PAD" or "STEER: STICK". A tap changes one for the other at once and the game remembers it. The arrows are what the game starts with.
+- **Now:** on a phone or a tablet, in the pause, under AI, the button "STEER: D-PAD" or "STEER: STICK". A tap changes one for the other at once and the game remembers it. The game starts with the stick (#TOUCH-STICK2); who already chose keeps the choice.
 - **Before that button** there were two small pictures at the bottom left of the pause. They had no words and nobody could tell what they were for.
 - **The stick:** it steers left and right, more the farther it is pushed. A thumb that lands far from it brings the ring under it, and the ring follows a thumb that goes past it.
 - **On a computer:** nothing changes, the button is not there.

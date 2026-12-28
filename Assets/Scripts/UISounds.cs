@@ -23,7 +23,7 @@ public class UISounds : MonoBehaviour
     [Tooltip("Not used: no script plays it (the pause closes in silence).")]
     public AudioClip pauseClose;
     [Tooltip("Volume of every menu sound (0-1).")]
-    [Range(0f, 1f)] public float volume = 0.8f;
+    [Range(0f, 1f)] public float volume = 1f;
     [Tooltip("Mixer group the menu sounds go through (empty = straight to the listener).")]
     public AudioMixerGroup output;
 
@@ -41,7 +41,9 @@ public class UISounds : MonoBehaviour
     {
         if (instance == null) return;
         AudioClip pick = DeltaTimeSettings.ConfirmSoundClip;
-        instance.Play(pick != null ? pick : instance.confirm);
+        AudioClip clip = pick != null ? pick : instance.confirm;
+        instance.Play(clip);
+        instance.Play(clip);   // (2026-12-28 #MENU-LOUD1) twice at once: one alone was lost under the music
     }
     /// <summary>(2026-12-25 #DT-EXITSFX1) How long the Confirm sound lasts, at most 1.5 s (0 without one): Exit waits for it.</summary>
     public static float ConfirmSeconds

@@ -1,6 +1,47 @@
-# Changelog 2026-12-28: the phone upright, the loading bar, no hover sound with fingers, and more speed; the F2 panel without capitals
+# Changelog 2026-12-28: the phone upright, the loading bar, no hover sound with fingers, less snow to work out, and more speed; the F2 panel without capitals
 
 The version is the same. Nothing was published.
+
+## Button sounds as clear as the music (#MENU-LOUD1)
+
+- **Why:** measured in the web build, the press of a button came out about 18 dB under the music: it was not heard.
+- **Now:** menu sounds at full volume (they were at 0.8) and the press sounds twice at once, about 8 dB louder. The music is the same.
+- **Where:** `UISounds.cs`, `Confirm`, and Volume of UI Sounds in scene 01.
+- **Checked:** measured in the web build: two copies at once of -21 dB each, where there was one of -23. **To be seen:** the phone.
+
+## The pause, one column (#DT-PAUSECOLUMN1)
+
+- **Seen by Leo on his PC:** the pause was ugly: a column of four, under it a row of three much wider over the lap times, two loose bars, and the title cut at the top.
+- **Now:** one column, every row as wide and with letters as big as the others: Resume, Restart, Controls; AI, Vibration, VSync, Music, SFX; Exit. Music and SFX have the same dark box as the buttons. The title is smaller and whole.
+- **A row that is not offered** (VSync on the web, Vibration on an iPhone, Controls on a phone) leaves no hole.
+- **Where:** `01 - Stage 01`, Pause Screen; `UIManager.cs`, `StackPauseRows`.
+- **Checked:** the web build on a computer (1280x720) and at phone size: one column, even, nothing outside it.
+
+## The pause of a phone: Vibration only where it works, and in the column (#VIBRATE3)
+
+- **Seen by Leo on his iPhone:** once, VIBRATION: ON / OFF was in the pause, outside the column, and then never again.
+- **Why:** an iPhone's browser cannot vibrate, and the button hides there. But it was decided once, when the race started, by what was used last: sometimes that was not a finger yet.
+- **Now:** a phone or a tablet shows it only if it can vibrate, asked each time the pause opens, and it goes in the column, under AI (#DT-PAUSECOLUMN1).
+- **Where:** `DeltaTimeTouchControls.cs`, `UIManager.cs`.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: Vibration is a row of the column, under Steer. **To be seen:** the phone.
+
+## The count after the pause is seen to run (#RESUME-CD3)
+
+- **Seen by Leo on his iPhone:** leaving the pause, a "1" stayed there.
+- **Why:** the count is one second long and only the whole number was written: "1" until the end.
+- **Now:** it runs with thousandths, 1.000 to 0.000, as in the other games. The 3, 2, 1 of the start is the same as before.
+- **Where:** `UIManager.cs`, `ShowCount`.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: the count runs with thousandths ("0.598") and the race goes on.
+
+## A button that changes the arrows for a stick (#TOUCH-STICK1, #TOUCH-SWAP1)
+
+- **Asked by Leo:** to choose, on a phone, between arrows and a stick.
+- **Now:** on a phone or a tablet, in the pause, under AI, the button "STEER: D-PAD" or "STEER: STICK". A tap changes one for the other at once and the game remembers it. The arrows are what the game starts with.
+- **Before that button** there were two small pictures at the bottom left of the pause. They had no words and nobody could tell what they were for.
+- **The stick:** it steers left and right, more the farther it is pushed. A thumb that lands far from it brings the ring under it, and the ring follows a thumb that goes past it.
+- **On a computer:** nothing changes, the button is not there.
+- **Where:** `GameTouchStick.cs` (the same file in every game that has it), `DeltaTimeTouchControls.cs`, `UIManager.cs`.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: the row changes D-Pad for Stick; the stick shows where the arrows were and turns the ship with the engine on. **To be seen:** the phone.
 
 ## The phone held upright: the buttons no longer pile up (#TOUCH-UPRIGHT1)
 
@@ -10,6 +51,22 @@ The version is the same. Nothing was published.
 - **Where:** `GameTouchFit.cs` (new here, the same file in every game that has it) and `DeltaTimeTouchControls.cs`.
 - **Lying down:** the same as before.
 - **Checked:** the web build at 402 x 700 (upright) and 750 x 292 (lying down), the race, the pause and the controls page.
+
+## No Controls page on a phone (#PHONE-NOCONTROLS1)
+
+- **Asked by Leo:** on a phone that page is of no use: the buttons on the screen already say what they do.
+- **Now:** the pause has no Controls button on a phone or a tablet; what is below it goes up.
+- **On a computer:** the same as before.
+- **Where:** `UIManager.cs` (`TakeControlsOffPhones`).
+
+## On a phone, only the snow near the camera (#SNOW-NEAR1)
+
+- **Seen by Leo on his iPhone:** the race is choppy. Measured there: 13 to 24 frames per second.
+- **Why, in part:** moving the flakes, looking for the ground for each one and sending them to the graphics card was about a third of the work of a frame.
+- **Now, only on a phone:** the parts of the snow are of 100 m and the ones farther than 220 m rest; a flake there is two or three points. The mist no longer looks for the ground: it comes out right over it.
+- **On a computer:** the same as before.
+- **Where:** `SnowInParts.cs`, on Snow Fall Particle System (Phone Part Size, Phone Distance, Mist, Phone Mist Height).
+- **Checked:** the snow looks the same in a picture at phone size. **To be seen:** the mist, and the speed on the phone.
 
 ## The lap clock with fingers (#HUD-RATE1)
 

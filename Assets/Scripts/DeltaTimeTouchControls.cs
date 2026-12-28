@@ -215,7 +215,7 @@ public class DeltaTimeTouchControls : MonoBehaviour
         switch (action)
         {
             case "Vertical": return (h[(int)Job.Accelerate] ? 1f : 0f) - (h[(int)Job.BrakeAndReverse] ? 1f : 0f);
-            case "Horizontal": return (h[(int)Job.SteerRight] ? 1f : 0f) - (h[(int)Job.SteerLeft] ? 1f : 0f);
+            case "Horizontal": return s_active._stick.Held ? s_active._stick.Across : (h[(int)Job.SteerRight] ? 1f : 0f) - (h[(int)Job.SteerLeft] ? 1f : 0f);
             default: return 0f;
         }
     }
@@ -245,7 +245,8 @@ public class DeltaTimeTouchControls : MonoBehaviour
     }
 
     /// <summary>The pause can offer VIBRATION here: not on a phone played with fingers whose browser cannot vibrate (an iPhone).</summary>
-    public static bool VibrationCanBeOffered => !FingersNow || SharedToolsProjectRuntime.Vibration == GameVibration.Mode.GamepadOnly || PhoneCan();
+    public static bool VibrationCanBeOffered => OnPhoneOrTablet ? PhoneCan()   // (2026-12-28 #VIBRATE3) whatever was used last
+        : !FingersNow || SharedToolsProjectRuntime.Vibration == GameVibration.Mode.GamepadOnly || PhoneCan();
 
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")] static extern int GameVibrationPhoneCan();
@@ -258,8 +259,51 @@ public class DeltaTimeTouchControls : MonoBehaviour
     // down they stay as drawn.
     readonly GameTouchFit _fit = new GameTouchFit { MostUpright = 1.45f };
 
+    // (2026-12-28 #TOUCH-STICK1) A stick instead of the two arrows, if the player chose it in the pause.
+    readonly GameTouchStick _stick = new GameTouchStick();
+    TouchButton _leftArrow, _rightArrow;
+
+    void FindArrows()
+    {
+        foreach (TouchButton button in buttons)
+        {
+            if (button == null)
+                continue;
+            if (button.job == Job.SteerLeft)
+                _leftArrow = button;
+            else if (button.job == Job.SteerRight)
+                _rightArrow = button;
+        }
+        if (buttonsRoot != null)
+            _stick.Build(buttonsRoot.transform);
+    }
+
+    static Sprite PictureOf(TouchButton button)
+    {
+        var image = button != null ? button.picture as Image : null;
+        return image != null ? image.sprite : null;
+    }
+
+    bool StickOn => GameTouchStick.Chosen && _leftArrow != null && _rightArrow != null;
+
+    void KeepStick()
+    {
+        bool on = StickOn;
+        _stick.Show(on);
+        if (on)
+            _stick.RestOver(_leftArrow.area, _rightArrow.area);
+        if (_leftArrow != null && _leftArrow.picture != null)
+            _leftArrow.picture.enabled = !on;
+        if (_rightArrow != null && _rightArrow.picture != null)
+            _rightArrow.picture.enabled = !on;
+    }
+
+    /// <summary>With the stick a thumb need not find it: anywhere on the left, under the HUD.</summary>
+    static bool InStickZone(Vector2 point) => point.x < Screen.width * 0.4f && point.y < Screen.height * 0.6f;
+
     void Awake()
     {
+        FindArrows();
         foreach (TouchButton button in buttons)
             if (button != null)
                 _fit.Add(button.area);
@@ -282,7 +326,10 @@ public class DeltaTimeTouchControls : MonoBehaviour
     {
         Read();
         if (_shown)
+        {
             Paint();
+            _stick.Paint(restColor, pressedColor);
+        }
         ShowControlsList();
     }
 
@@ -306,6 +353,7 @@ public class DeltaTimeTouchControls : MonoBehaviour
         Array.Clear(_held, 0, Jobs);
         Array.Clear(_down, 0, Jobs);
         _owners.Clear();
+        _stick.Release();
     }
 
     void MoveHud(bool touch)
@@ -351,6 +399,7 @@ public class DeltaTimeTouchControls : MonoBehaviour
         if (!on)
             return;
         _fit.Keep(0f);
+        KeepStick();
         RefreshComputerCarButton();
 
         Array.Copy(_held, _was, Jobs);
@@ -371,18 +420,24 @@ public class DeltaTimeTouchControls : MonoBehaviour
             if (touch.phase == TouchPhase.Began || !_owners.TryGetValue(touch.fingerId, out Side side))
             {
                 TouchButton first = Nearest(touch.position, Side.None, fingerReach);
-                side = first == null ? Side.None : SideOf(first.job);
+                side = first != null ? SideOf(first.job) : StickOn && InStickZone(touch.position) ? Side.Steer : Side.None;
                 _owners[touch.fingerId] = side;
                 if (first != null && side == Side.None && touch.phase == TouchPhase.Began)
                     _down[(int)first.job] = true;   // the top row: one press each, never held
             }
             if (side == Side.None)
                 continue;
+            if (side == Side.Steer && StickOn)
+            {
+                _stick.Follow(touch.fingerId, touch.position);
+                continue;
+            }
             // A thumb drifts without looking: it keeps the nearest button of its own side.
             TouchButton now = Nearest(touch.position, side, side == Side.Steer ? float.MaxValue : fingerReach * 4f);
             if (now != null)
                 _held[(int)now.job] = true;
         }
+        _stick.EndOfFingers();
         for (int i = 0; i < Jobs; i++)
             _down[i] |= _held[i] && !_was[i];
     }

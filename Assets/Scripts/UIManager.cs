@@ -284,6 +284,27 @@ public class UIManager : MonoBehaviour
             vSyncText.text = "VSYNC: " + (GameVSync.On ? "ON" : "OFF");
             vSyncText.transform.parent.gameObject.SetActive(GameVSync.CanBeOffered);
         }
+        ShowSteer();
+    }
+
+    // (2026-12-28 #TOUCH-SWAP1) On a phone or a tablet, one more row under AI, a copy of it: it changes the arrows for the stick and says
+    // which one is on.
+    TMP_Text steerText;
+
+    void ShowSteer()
+    {
+        if (!DeltaTimeTouchControls.OnPhoneOrTablet || aiDifficultyText == null) return;
+        if (steerText == null)
+        {
+            Transform row = aiDifficultyText.transform.parent, steer = Instantiate(row, row.parent);
+            steer.name = "Steer Button";
+            steer.SetSiblingIndex(row.GetSiblingIndex() + 1);
+            steerText = steer.GetComponentInChildren<TMP_Text>(true);
+            Button button = steer.GetComponent<Button>();
+            button.onClick = new Button.ButtonClickedEvent();   // not the AI's
+            button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowSteer(); });
+        }
+        steerText.text = "STEER: " + (GameTouchStick.Chosen ? "STICK" : "D-PAD");
     }
 
     /// <summary>(#DT-AI3) Writes the difficulty on the pause button.</summary>
@@ -328,6 +349,9 @@ public class UIManager : MonoBehaviour
     // (2026-12-25 #RESUME-CD1) Resume was pressed: the number is on the screen and the race still stopped (Is Paused stays on).
     bool counting;
     float countLeft;
+    const float ResumeCountSize = 130f;   // fits its box, five characters wide (#RESUME-CD3)
+    bool startAutoSize;                   // the look of the 3, 2, 1, given back after the count
+    float startSize;
 
     /// <summary>(#RESUME-CD1) The pause menu goes, the number comes. False = no count (0 in Settings, or the start is still counting).</summary>
     bool StartResumeCount()
@@ -337,19 +361,31 @@ public class UIManager : MonoBehaviour
         counting = true;
         pauseScreen.SetActive(false);
         if (goText != null) goText.gameObject.SetActive(false);   // the GO! of the start, if it was still there
+        startAutoSize = countDownText.enableAutoSizing;
+        startSize = countDownText.fontSize;
+        countDownText.enableAutoSizing = false;   // or its size would change with every digit
+        countDownText.fontSize = ResumeCountSize;
         countDownText.gameObject.SetActive(true);
         Select(null);
         ShowCount();
         return true;
     }
 
-    void ShowCount() { countDownText.text = Mathf.CeilToInt(countLeft).ToString(); }
+    /// <summary>(2026-12-28 #RESUME-CD3) With thousandths, so it is seen to run: one second of a still "1" looked stuck. The start of the
+    /// race keeps its 3, 2, 1.</summary>
+    void ShowCount()
+    {
+        int thousandths = Mathf.CeilToInt(countLeft * 1000f);
+        countDownText.SetText("<size=40%>RESUMING</size>\n<mspace=0.7em>{0:0}.{1:000}</mspace>", thousandths / 1000, thousandths % 1000);
+    }
 
     void StopResumeCount()
     {
         if (!counting) return;
         counting = false;
         countDownText.gameObject.SetActive(false);
+        countDownText.fontSize = startSize;
+        countDownText.enableAutoSizing = startAutoSize;
     }
 
     /// <summary>(#RESUME-CD1) Real time, never a jump after a long frame. The cheat panel, while open, holds the count.</summary>
@@ -385,12 +421,39 @@ public class UIManager : MonoBehaviour
         if(isPaused)
         {
             Time.timeScale = 0f;
+            ShowSwitches();   // (#VIBRATE3) once at the start was too early: the first finger may come later
+            StackPauseRows();
             Select(pauseFirstButton);
             HoldMenuKeys();   // (#DT-MENUSTICK1)
         } else
         {
             Time.timeScale = 1f;
             Select(null);
+        }
+    }
+
+    // (2026-12-28 #DT-PAUSECOLUMN1) The pause is one column: every row as wide as the others, one under the other in the order of the
+    // hierarchy, with some air before the options (AI) and before the last row (Exit). A row that is not offered here (no VSync on the web,
+    // no Vibration on an iPhone, no Controls on a phone: #PHONE-NOCONTROLS1) leaves no hole, and with fewer rows they are taller.
+    const float ColumnTop = 365f, ColumnBottom = -505f, ColumnGap = 24f, TallestStep = 118f, RowAir = 10f;   // 1920 x 1080, from the middle
+
+    void StackPauseRows()
+    {
+        if (pauseButtons == null) return;
+        if (controlsButton != null) controlsButton.gameObject.SetActive(!DeltaTimeTouchControls.OnPhoneOrTablet);
+        Transform column = pauseButtons.transform, options = aiDifficultyText != null ? aiDifficultyText.transform.parent : null;
+        int rows = 0;
+        foreach (Transform row in column)
+            if (row.gameObject.activeSelf) rows++;
+        if (rows == 0) return;
+        float step = Mathf.Min(TallestStep, (ColumnTop - ColumnBottom - 2f * ColumnGap) / rows), y = ColumnTop;
+        foreach (RectTransform row in column)
+        {
+            if (!row.gameObject.activeSelf) continue;
+            if (row == options || row.GetSiblingIndex() == column.childCount - 1) y -= ColumnGap;
+            row.anchoredPosition = new Vector2(0f, y - step * 0.5f);
+            row.sizeDelta = new Vector2(row.sizeDelta.x, step - RowAir);
+            y -= step;
         }
     }
 

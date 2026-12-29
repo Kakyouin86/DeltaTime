@@ -125,7 +125,7 @@ The version is the same. Nothing was published.
 ## A pressed button is seen, and a button that changes the scene waits for its sound (#MENU-PRESS1, #MENU-BLINK1, #PAUSE-SOUND1)
 
 - **Before:** the action came in the same frame as the press. The menu went away before the press was seen, and the sound was lost under the change of scene.
-- **A press:** the button looks pressed for 0.12 seconds and then does its action. The sound is heard at once.
+- **A press:** the button looks pressed for 0.12 seconds and then does its action (since #MENU-BLINK2, below, it blinks for 0.35). The sound is heard at once.
 - **A button that goes to another scene, or closes the game** (Restart and Exit, in the pause and the results): it blinks while its sound is heard, between 0.35 and 0.66 seconds, and then it goes. Closing the menu in that moment stops it.
 - **Meanwhile** the other buttons take no press. The switches (VSync, Vibration, AI) still change at once.
 - **The pause:** it opened and closed in silence. It has a sound for each now. Settings > Menu sounds: Pause Open Sound and Pause Close Sound. Empty = silent. The button Resume keeps its own sound.
@@ -164,7 +164,7 @@ The version is the same. Nothing was published.
 - **Now:** on a phone or tablet the taps that arrive in the first 5 frames of the logo, or in its first 0.2 seconds, do nothing. On a computer nothing changes.
 - **Later the same day** (#OSAKA-ONETAP1): at first the wait was 1.5 seconds, and Leo had to tap two or three times. Now one tap on the logo is enough.
 - **One day later** (2026-12-29, #OSAKA-FINGER1), two more things. A web build could still use the 1.5 seconds kept with the scene by an older build, so the field has a new name, Tap Ready Seconds. And a quick tap could also press the button of the menu under the finger: on a phone or tablet the next scene now waits for the finger to go up, one second at most.
-- **To change it:** the logo's scene, the object with OsakaStudios: Tap Ready Seconds. 0 = as before.
+- **To change it:** the logo's scene, the object with OsakaStudios: Tap Ready Seconds. 0 = as soon as the taps made while the game loaded are over.
 - **Where:** `OsakaStudios.cs`.
 - **Checked:** in the web build, in a computer's browser with the size of a phone: the taps of the load do not skip it, one tap as soon as it is seen does, and nothing behind it is pressed. Not on a real phone.
 
@@ -192,3 +192,23 @@ The version is the same. Nothing was published.
 - **Only on an iPhone or iPad:** nothing changes on a computer, nor on Android.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed. The test build got the same page.
 - **Checked:** in a computer's browser that says it is an iPhone, the page asks for it and the line is gone; as a computer, it asks for nothing. Not heard on a real iPhone yet.
+
+## The infotips, up to date (#INFOTIPS2, 2026-12-29)
+
+- **Asked by Leo:** every field of the Inspector with its infotip, in every game.
+- **Now:** the Settings speak of the stick, not only of the arrows, and of the tap that skips the logo. No field was without one.
+- **Only texts:** the game plays the same.
+- **Checked:** every field that the Inspector shows, in the scripts of the game (not in the packages it uses).
+
+## Everything looked at once more (#REVIEW-ALL1, 2026-12-29)
+
+- **Asked by Leo:** look again at everything done in these days, and nothing for phones may touch the game on a computer.
+- **After a stutter (#STUTTER-CAP2):** the limit of 0.1 s is only for phones now (`GamePhonePace.cs`). Project Settings > Time > Maximum Allowed Timestep is 0.33 s again, so a computer plays as always.
+- **The tap that skips the logo:** an iPad that says it is a Mac is known by its first finger. A Mac never gets the times of a phone.
+- **The songs of the web page (#WEB-MUSIC1):** the spare players are only for phones and tablets; on a computer the browser keeps its own. A song that was paused before the browser refused it does not start at the next tap.
+- **The full screen button of the web page** never shows on an iPhone, where it cannot work.
+- **The keys after a press:** if the menu gave the keys back while a button blinked, they stayed off. They come back with the end of the blink (`GameButtonPress.cs`).
+- **The F2 panel:** it made a little garbage in every frame, also closed. No more.
+- **A sound over the pause after a call (#PAUSE-ASLEEP1):** on a phone the game pauses by itself when its page is hidden, but the sounds that were playing came back over the pause when the browser woke the sound up. The pause takes them out of that list now (`GamePageHidden.jslib`). Only on phones and tablets.
+- **Infotips and notes** that no longer said the truth: corrected.
+- **Checked:** in the final web build, at the size of a phone and of a computer: the logo, the count, the race, the pause and Resume: no errors. A page hidden during the race, on the phone: before, the engine sounded over the pause; now only the song does, and the engine comes back with Resume (measured in what the page plays). Not on a real phone.

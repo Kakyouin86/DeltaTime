@@ -303,7 +303,8 @@
         // (2026-12-28 #WEB-MUSIC1) A long song goes through a player of the browser, and an iPhone starts one only within a few seconds
         // of a tap: a song asked for later (after a logo, a story, a loading) was refused, and the game was left without music until
         // something asked again. So every tap allows the players there are and some spare ones for the songs to come, and a song
-        // that was refused starts at the next tap.
+        // that was refused starts at the next tap. Only on phones and tablets: on a computer the browser keeps its own players.
+        var onPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
         var Player = window.Audio, media = window.HTMLMediaElement && HTMLMediaElement.prototype;
         var play = media && media.play, pause = media && media.pause, spare = [], fresh = [], refused = [];
         var allowMusic = function () {
@@ -319,7 +320,7 @@
             if (asked && asked.catch) asked.catch(function () {});
           });
         };
-        if (Player && play) {
+        if (onPhone && Player && play) {
           window.Audio = function (src) {
             var player = spare.pop();
             if (!player) { player = new Player(); fresh.push(player); }
@@ -329,13 +330,15 @@
           window.Audio.prototype = Player.prototype;
           media.play = function () {
             var player = this, asked = play.call(player);
+            player.wanted = true;
             if (asked && asked.catch) asked.catch(function (error) {
-              if (error.name === "NotAllowedError" && refused.indexOf(player) < 0) refused.push(player);
+              if (error.name === "NotAllowedError" && player.wanted && refused.indexOf(player) < 0) refused.push(player);
             });
             return asked;
           };
           media.pause = function () {
             var stopped = this;
+            stopped.wanted = false;   // paused before the refusal came: the next tap does not start it
             refused = refused.filter(function (player) { return player !== stopped; });
             return pause.call(stopped);
           };
@@ -514,6 +517,7 @@
         var button = document.querySelector("#full-screen");
         var enter = page.requestFullscreen || page.webkitRequestFullscreen;
         if (!fingers || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+        if (/iPhone|iPod/i.test(navigator.userAgent)) return;   // and never on an iPhone, whatever its browser says
         function fillsTheScreen() {   // also when itch.io already opened the game in full screen
           return Math.min(innerWidth, innerHeight) >= Math.min(screen.width, screen.height) - 1
               && Math.max(innerWidth, innerHeight) >= Math.max(screen.width, screen.height) - 1;

@@ -62,7 +62,7 @@ public class DeltaTimeSettings : ScriptableObject
 
     // (2026-12-26 #DT-TOUCH1)
     [Header("Touch Controls")]
-    [Tooltip("On (default) = on a phone or tablet the race is driven with buttons on the screen: the arrows for the left thumb; "
+    [Tooltip("On (default) = on a phone or tablet the race is driven with buttons on the screen: a stick or arrows (the pause changes one for the other) for the left thumb; "
         + "Accelerate, Brake / Reverse and Handbrake for the right one; Pause, Camera, Reset Car, Next Song and Computer Car at the "
         + "top right. They show only once a finger touches the screen (or the game runs on a phone), and hide again with a key or "
         + "the gamepad. Off = never. With a mouse, keys or a gamepad nothing changes either way. Places and sizes: Stage 01, Touch "
@@ -179,7 +179,7 @@ public class DeltaTimeSettings : ScriptableObject
 
     [Header("Osaka Studios logo")]
     [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default, as before) = any key, joystick button "
-        + "or mouse click. Key Or Button Only = clicks do not skip (in the web build the first click only gives the game "
+        + "or mouse click, and one tap on a phone. Key Or Button Only = clicks do not skip (in the web build the first click only gives the game "
         + "the focus). No Skip = it always plays to the end. The Cheat Panel Key and clicks on the cheat panel never skip "
         + "it. Live in Play.")]
     public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;

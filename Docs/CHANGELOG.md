@@ -2,6 +2,23 @@
 
 Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-19.md](Revision-DeltaTime-2026-12-19.md). Rollback tag: `pre-revision-2026-12-19` (local).
 
+## 2026-12-29
+
+- Everything looked at once more: what was made for phones runs only on phones (#REVIEW-ALL1, #STUTTER-CAP2).
+- One tap skips the logo on a phone (#OSAKA-ONETAP1, #OSAKA-FINGER1); an iPhone in silent mode no longer mutes the game (#WEB-RINGER1); the infotips up to date (#INFOTIPS2).
+
+## 2026-12-28
+
+- In detail: [Changelog-2026-12-28.md](Changelog-2026-12-28.md) (also what is dated 2026-12-29).
+- On a phone, a stick to steer or the arrows, chosen in the pause; no Controls page there (#TOUCH-STICK1, #TOUCH-STICK2, #PHONE-NOCONTROLS1).
+- A pressed button blinks, always, and the pause has its sounds (#MENU-PRESS1, #MENU-BLINK1, #MENU-BLINK2, #PAUSE-SOUND1).
+- On an iPhone the songs do not wait for a tap and the short sounds are whole (#WEB-MUSIC1, #WEB-SHORTSFX1).
+
+## 2026-12-27
+
+- In detail: [Changelog-2026-12-27.md](Changelog-2026-12-27.md).
+- Less work for the phone, bigger buttons at the edge, and the phone page in seven languages.
+
 ## 2026-12-26
 
 The last full pass: [Changelog-2026-12-26.md](Changelog-2026-12-26.md). The fingers: [Changelog-2026-12-26-Fingers.md](Changelog-2026-12-26-Fingers.md). Both say what was checked, how to undo and what to test.

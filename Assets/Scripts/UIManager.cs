@@ -218,12 +218,15 @@ public class UIManager : MonoBehaviour
         ShowSwitches();
         DeltaTimeCheatPanel.WaitForLetGo();   // (#CHEAT-HELD1) the button that skipped the logo is not a press here
         // (2026-12-28 #MENU-PRESS1, #MENU-BLINK1) A press is seen before it does its action; Restart and Exit blink while the sound lasts.
-        // Not the switches, which stay where they are and change at once.
+        // (#MENU-BLINK2) The switches, which stay where they are, change at once and blink.
         foreach (Button button in transform.root.GetComponentsInChildren<Button>(true))
         {
             string action = button.onClick.GetPersistentEventCount() > 0 ? button.onClick.GetPersistentMethodName(0) : "Toggle";
+            Button pressed = button;
             if (!action.StartsWith("Toggle") && action != "NextAIDifficulty")
                 GameButtonPress.Hold(button, UISounds.ConfirmSeconds, "RestartRace", "ExitRace");
+            else
+                button.onClick.AddListener(() => GameButtonPress.Blink(pressed));
         }
     }
 
@@ -310,7 +313,7 @@ public class UIManager : MonoBehaviour
             steerText = steer.GetComponentInChildren<TMP_Text>(true);
             Button button = steer.GetComponent<Button>();
             button.onClick = new Button.ButtonClickedEvent();   // not the AI's
-            button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowSteer(); });
+            button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowSteer(); GameButtonPress.Blink(button); });
         }
         steerText.text = "STEER: " + (GameTouchStick.Chosen ? "STICK" : "D-PAD");
     }

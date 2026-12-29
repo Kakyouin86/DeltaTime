@@ -220,3 +220,13 @@ The version is the same. Nothing was published.
 - **A sound over the pause after a call (#PAUSE-ASLEEP1):** on a phone the game pauses by itself when its page is hidden, but the sounds that were playing came back over the pause when the browser woke the sound up. The pause takes them out of that list now (`GamePageHidden.jslib`). Only on phones and tablets.
 - **Infotips and notes** that no longer said the truth: corrected.
 - **Checked:** in the final web build, at the size of a phone and of a computer: the logo, the count, the race, the pause and Resume: no errors of the game (the page's log names three of Unity's own shaders, such as HDRDebugView, that a browser cannot run; the game does not use them). A page hidden during the race, on the phone: before, the engine sounded over the pause; now only the song does, and the engine comes back with Resume (measured in what the page plays). Not on a real phone.
+
+## What a phone needs is in the project (#WEB-FOR-PHONES1, 2026-12-29)
+
+- **Asked by Leo:** everything inside each project, the same in every game.
+- **What:** when Web is built (Tools > Build, or File > Build), the files named in `Web Build For Phones.txt` go in lighter, for the memory of a phone. When the build ends every file is put back as it was.
+- **Windows, Mac and Linux** never pass through it: those builds are as always.
+- **To know:** there is one Web build, so a browser on a computer gets the same lighter files.
+- **If Unity closes in the middle of a Web build,** the files are put back when the project is opened again.
+- **Where:** `WebBuildForPhones.cs` and `Web Build For Phones.txt`, beside `BuildAllPlatformsTools.cs`.
+- **In this game:** the list is empty: it fits as it is.

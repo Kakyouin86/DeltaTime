@@ -4,6 +4,7 @@ Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-
 
 ## 2026-12-29
 
+- What a phone needs goes into the Web build from inside the project (`#WEB-FOR-PHONES1`): [Changelog-2026-12-28.md](Changelog-2026-12-28.md).
 - On a phone the loading bar gets to the end before it goes (#WEB-BAR2).
 - Everything looked at once more: what was made for phones runs only on phones (#REVIEW-ALL1, #STUTTER-CAP2).
 - One tap skips the logo on a phone (#OSAKA-ONETAP1, #OSAKA-FINGER1); an iPhone in silent mode no longer mutes the game (#WEB-RINGER1); the infotips up to date (#INFOTIPS2).

@@ -163,7 +163,8 @@ The version is the same. Nothing was published.
 - **Why:** the taps made during the load wait, and arrive all together when the game starts. The logo took them as a press.
 - **Now:** on a phone or tablet the taps that arrive in the first 5 frames of the logo, or in its first 0.2 seconds, do nothing. On a computer nothing changes.
 - **Later the same day** (#OSAKA-ONETAP1): at first the wait was 1.5 seconds, and Leo had to tap two or three times. Now one tap on the logo is enough.
-- **To change it:** the logo's scene, the object with OsakaStudios: Skip Ready Seconds. 0 = as before.
+- **One day later** (2026-12-29, #OSAKA-FINGER1), two more things. A web build could still use the 1.5 seconds kept with the scene by an older build, so the field has a new name, Tap Ready Seconds. And a quick tap could also press the button of the menu under the finger: on a phone or tablet the next scene now waits for the finger to go up, one second at most.
+- **To change it:** the logo's scene, the object with OsakaStudios: Tap Ready Seconds. 0 = as before.
 - **Where:** `OsakaStudios.cs`.
 - **Checked:** a web build in Chrome. At phone size, tapping without stop while it loads: the logo stays, and a later tap skips it. At computer size, a click in the first second still skips it. Not checked on an iPhone yet.
 

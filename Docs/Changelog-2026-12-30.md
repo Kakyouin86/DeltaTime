@@ -65,3 +65,12 @@ Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay 
 3. **A call that comes in the 0.35 s blink of RESUME:** on return the race goes on without the pause. Very unlikely.
 4. **Settings ▸ Vibration = Gamepad Only on an Android phone** still shows the VIBRATION row. Only with a setting changed by hand; the default is not affected.
 5. `GameVibrationStop` (browser file) and `MouseIsAFinger` are not used by anything. Harmless: the longest vibration is half a second.
+
+## The touch stick no longer flips when another finger comes down (#STICK-JUMP1)
+
+Found in a phone play test (with a log of every finger): holding the stick to the right while tapping a button with the other thumb, the player sometimes walked the other way.
+
+- **Why:** when the other finger comes down or lifts, the phone's browser can give the stick's finger, for one frame, the other finger's place (far to the side). The ring followed it there; when the finger was read back in its place, the ring was dragged back past it, so the stick pushed the opposite way until the thumb moved one more ring width.
+- **Now:** a reading more than 2.5 ring radii from the last one is skipped, unless the finger stays there 3 frames (a real fast slide is still taken).
+- **Where:** `Assets/Scripts/GameTouchStick.cs` (`Follow`), the same file in every game with the touch stick.
+- **Checked:** by reading; to be seen on the phone.

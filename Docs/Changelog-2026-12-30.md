@@ -74,3 +74,7 @@ Found in a phone play test (with a log of every finger): holding the stick to th
 - **Now:** a reading more than 2.5 ring radii from the last one is skipped, unless the finger stays there 3 frames (a real fast slide is still taken).
 - **Where:** `Assets/Scripts/GameTouchStick.cs` (`Follow`), the same file in every game with the touch stick.
 - **Checked:** by reading; to be seen on the phone.
+
+## The itch page says today as its last update (#ITCH-LASTUPDATE-1230)
+
+Leo: "Hoy vamos a actualizar todos los itch asi que documenta hoy como last update en todos". In `Marketing/Itch.io Page/Description (next build).html`, the text to paste on itch: "Última actualización: 30 de diciembre de 2026." and "Last update: December 30, 2026." (both languages). The copy/paste page for the upload was made again with it.

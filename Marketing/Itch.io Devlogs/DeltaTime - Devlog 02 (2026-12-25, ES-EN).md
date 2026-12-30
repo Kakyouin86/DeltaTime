@@ -19,7 +19,7 @@
 ## Text to paste
 
 ```text
-TÍTULO: Δt (DeltaTime) v3.01: Tu Mejor Vuelta Queda Guardada, Y Ahora En El Celular
+TÍTULO: Δt (DeltaTime) v3.01: Tu Mejor Vuelta Queda Guardada Y Ahora En El Celular
 
 Una carrera más suave y con memoria.
 
@@ -52,7 +52,7 @@ En todos lados
 
 --------
 
-TITLE: Δt (DeltaTime) v3.01: Your Best Lap Is Now Saved, And Now On Your Phone
+TITLE: Δt (DeltaTime) v3.01: Your Best Lap Is Now Saved And Now On Your Phone
 
 A smoother race and one that remembers.
 

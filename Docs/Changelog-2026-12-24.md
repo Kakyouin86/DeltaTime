@@ -66,7 +66,7 @@ What was done before in this game and what applies or not: [Curation-2026-12-24.
 - **Sprite Settings checker:** lists the pictures marked Not Used. (`SpriteSettingsCheckerTools.cs`)
 - **Hierarchy colours** and **Trailer Tools:** a small case and a comment.
 
-**Fonts (#FONTS-EVEN1).** Four new ones in `Assets/Fonts/Not Used`, with their shared GUIDs: Nintendo NES Font v2, Racer X Arcade, Racer X Big v2, Racer X Upright. The game does not use them: it looks the same.
+**Fonts (#FONTS-EVEN1).** Four new ones in `Assets/Fonts/Not Used`, with their shared GUIDs: Nintendo NES Font v2, display font Arcade, display font Big v2, display font Upright. The game does not use them: it looks the same.
 
 **Names (#DT-NAMES2).** In `01 - Stage 01`, `Cinamechine Camera (Follow)` is now `Cinemachine Camera (Follow)`. Nothing looks for it by name.
 

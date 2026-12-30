@@ -12,6 +12,8 @@
 
 **Added 2026-12-30 (#MOBILE-FRIENDLY1):** the Wi-Fi line, in both languages: on a phone the web build downloads about 100 MB (measured, the files of the build).
 
+**Added 2026-12-30 (afternoon and evening):** the player-visible lines of the later sections of `Docs/Changelog-2026-12-30.md`, after Leo played them in the editor and on the local web build.
+
 **Post type:** Update. **Tags:** racing, timetrial, update.
 
 ## Text to paste
@@ -31,6 +33,7 @@ En el celular
 - Al terminar la carrera, un dedo que seguía apoyado ya no saltea los resultados.
 - Los celulares que piden el sitio para computadoras también tienen los botones en pantalla.
 - Si el navegador no da sonido, el juego carga igual.
+- El stick para los dedos ya no se da vuelta cuando apoyás otro dedo en la pantalla.
 
 En todos lados
 - Tu mejor vuelta queda guardada aunque cierres el juego.
@@ -63,6 +66,7 @@ On a phone
 - At the end of the race, a finger still on the screen no longer skips the results.
 - Phones that ask for the desktop site also get the on-screen buttons.
 - If the browser refuses the sound, the game still loads.
+- The finger stick no longer flips around when another finger touches the screen.
 
 Everywhere
 - Your best lap is kept even if you close the game.

@@ -21,10 +21,10 @@
 ```text
 TÍTULO: Δt (DeltaTime) v3.01: Tu Mejor Vuelta Queda Guardada, Y Ahora En El Celular
 
-Una carrera más suave, y con memoria.
+Una carrera más suave y con memoria.
 
 En el celular
-- Se corre en el navegador con los dedos y el teléfono acostado: un stick para doblar (o flechas, se elige en la pausa), y botones para acelerar, frenar o ir en reversa y el freno de mano. Arriba, la pausa, la cámara, resetear, cambiar de canción y la IA.
+- Se corre en el navegador con los dedos y el teléfono acostado: un stick para doblar (o flechas, se elige en la pausa) y botones para acelerar, frenar o ir en reversa y el freno de mano. Arriba, la pausa, la cámara, resetear, cambiar de canción y la IA.
 - En iPhone, tocá la pantalla una vez al empezar para que haya sonido. Hace falta iOS 16.4 o más nuevo.
 - En el celular, mejor con Wi-Fi: la descarga es de unos 100 MB.
 - En Android vibra el celular.
@@ -42,22 +42,22 @@ En todos lados
 - El auto y la cámara se mueven suaves en cualquier monitor.
 - Una cuenta de un segundo al volver de la pausa.
 - La pausa, ordenada en una sola columna, con sonido al abrirla y al cerrarla.
-- Los botones de los menús titilan al apretarlos, y su sonido se llega a escuchar antes de cambiar de pantalla.
+- Los botones de los menús titilan al apretarlos y su sonido se llega a escuchar antes de cambiar de pantalla.
 - Al terminar una canción, entra la siguiente.
-- El botón A en la pausa ya no cambia la cámara, y un click en el fondo ya no deja las teclas muertas.
+- El botón A en la pausa ya no cambia la cámara y un click en el fondo ya no deja las teclas muertas.
 - Un botón apretado justo en la meta ya no reinicia la carrera.
 - El volumen queda como lo dejaste.
-- Letra nueva en toda la pantalla, y una niebla que ya no se corta en líneas rectas ni en cuadrados.
+- Letra nueva en toda la pantalla y una niebla que ya no se corta en líneas rectas ni en cuadrados.
 - El sonido de EXIT se escucha entero.
 
 --------
 
 TITLE: Δt (DeltaTime) v3.01: Your Best Lap Is Now Saved, And Now On Your Phone
 
-A smoother race, and one that remembers.
+A smoother race and one that remembers.
 
 On a phone
-- Race in the browser with your fingers, the phone held sideways: a stick to steer (or arrows, chosen in the pause), and buttons for the gas, the brake or reverse and the handbrake. At the top, the pause, the camera, reset, change song and the AI.
+- Race in the browser with your fingers, the phone held sideways: a stick to steer (or arrows, chosen in the pause) and buttons for the gas, the brake or reverse and the handbrake. At the top, the pause, the camera, reset, change song and the AI.
 - On an iPhone, tap the screen once at the start to get the sound. It needs iOS 16.4 or newer.
 - On a phone, use Wi-Fi: the download is about 100 MB.
 - On Android the phone vibrates.
@@ -75,11 +75,11 @@ Everywhere
 - The car and the camera move smoothly on any monitor.
 - A one second countdown when you come back from the pause.
 - The pause is one tidy column, with a sound when it opens and when it closes.
-- Menu buttons blink when you press them, and you get to hear their sound before the screen changes.
+- Menu buttons blink when you press them and you get to hear their sound before the screen changes.
 - When a song ends, the next one starts.
-- The A button in the pause no longer changes the camera, and a click on the background no longer leaves the keys dead.
+- The A button in the pause no longer changes the camera and a click on the background no longer leaves the keys dead.
 - A button pressed right at the finish no longer restarts the race.
 - The volume stays as you left it.
-- New lettering on every screen, and mist that no longer cuts in straight lines or squares.
+- New lettering on every screen and mist that no longer cuts in straight lines or squares.
 - The EXIT sound plays to the end.
 ```

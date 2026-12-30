@@ -117,7 +117,17 @@ public class UIManager : MonoBehaviour
         Select(null);
         waitLetGo = false;
         if (es != null) es.sendNavigationEvents = false;
+        // (2026-12-30 #REVIEW-PHONE1) Fingers wait too: Restart is under the left thumb's stick, and a thumb that came down as
+        // the last lap ended pressed it. The mouse still does not wait.
+        CanvasGroup fingersWait = null;
+        if (resultsScreen != null && DeltaTimeTouchControls.FingersNow)
+        {
+            fingersWait = resultsScreen.GetComponent<CanvasGroup>();
+            if (fingersWait == null) fingersWait = resultsScreen.AddComponent<CanvasGroup>();
+            fingersWait.blocksRaycasts = false;
+        }
         yield return new WaitForSecondsRealtime(ResultsKeysWait);
+        if (fingersWait != null) fingersWait.blocksRaycasts = true;
         letGoFrames = 0;
         waitLetGo = true;   // (#DT-MENUSTICK1) the keys and the gamepad come back once let go
         if (es == null || es.currentSelectedGameObject == null)   // the mouse may be on a button already
@@ -369,6 +379,8 @@ public class UIManager : MonoBehaviour
     float startSize;
 
     /// <summary>(#RESUME-CD1) The pause menu goes, the number comes. False = no count (0 in Settings, or the start is still counting).</summary>
+    public bool IsCounting { get { return counting; } }   // (2026-12-30 #RESUME-TOUCH1)
+
     bool StartResumeCount()
     {
         countLeft = DeltaTimeSettings.ResumeCountdown;

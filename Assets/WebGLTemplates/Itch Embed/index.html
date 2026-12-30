@@ -244,7 +244,14 @@
       // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
       // expected to change.
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      // (2026-12-30 #DESKTOP-SITE1) A phone or tablet, asked once for the whole page and for the game: its browser says so, or it
+      // has a touch screen and its main pointer is a finger. Android with "Desktop site" ticked says it is a computer (so does an
+      // iPad): the game showed no buttons on the screen. A laptop with a touch screen and a mouse stays a computer.
+      var fingerDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+          || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+          || (navigator.maxTouchPoints > 0 && !!window.matchMedia && matchMedia("(pointer: coarse)").matches);
+      window.gameFingerDevice = fingerDevice;   // the game reads it (Plugins/WebGL/GamePageHidden.jslib)
+      if (fingerDevice) {
         // Mobile device style: fill the whole browser client area with the game canvas:
 
         document.querySelector("#unity-container").className = "unity-mobile";
@@ -304,7 +311,7 @@
         // of a tap: a song asked for later (after a logo, a story, a loading) was refused, and the game was left without music until
         // something asked again. So every tap allows the players there are and some spare ones for the songs to come, and a song
         // that was refused starts at the next tap. Only on phones and tablets: on a computer the browser keeps its own players.
-        var onPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+        var onPhone = fingerDevice;   // (2026-12-30 #DESKTOP-SITE1) one answer for the whole page
         var Player = window.Audio, media = window.HTMLMediaElement && HTMLMediaElement.prototype;
         var play = media && media.play, pause = media && media.pause, spare = [], fresh = [], refused = [];
         var allowMusic = function () {
@@ -388,7 +395,7 @@
       // looked cut. On a computer it goes at once, as before.
       function endLoading(bar) {
         loading.ready = true;
-        if (!(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) { bar.style.display = "none"; return; }
+        if (!fingerDevice) { bar.style.display = "none"; return; }
         loading.shown = 1;
         document.querySelector("#unity-progress-bar-full").style.width = "100%";
         setTimeout(function () { bar.style.display = "none"; }, 250);
@@ -468,11 +475,11 @@
       document.body.appendChild(script);
       }
 
-      var fingers = navigator.maxTouchPoints > 0 && window.matchMedia && matchMedia("(pointer: coarse)").matches;
+      var fingers = fingerDevice;   // (2026-12-30 #DESKTOP-SITE1) one answer for the whole page
       if (fingers && SoundOutput) {
-        new AudioContext();
+        try { new AudioContext(); } catch (refused) {}   // (2026-12-30 #REVIEW-PHONE1) a browser that refuses the sound still loads the game
         setTimeout(function () {   // a page that may sound already is awake by now
-          if (sound.state === "running") { loadGame(); return; }
+          if (!sound || sound.state === "running") { loadGame(); return; }
           var tap = document.querySelector("#tap-to-play");
           // (2026-12-27 #WEB-LANG1) These texts follow the language of the phone; English for any other.
           var words = {

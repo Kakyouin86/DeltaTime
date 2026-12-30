@@ -79,7 +79,7 @@ The version is the same. Nothing was published.
 - **Asked by Leo:** on a phone that page is of no use: the buttons on the screen already say what they do.
 - **Now:** the pause has no Controls button on a phone or a tablet; what is below it goes up.
 - **On a computer:** the same as before.
-- **Where:** `UIManager.cs` (`TakeControlsOffPhones`).
+- **Where:** `UIManager.cs` (`StackPauseRows`).
 
 ## On a phone, only the snow near the camera (#SNOW-NEAR1)
 

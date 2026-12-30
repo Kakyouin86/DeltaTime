@@ -1,0 +1,67 @@
+# Changelog 2026-12-30: the phone work read again, line by line
+
+The version is the same. Nothing was published. Asked by Leo: "revisa todo lo que hicimos en mobile... sin bugs, ni escapes, todo bien documentado".
+
+## What was read (#REVIEW-PHONE1)
+
+Every line of the finger buttons, the stick, the vibration, the pause, the results, the page of the web build and its browser files, and every note about them. No crash, no button that stays pressed and no screen without a way out for a player with only fingers was found. What was found is below.
+
+## A real mouse after a finger is a mouse again
+
+- **Before:** on a computer with a touch screen, one touch was enough: from then on every click of the real mouse counted as a finger. The finger buttons came back, the mouse lost its Brake and Handbrake, and it stayed so until a key was pressed.
+- **Now:** the mouse counts as a finger always on a phone or tablet, and on a computer only in the 0.3 s after a finger (the browser reports each finger as a click). A click made later is the mouse.
+- **On a phone:** the same as before.
+- **Where:** `DeltaTimeTouchControls.cs` (`FingersNow`).
+- **Checked:** by reading and by compiling. **Not tried** on a computer with a touch screen: there is none here.
+
+## Fingers wait on the results, as the keys do
+
+- **Before:** the keys and the gamepad waited 0.6 s on the results screen (#DT-RESULTS1); fingers did not. Restart is under the left thumb, where the stick is: a thumb that came down as the last lap ended restarted the race.
+- **Now:** with fingers the results take no touch for the same 0.6 s. The mouse does not wait, as before.
+- **Where:** `UIManager.cs` (`SelectResultsButton`).
+- **Checked:** by reading and by compiling. Not played.
+
+## Small things
+
+- An empty entry in Buttons (Inspector) no longer gives an error every frame: three loops lacked the check the others had. The scene has no empty entry.
+- `Editor/DeltaTimeTouchControlsBuilder.cs` now says DO NOT RUN IT AGAIN: it holds the places of 2026-12-26 and would undo the scene work made after.
+- Notes corrected: the class header (stick or arrows; the finger list is seen only on a computer with a touch screen) and `Changelog-2026-12-28.md` (the Controls button is taken out in `StackPauseRows`).
+
+## A browser that refuses the sound still loads the game
+
+- **Before:** the page made its sound when TAP TO PLAY was pressed; a browser that refused it stopped the script there and the game never loaded.
+- **Now:** the refusal is caught and the game loads, without sound if the browser gives none.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** the script parses. Not on a phone.
+
+## The finger buttons are back as the count after the pause starts (#RESUME-TOUCH1)
+
+Leo, 2026-12-30: in the count after the pause "no saben dónde apretar".
+
+- **Before:** the finger buttons stayed hidden until the count reached zero, and came back as the game moved again.
+- **Now:** they are on the screen from the first moment of the count. The game is still stopped; the pause button, during the count, opens the menu again as before.
+- **Where:** ``DeltaTimeTouchControls.cs` (`Wanted`), `UIManager.cs` (`IsCounting`)`.
+- **Checked:** by reading and by compiling. Not on a phone.
+
+## A phone that says it is a computer is still a phone (#DESKTOP-SITE1)
+
+Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay que arreglar", the same in every game.
+
+- **Before:** with "Desktop site" ticked, Chrome on Android says it is a computer (an iPad says so always). The page had two answers: the tap to play and the full screen button asked the touch screen and came; the phone picture, the loading bar and the sound care asked the browser's name and did not. The game (`Application.isMobilePlatform`) only heard the browser's name: no buttons on the screen until a finger touched the game, and everything else for phones (pause when the page hides, the phone pace, the texts for fingers) stayed off, on an iPad only half on.
+- **Now:** one answer, asked once in the page (`fingerDevice`): the browser says phone or tablet, or it is an iPad, or it has a touch screen and its main pointer is a finger (`pointer: coarse`). Every part of the page reads it, and before the game starts it is handed to Unity, so `Application.isMobilePlatform` says the same in every script: such a phone or tablet plays as the same one without the tick. A computer with mouse and keys sees no change, a laptop with a touch screen and a mouse is still a computer. The rules for the iPhone alone (no full screen button, the silent mode line) are as they were.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html` (`fingerDevice`, `window.gameFingerDevice`), `Assets/Plugins/WebGL/GamePageHidden.jslib` (`GamePageWasHidden__postset`, `phone`). No C# changed.
+- **Checked:** by reading (the page's script parses; Unity's own `SystemInfo.js` and loader of this version read to see where `isMobilePlatform` comes from). Not built, not on a phone: to try on Android with "Desktop site" ticked and on an iPad.
+
+## The page says it plays on a phone (#MOBILE-FRIENDLY1)
+
+- **Asked by Leo (2026-12-30):** every game is mobile friendly now, and the heavy ones ask for Wi-Fi. The page text and the devlog already said "on your phone"; only the Wi-Fi line was missing.
+- **Now:** "En el celular, mejor con Wi-Fi: la descarga es de unos 100 MB." / "On a phone, use Wi-Fi: the download is about 100 MB.", after the iPhone line, in `Marketing/Itch.io Page/Description (next build).html` and in `Marketing/Itch.io Devlogs/DeltaTime - Devlog 02 (2026-12-25, ES-EN).md`.
+- **Measured:** the files of the web build, 101 MB. The web page already announces 100 MB on a phone (#WEB-HEAVY1). The texts that record what is on the page today were not touched.
+
+## Known, left as it is (for Leo to decide)
+
+1. **Phone upright, outside full screen:** the page's full-screen button sits over Next Song / Computer Car. Inside itch on Android the game opens in full screen and the button is hidden; an iPhone never has it. Seen only on an Android or iPad that opens the page upright and windowed.
+2. **Music and SFX sliders of the pause are thin for a finger** (about 11 px high on a phone lying down). They work, but are hard to hit.
+3. **A call that comes in the 0.35 s blink of RESUME:** on return the race goes on without the pause. Very unlikely.
+4. **Settings ▸ Vibration = Gamepad Only on an Android phone** still shows the VIBRATION row. Only with a setting changed by hand; the default is not affected.
+5. `GameVibrationStop` (browser file) and `MouseIsAFinger` are not used by anything. Harmless: the longest vibration is half a second.

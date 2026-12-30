@@ -7,7 +7,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// (2026-12-26 #DT-TOUCH1) The race with fingers, for a phone or tablet that plays the web build from itch.io.
-/// Left thumb: the two arrows (steer; the thumb slides from one to the other without lifting). Right thumb: Accelerate
+/// Left thumb: a stick, or the two arrows if the player chose them in the pause (steer; the thumb slides from one to the
+/// other without lifting). Right thumb: Accelerate
 /// (big), Brake / Reverse (the S key: brakes, and goes backwards once stopped) and the Handbrake. Top right, one press
 /// each: Pause, Camera, Reset Car, Next Song and Computer Car (the I key; it hides once the computer car is on).
 /// <para>Every button does what its key does: the car, the camera, the music and the pause ask here as well as Rewired
@@ -18,7 +19,8 @@ using UnityEngine.UI;
 /// <para>The browser also reports a finger as the left mouse button, which is the Brake here (the right one the Handbrake):
 /// while fingers play, the mouse maps of the input are off, so a thumb on Accelerate does not brake too.</para>
 /// <para>While the buttons show: the LAP counter moves under BEST LAP and the song name above the right thumb (Make Room),
-/// and the pause's controls list shows the finger list. Everything goes back when they hide.</para>
+/// and the pause's controls list shows the finger list (a phone or tablet has no Controls button since #PHONE-NOCONTROLS1, so
+/// only a computer with a touch screen sees it). Everything goes back when they hide.</para>
 /// <para>(2026-12-26 #AUTO-PAUSE1) A finger that was down when the page was hidden counts again only when it touches again.</para>
 /// The buttons are in Stage 01, "Touch Controls" (made once by Editor/DeltaTimeTouchControlsBuilder): places, sizes and
 /// colours are changed there. Pictures: Assets/Touch Controls.
@@ -133,8 +135,14 @@ public class DeltaTimeTouchControls : MonoBehaviour
             if (!ReInput.isReady)
                 return true;
             Controller c = ReInput.controllers.GetLastActiveController();
-            if (c == null || c.type == ControllerType.Mouse)
+            if (c == null)
                 return true;
+            // (2026-12-30 #REVIEW-PHONE1) The browser reports a finger as the mouse, so the mouse is a finger: always on a phone or
+            // tablet, and elsewhere (a computer with a touch screen) only as the echo of a finger. A real mouse used after a finger
+            // is a mouse again: it kept the buttons on the screen and its own Brake off until a key was pressed.
+            if (c.type == ControllerType.Mouse)
+                return OnPhoneOrTablet || double.IsNegativeInfinity(s_lastFingerRewired)
+                    || c.GetLastTimeActive() <= s_lastFingerRewired + MouseEchoSeconds;
             // A phone before its first finger (the start countdown): the keyboard counts only if a key was really pressed.
             if (double.IsNegativeInfinity(s_lastFingerRewired))
                 return c.GetLastTimeActive() <= 0.0;
@@ -337,7 +345,7 @@ public class DeltaTimeTouchControls : MonoBehaviour
     {
         if (!FingersNow || DeltaTimeCheatPanel.BlocksGameInput)
             return false;
-        bool paused = UIManager.instance != null && UIManager.instance.isPaused;
+        bool paused = UIManager.instance != null && UIManager.instance.isPaused && !UIManager.instance.IsCounting;   // (2026-12-30 #RESUME-TOUCH1) the buttons are back as the count after the pause starts: the thumbs are in place when it ends
         bool over = RaceManager.instance != null && RaceManager.instance.raceFinished;
         return !paused && !over;
     }
@@ -466,7 +474,7 @@ public class DeltaTimeTouchControls : MonoBehaviour
         }
         bool offer = _car != null && _car.theAI != null && !_car.theAI.activeSelf;
         foreach (TouchButton b in buttons)
-            if (b.job == Job.ComputerCar && b.area != null && b.area.gameObject.activeSelf != offer)
+            if (b != null && b.job == Job.ComputerCar && b.area != null && b.area.gameObject.activeSelf != offer)
                 b.area.gameObject.SetActive(offer);
     }
 
@@ -491,7 +499,7 @@ public class DeltaTimeTouchControls : MonoBehaviour
         for (int i = 0; i < buttons.Length; i++)
         {
             TouchButton button = buttons[i];
-            if (button.area == null || !button.area.gameObject.activeInHierarchy || (side != Side.None && SideOf(button.job) != side))
+            if (button == null || button.area == null || !button.area.gameObject.activeInHierarchy || (side != Side.None && SideOf(button.job) != side))
                 continue;
             button.area.GetWorldCorners(_corners);   // an overlay canvas: pixels of the screen
             float unit = Mathf.Max(0.001f, button.area.lossyScale.y);
@@ -511,7 +519,7 @@ public class DeltaTimeTouchControls : MonoBehaviour
         for (int i = 0; i < buttons.Length; i++)
         {
             TouchButton button = buttons[i];
-            if (button.picture != null)
+            if (button != null && button.picture != null)
                 button.picture.color = _held[(int)button.job] || _down[(int)button.job] ? pressedColor : restColor;
         }
     }

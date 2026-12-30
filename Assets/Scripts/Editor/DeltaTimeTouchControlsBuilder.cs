@@ -10,8 +10,10 @@ using UnityEngine.UI;
 /// HUD pieces they move out of the way, the finger list of the pause's controls list; the import settings of the pictures
 /// in Assets/Touch Controls; and the HUD canvas on Expand, so a phone wider than 16:9 keeps the whole pause on the screen.
 /// <para>No menu: it was run once from the command line (-executeMethod DeltaTimeTouchControlsBuilder.Build, Unity closed).
-/// After that, places, sizes and colours are changed in the scene itself. Running it again rebuilds "Touch Controls" from
-/// scratch with these values.</para>
+/// After that, places, sizes and colours are changed in the scene itself.</para>
+/// <para>(2026-12-30 #REVIEW-PHONE1) DO NOT RUN IT AGAIN: it rebuilds "Touch Controls" from scratch with the values of
+/// 2026-12-26 and would undo what was changed in the scene after (the edges, the stick, the hand brake lever and its words,
+/// the upright sizes). It stays only as the record of how the canvas was first made.</para>
 /// </summary>
 public static class DeltaTimeTouchControlsBuilder
 {

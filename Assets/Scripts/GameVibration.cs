@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 
 /// <summary>
 /// (2026-12-25 #VIBRATE1) The gamepad and the phone vibrate. Only what is being played with: the player's gamepad if it was used
-/// last, the phone if a finger is on the screen; with the keyboard nothing.
+/// last, the phone if a finger is on the screen or fingers are what the player plays with; with the keyboard nothing.
 /// <para>Rewired vibrates the gamepads in a Windows, Mac or Linux build, where the gamepad allows it. It cannot in a browser, so
 /// there the page does it (Plugins/WebGL/GameVibration.jslib): Chrome and Edge. An iPhone does not let a web page vibrate it.</para>
 /// <para>Shared file: the same, byte for byte, in every game that has it. What belongs to one game lives in
@@ -56,11 +56,13 @@ public static class GameVibration
     const int MaxPlayers = 4;
     static readonly float[] s_until = new float[MaxPlayers];
     static readonly float[] s_strength = new float[MaxPlayers];
+    static bool s_fingers;   // a finger was on the screen at some vibration: this is played with fingers
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
     {
         s_on = null;
+        s_fingers = false;
         System.Array.Clear(s_until, 0, MaxPlayers);
         System.Array.Clear(s_strength, 0, MaxPlayers);
     }
@@ -75,22 +77,33 @@ public static class GameVibration
         if (now < s_until[player] && s_strength[player] > strength)
             return;
         Mode mode = SharedToolsProjectRuntime.Vibration;
+        // (2026-12-30 #REVIEW-PHONE1) Before, a finger on the screen sent everything to the phone, and no finger on it sent
+        // everything to the gamepad: a second player's gamepad never vibrated while the first one touched the screen, and a
+        // player with fingers felt nothing in the moment both thumbs were up (dying, most of all). Now: the player's own
+        // gamepad if it is what they used last; if not, the phone while a finger is down, or when fingers are what they play with.
+        Controller last = LastUsed(player);
+        Joystick pad = last as Joystick;
+        bool fingerDown = Input.touchCount > 0;
+        if (fingerDown)
+            s_fingers = true;
+        bool phone = pad == null && (fingerDown || ((s_fingers || Input.touchSupported) && last != null && last.type != ControllerType.Keyboard));
         bool started;
-        if (Input.touchCount > 0)
+        if (phone)
             started = (mode & Mode.PhoneOnly) != 0 && ShakePhone(strength, seconds);
         else
-            started = (mode & Mode.GamepadOnly) != 0 && ShakePad(PadInUse(player), strength, seconds);
+            started = (mode & Mode.GamepadOnly) != 0 && ShakePad(pad, strength, seconds);
         if (!started)
             return;
         s_until[player] = now + seconds;
         s_strength[player] = strength;
     }
 
-    /// <summary>The gamepad this player used last; null while the keyboard or the mouse is in hand.</summary>
-    static Joystick PadInUse(int player)
+    /// <summary>What this player used last: a gamepad, the keyboard, the mouse (a finger is one for the browser) or the game's own
+    /// finger buttons. Null before anything was used.</summary>
+    static Controller LastUsed(int player)
     {
         Player p = ReInput.players.GetPlayer(player);
-        return p != null ? p.controllers.GetLastActiveController() as Joystick : null;
+        return p != null ? p.controllers.GetLastActiveController() : null;
     }
 
 #if UNITY_WEBGL && !UNITY_EDITOR

@@ -136,6 +136,7 @@ Done after midnight, on 2026-12-31, so the page says that date.
 ## Notes reworded: no tool names (#NOTES-CLEAN1, 2026-12-31)
 
 - **What (Leo, 2026-12-31):** the notes name the people who make the game, not the programs used to write them. Every text file of the repository was searched and reworded where needed; work-folder paths were made neutral.
+- **Commit messages (second pass, 2026-12-31):** the messages of today's commits were reworded the same way, and old trailer lines that only repeated the author or named an editor were taken out. Files, authors and dates did not change; `Docs/Commit-Hash-Map-2026-12-31.txt` has the new numbers. Pushed again with force.
 - **How to undo:** `git revert` of this commit (text only).
 ## The YouTube video texts are the new ones (#YT-UPDATE1, 2026-12-31)
 

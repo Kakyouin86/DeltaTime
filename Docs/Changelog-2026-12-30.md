@@ -118,3 +118,10 @@ Done after midnight, on 2026-12-31, so the page says that date.
 
 - **What:** `Marketing/Itch.io Page/Itch Short Description.txt`: the short description (the line under the title on the studio profile and in itch's search), the genre, the release status, the page and the itch id, copied from Edit project. It was saved nowhere before. The same file is in the studio's folder (`Osaka Studios (All Games)/Marketing/Itch.io Pages/<game>/`).
 - **How to undo:** delete the file.
+
+## The page text here is byte-for-byte the one on itch.io (#ITCH-EQUAL1, 2026-12-31)
+
+- **Checked:** the description stored on itch (Edit project) against every HTML file of `Marketing/Itch.io Page`, by SHA-256. One file must be identical.
+- **Found and fixed:** `Description (next build).html` said "Last update: December 30" / "30 de diciembre"; itch says 31. Fixed here and in the studio's folder.
+- **Now:** `Description (next build).html` is identical to the live page.
+- **How to undo:** `git revert` of this commit.

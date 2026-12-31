@@ -1,0 +1,75 @@
+70905b789a  7a04021145  The itch.io page text here is byte-for-byte the live one (#ITCH-EQUAL1, 2026-12-31)
+25fd49bc7b  b3fe8a2845  The itch.io short description saved in the repository (#PROFILE-ORDER1, 2026-12-31)
+b339da43ec  1adbc65096  Screenshots named '<Game> - Screenshot - NN', as in every repository (2026-12-31)
+52c0c54f06  9529d9bc9a  Project Files: new Windows build and project archive (#ITCH-UP-301)
+1eb9ea6404  c3f7c30949  itch.io: v3.01 up, devlog 02 posted (#ITCH-UP-301)
+3316fb9f88  9cf3b7de40  Mobile_RPAsset: URP asset version bookkeeping written by Unity on open
+cb232c442f  6347f3aa9c  Docs: archive copies in Project Files & Misc named with version and date (#ARCHIVE-NAMES1)
+29335b818e  9eeabe16b7  itch uploads 2026-12-30: no comma before y/and in devlogs and pages, Ramen free, Akuma demo v3.01 up
+151e9b31d9  c58c30aa0e  Devlogs: no comma before y / and (Leo, 2026-12-30)
+72f5d70bdb  0e0678cef4  Build window: version always from Project Settings (#BUILD-VER1, 2026-12-30)
+ff2c5c116c  8f6bd20fc4  Itch page: last update 2026-12-30
+4ac4814fff  63cd910c77  Itch devlog draft: the afternoon and evening of 2026-12-30, ES and EN
+e44d5a147d  b2deadeab7  Notes: the afternoon of 2026-12-30 in the README
+c2e9a01ec9  54f7afaa0a  Touch stick: a reading that jumps to the other finger is ignored (2026-12-30)
+b81c2d41a7  747c2d9359  Phone review: fixes, finger buttons in the resume count, resume countdown setting, fingers on desktop-site phones, page texts (2026-12-30)
+5896daf35e  5dee74ebd5  Notes: only this game in its notes and its Marketing (2026-12-30)
+4fda8acd4b  6859e65e7f  Editor: the first Play after a change no longer opens every prefab (2026-12-30)
+3029b03f1d  7bc328e558  Web step for phones: every sound of the list takes its change (2026-12-29)
+33e980fc12  86610bef4b  What a phone needs goes into the Web build from inside the project (2026-12-29)
+ee7e08172e  dae468ec43  Web page: on a phone the loading bar gets to the end before it goes (2026-12-29)
+1a081d9cb6  ed75d1de38  Notes: what the shader lines of the web page are (2026-12-29)
+d8412db57d  c1dcd8c6b7  Phone: no sound over the pause after a call; reviewed: phone fixes only on phones; notes and infotips up to date (2026-12-29)
+22b59742a7  18227dc3af  Web page: on an iPhone the game sounds in silent mode too (2026-12-29)
+5333325fd0  2e0e25584e  Notes: what was seen in the new web build (2026-12-28)
+2363adc785  644dadd9e4  Phone: one tap skips the logo from its first moment, and does not press the menu behind it (2026-12-28)
+cc9c01a8fd  435728b26e  Phone: the short sounds are whole on an iPhone; one tap skips the logo (2026-12-28) (2026-12-28)
+1612002bff  2c451eca7b  Phone: a tap made while the game loads does not skip the logo; the notes of the first screen of one size (2026-12-28)
+dbb449c9b2  a485840446  Devlog and page texts up to date, not posted (2026-12-28)
+ecc8bbfd3d  f0fab4549f  Every button of the menus blinks, always (2026-12-28)
+2a05c243bf  482270e00b  A pressed button is seen, and one that changes the scene blinks while its sound is heard; the pause has its sounds (2026-12-28)
+e0750c5127  1f804dbce5  Web page: on an iPhone a song no longer needs a tap just before it (2026-12-28)
+d5fa70da19  069d06af09  Phone: the stick from the start, a hand brake that says what it is, the count after the pause with its digits apart (2026-12-28)
+4d82ef3a83  dff5bf4c24  Pause in one column, a count that runs; phone: arrows or a stick, only the snow near the camera, no Controls page (2026-12-28)
+d1b454e5be  d8a944289a  Notes of the day: phone, loading bar and F2 panel (2026-12-28)
+1618b3f31a  af9588034f  Phone: upright buttons, no hover sound with fingers, loading bar, lighter lap clock; the F2 panel no longer writes in capitals (2026-12-28)
+ac0db65a8d  e9f8f16258  Phone: the list of finger controls, bigger (2026-12-27)
+4cdbdccdbf  497e8d5a6a  Phone: snow in parts, still scenery together, brake and reverse, buttons at the edge (2026-12-27)
+411c69deb9  5e27aafa13  iPhone in silent mode: a line under TAP TO PLAY says why there is no sound (2026-12-26)
+8e29027de0  fc41b58689  List: every picture the game draws re-scaled (2026-12-26)
+085b8cf16f  b72dace213  Marketing ready for the next build: YouTube text, devlog notes, page text (2026-12-26)
+8b707cf934  870ca2045a  Marketing: no number twice in the page pictures (2026-12-26)
+57c9bbb578  3bae165ed2  No name twice: the stored mist material has its own number (2026-12-26)
+064ab615ec  355b96cf71  Last full pass: sound on phones, automatic pause, F2 panel, menus with a held stick (2026-12-26)
+d4105a5736  3d407ca636  The race with fingers: Delta Time on a phone, from the browser (2026-12-26)
+04ee5dff6f  dd40804488  Vibration and VSync in the pause, mist without cuts, new lettering, pause keys fixed, version 3.01 (2026-12-25 and 26)
+18e9455718  f618b09d49  Vertical sync on, as in the other games (#DT-VSYNC1)
+1dea413a6a  62ea2a656d  Pause buttons after a click on nothing (#DT-DESELECT1), braking dust on fast screens (#DT-DUST2)
+09b02b4e2f  865f560019  Smooth motion, countdown after the pause, best lap kept, songs one after another; F2 panel, gamepad in the menus, music streams, tools, fonts (2026-12-24 and 25)
+936518bd05  bf0a0e3432  v3.0 rebuild uploaded over the four itch.io files (#DT-ITCH2)
+1254d973f2  e4f6c77108  v3.0 on itch.io: four builds, v3.0 description, nine screenshots, devlog posted (#DT-ITCH1)
+d328430a6a  cbfe7165b7  Marketing: nine new itch.io screenshots (current HUD, pause, results)
+e82b18f53e  7b7f7d9356  v3.0: revision, race end, pause menu, gamepad, sounds, marketing
+d434491314  532432da4e  v2.0
+45a7a67801  cacc8fd7fd  v2.0
+59276d6c6f  1184b75e7b  v2.0
+aa6da7bce9  e22c2600b7  v2.0
+4c52618f62  97e9bf72a0  Just changed to Windows again...
+29c5b20696  54e092ec84  Updated Unity + PAckages
+5b3f5e13ea  1bad5a15f8  Last commit
+1f3eb17f68  87699a530b  Last commit? Who knows!
+0c65f5aa46  9db106ef86  Today's work
+9851605066  cdcd34868b  Today's work
+120347ea26  0abee82ee8  First commit
+24eb780ce2  03c809e156  First update
+ae8c639530  2652fccaf9  Last update for today
+3f666b82c0  95190c18dc  Updates
+578a5fa8d6  37fc25fed4  Latest version.
+3e24e78537  640b7d2f7c  Today's work!
+9b15c61b30  117c67efcc  More updates
+d69ae6fff5  43255c5a1c  Brake!
+20a0cd4584  417d0903bd  More updates
+71c61ff995  e642d59db3  First update
+c3e627532a  c339ec0bbe  Updates!
+5e8457ea8a  5cdad92de2  Just starting...
+d32c728da8  3a6cf6144d  Initial commit

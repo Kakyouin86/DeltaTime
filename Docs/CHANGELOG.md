@@ -5,6 +5,7 @@ Details, how to undo each change and the test list: [Revision-DeltaTime-2026-12-
 ## 2026-12-30
 
 - The phone work read again, line by line (#REVIEW-PHONE1): a real mouse after a finger is a mouse again (computers with a touch screen), fingers wait 0.6 s on the results as the keys do, and the list of what is known and left: [Changelog-2026-12-30.md](Changelog-2026-12-30.md).
+- The copies in Project Files & Misc are named with version and date; old and new names in a table (#ARCHIVE-NAMES1): [Changelog-2026-12-30.md](Changelog-2026-12-30.md).
 
 ## 2026-12-29
 

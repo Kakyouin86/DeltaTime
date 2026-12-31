@@ -113,3 +113,8 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **Order:** 01 to 09 are the ones on itch.io, in the order of the page; the Not Used ones go on from 10 with no gaps and keep their `(Detail) (Not Used)` ending.
 - **References:** every script and current note that named a screenshot was changed to the new name; dated changelogs keep the names of their day.
 - **How to undo:** `git revert` of this commit (renames only).
+
+## The line under the title on itch.io, saved in the repository (#PROFILE-ORDER1, 2026-12-31)
+
+- **What:** `Marketing/Itch.io Page/Itch Short Description.txt`: the short description (the line under the title on the studio profile and in itch's search), the genre, the release status, the page and the itch id, copied from Edit project. It was saved nowhere before. The same file is in the studio's folder (`Osaka Studios (All Games)/Marketing/Itch.io Pages/<game>/`).
+- **How to undo:** delete the file.

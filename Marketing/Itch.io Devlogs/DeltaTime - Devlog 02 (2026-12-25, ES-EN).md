@@ -1,6 +1,6 @@
 # Δt (DeltaTime) — Devlog 02: v3.01 (2026-12-25, ES / EN)
 
-**NOT POSTED.** It goes up with the 3.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
+**Posted 2026-12-31** with the 3.01 builds: https://osakastudios.itch.io/deltatime/devlog/1942628 (Update; tags racing, timetrial, update). Written as: It goes up with the 3.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
 
 **Before posting:** the changes of 2026-12-28 played by hand and heard; Leo's try on a real phone, and the vibration felt on a real gamepad; the mist seen in the web build. "Mobile friendly": **yes**. Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
 

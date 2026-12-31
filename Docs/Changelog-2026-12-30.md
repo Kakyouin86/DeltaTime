@@ -96,3 +96,12 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 |---|---|
 | `Δt (DeltaTime) - Project v3.0 (GitHub, 2026-12-19).zip` | `Δt (DeltaTime) - Project v3.0 (GitHub).zip` |
 | `Δt (DeltaTime) - Build v3.0 (Windows, 2026-12-19).zip` | unchanged |
+
+## itch.io: v3.01 up, devlog 02 posted (#ITCH-UP-301)
+
+Done after midnight, on 2026-12-31, so the page says that date.
+
+- **Files:** the four `DeltaTime v3.01` zips (Windows 150135464, Mac 159828938, Linux 153408169, Web 105422939 bytes); sizes on itch equal `Builds/`. Built 21:30–00:13; the only commit after them (00:44) is Unity's version bookkeeping in `Mobile_RPAsset.asset`, nothing the build uses. Windows, Mac and Linux visible with their platform; Web played in the browser at **960x540** (it was 1024x768), **Mobile friendly** on, fullscreen button on. The four v3.0 rows deleted.
+- **Description:** the new one, Last update: December 31, 2026 / 31 de diciembre de 2026. Cover, banner, background and the eight section headers on itch were already the current files (checked by md5), left as they were.
+- **Screenshots:** the nine on itch were `Not Used` 15–23 (same md5), deleted; 01–09 uploaded one by one, in order.
+- **Devlog 02** posted: https://osakastudios.itch.io/deltatime/devlog/1942628 (Update; tags racing, timetrial, update).

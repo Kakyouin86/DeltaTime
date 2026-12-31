@@ -105,3 +105,4 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **Description:** the new one, Last update: December 31, 2026 / 31 de diciembre de 2026. Cover, banner, background and the eight section headers on itch were already the current files (checked by md5), left as they were.
 - **Screenshots:** the nine on itch were `Not Used` 15–23 (same md5), deleted; 01–09 uploaded one by one, in order.
 - **Devlog 02** posted: https://osakastudios.itch.io/deltatime/devlog/1942628 (Update; tags racing, timetrial, update).
+- **Project Files & Misc/Δt (DeltaTime):** `Δt (DeltaTime) - Build v3.01 (Windows, 2026-12-30).zip` (copy of the Windows zip that went to itch) and `Δt (DeltaTime) - Project v3.01 (GitHub, 2026-12-31).zip` (`git archive` of HEAD after the commit above); both open without errors. The old Build v3.0 / Project v3.0 (2026-12-19) went to the Recycle Bin.

@@ -1,31 +1,41 @@
-ENGLISH TRANSLATION BELOW. ¡No anda en celulares!
+ENGLISH TRANSLATION BELOW. ¡Ahora también en el celular!
 
 Jugalo en itch.io / Play it on itch.io: https://osakastudios.itch.io/deltatime
 
 Δt (DeltaTime) es un juego de carreras contrarreloj inspirado en Wipeout. No hay rivales: corrés contra tu propio récord, vuelta tras vuelta, en una pista futurista armada con bloques modulares y una música que marca el pulso de la carrera.
 
-Contrarreloj puro: tiempo de vuelta y mejor vuelta en pantalla.
-Cámaras para elegir y una IA que maneja sola para ver la pista.
+Contrarreloj puro: tiempo de vuelta y mejor vuelta en pantalla; al terminar las 3 vueltas, tu tiempo total y tu mejor vuelta, con Reiniciar al toque. Tu mejor vuelta queda guardada aunque cierres el juego.
+Cámaras para elegir y una IA que maneja sola para ver la pista, en fácil, normal o difícil.
+Pausa con la lista de controles, la dificultad de la IA y el volumen de la música y de los efectos, la vibración y el VSync.
+Con teclado o joystick (Xbox / PlayStation), con vibración y en el celular con los dedos.
 Radio: cambiá de canción y subí o bajá el volumen sin salir de la carrera.
 Para Windows, Mac y Linux, o en el navegador.
 
-Controles (teclado / mouse):
-Doblar: A / D o flechas
-Acelerar: W o flecha arriba
-Reversa o freno: S o flecha abajo
-Freno: Espacio o clic izquierdo
-Freno de mano: N o clic derecho
-Cámara: C
-Activar IA: I
-Resetear posición: R
+Controles (teclado, mouse / joystick (Xbox, PlayStation)):
+Doblar: A, D o flechas / Stick izquierdo o cruceta
+Acelerar: W o flecha arriba / RT, R2 o cruceta arriba
+Reversa o freno: S o flecha abajo / Cruceta abajo
+Freno: Espacio o clic izquierdo / LT, L2
+Freno de mano: N o clic derecho / X, Cuadrado
+Cámara: C / A, Cruz
+Activar IA: I / Y, Triángulo
+Resetear posición: R / View, Share
 Cambiar canción: T
-Volumen: + / P (subir) · - / O (bajar)
+Volumen: +, P (subir) · -, O (bajar)
+Pausa: Esc / Menu, Options
+
+En el celular, desde el navegador y con el teléfono acostado: un stick para doblar (o flechas, se elige en la pausa) y botones para acelerar, frenar o ir en reversa y el freno de mano; arriba, la pausa, la cámara, resetear, cambiar de canción y la IA.
+
+En el celular, mejor con Wi-Fi: la descarga es de unos 100 MB.
+
+En iPhone, tocá la pantalla una vez al empezar para que haya sonido. Hace falta iOS 16.4 o más nuevo.
 
 Créditos. Por orden alfabético del apellido.
 Game design y programación: Leonardo Jorge Monge (Osaka Studios)
 Arte: Leonardo Jorge Monge (Osaka Studios)
 
 Lanzamiento: 12 de octubre de 2025.
+Última actualización: 31 de diciembre de 2026.
 
 Un juego de Osaka Studios. Si disfrutaste del juego, considerá donar para apoyar su desarrollo.
 
@@ -33,31 +43,41 @@ Un juego de Osaka Studios. Si disfrutaste del juego, considerá donar para apoya
 
 ---
 
-Not mobile friendly!
+Now on your phone too!
 
 Δt (DeltaTime) is a time trial racer inspired by Wipeout. No opponents: you race against your own record, lap after lap, on a futuristic track built from modular chunks, with music that sets the pace.
 
-Pure time trial: lap time and best lap on screen.
-Cameras to choose from and an AI that drives by itself so you can watch the track.
+Pure time trial: lap time and best lap on screen; after 3 laps, your total time and best lap, with a quick Restart. Your best lap is kept even if you close the game.
+Cameras to choose from and an AI that drives by itself so you can watch the track, on easy, normal or hard.
+Pause with the controls list, the AI difficulty and the music and sound effects volume, vibration and VSync.
+Play with keyboard or gamepad (Xbox / PlayStation), with vibration and on a phone with your fingers.
 Radio: change the song and turn the volume up or down mid-race.
 For Windows, Mac and Linux, or in your browser.
 
-Controls (keyboard / mouse):
-Steer: A / D or arrows
-Accelerate: W or Up arrow
-Reverse or brake: S or Down arrow
-Brake: Space or left click
-Handbrake: N or right click
-Camera: C
-Activate AI: I
-Reset position: R
+Controls (keyboard, mouse / gamepad (Xbox, PlayStation)):
+Steer: A, D or arrows / Left stick or D-pad
+Accelerate: W or Up arrow / RT, R2 or D-pad up
+Reverse or brake: S or Down arrow / D-pad down
+Brake: Space or left click / LT, L2
+Handbrake: N or right click / X, Square
+Camera: C / A, Cross
+Activate AI: I / Y, Triangle
+Reset position: R / View, Share
 Change song: T
-Volume: + / P (up) · - / O (down)
+Volume: +, P (up) · -, O (down)
+Pause: Esc / Menu, Options
+
+On a phone, in the browser and held sideways: a stick to steer (or arrows, chosen in the pause) and buttons for the gas, the brake or reverse and the handbrake; at the top, the pause, the camera, reset, change song and the AI.
+
+On a phone, use Wi-Fi: the download is about 100 MB.
+
+On an iPhone, tap the screen once at the start to get the sound. It needs iOS 16.4 or newer.
 
 Credits. In alphabetical order by last name.
 Game design & programming: Leonardo Jorge Monge (Osaka Studios)
 Art: Leonardo Jorge Monge (Osaka Studios)
 
 Released: October 12, 2025.
+Last update: December 31, 2026.
 
 A game by Osaka Studios. If you enjoyed the game, please consider donating to support development.

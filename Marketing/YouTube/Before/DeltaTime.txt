@@ -1,29 +1,63 @@
-ENGLISH TRANSLATION BELOW.
+ENGLISH TRANSLATION BELOW. ¡No anda en celulares!
 
-Te presento un juego de carreras contrarreloj inspirado en WipeOut. En Δt (DeltaTime), no competís contra oponentes, sino contra vos mismo. Cada vuelta te reta a batir tu propio récord en una pista futurista construida con bloques modulares y ritmos dinámicos que marcan el ritmo de la carrera (fría y distante).
+Jugalo en itch.io / Play it on itch.io: https://osakastudios.itch.io/deltatime
 
-¡Espero que lo disfrutes!
+Δt (DeltaTime) es un juego de carreras contrarreloj inspirado en Wipeout. No hay rivales: corrés contra tu propio récord, vuelta tras vuelta, en una pista futurista armada con bloques modulares y una música que marca el pulso de la carrera.
 
-https://osakastudios.itch.io/deltatime
+Contrarreloj puro: tiempo de vuelta y mejor vuelta en pantalla.
+Cámaras para elegir y una IA que maneja sola para ver la pista.
+Radio: cambiá de canción y subí o bajá el volumen sin salir de la carrera.
+Para Windows, Mac y Linux, o en el navegador.
 
-Créditos:
-Arte, game design & programación: Leonardo J. Monge || OsakaStudios.itch.io
-Música: Aimee Blackschleger - Into The Lead || MegaMan - Cyber Dusk || Ridge Racer Series - Silver Stream || RoBKTA & Firaga - Deep Drive (From Rage Racer) || Sam Waitin - Select || Sunny Hilden - Chasing All My Dreams (Ending Credit
+Controles (teclado / mouse):
+Doblar: A / D o flechas
+Acelerar: W o flecha arriba
+Reversa o freno: S o flecha abajo
+Freno: Espacio o clic izquierdo
+Freno de mano: N o clic derecho
+Cámara: C
+Activar IA: I
+Resetear posición: R
+Cambiar canción: T
+Volumen: + / P (subir) · - / O (bajar)
 
-Si disfrutaste del juego, considera donar para apoyar su desarrollo.
+Créditos. Por orden alfabético del apellido.
+Game design y programación: Leonardo Jorge Monge (Osaka Studios)
+Arte: Leonardo Jorge Monge (Osaka Studios)
 
-#pixelart #gamedev #itchio #Wipeout #DeltaTime #unity #indiegamedev #juegosargentinos #videojuegosargentinos
+Lanzamiento: 12 de octubre de 2025.
+
+Un juego de Osaka Studios. Si disfrutaste del juego, considerá donar para apoyar su desarrollo.
+
+#gamedev #itchio #DeltaTime #wipeout #racing #timetrial #unity #indiegamedev #juegosargentinos #videojuegosargentinos
 
 ---
 
-A WipeOut-inspired time trial racing game. In Δt (DeltaTime), you don’t race against opponents... you race against yourself. Each lap challenges you to beat your own record through a futuristic track built with modular chunks and dynamic beats that shape the flow of the (cold and distant) race.
+Not mobile friendly!
 
-Hope you enjoy it!
+Δt (DeltaTime) is a time trial racer inspired by Wipeout. No opponents: you race against your own record, lap after lap, on a futuristic track built from modular chunks, with music that sets the pace.
 
-https://osakastudios.itch.io/deltatime
+Pure time trial: lap time and best lap on screen.
+Cameras to choose from and an AI that drives by itself so you can watch the track.
+Radio: change the song and turn the volume up or down mid-race.
+For Windows, Mac and Linux, or in your browser.
 
-Credits:
-Art, game design & programming: Leonardo J. Monge || OsakaStudios.itch.io
-Music: Aimee Blackschleger - Into The Lead || MegaMan - Cyber Dusk || Ridge Racer Series - Silver Stream || RoBKTA & Firaga - Deep Drive (From Rage Racer) || Sam Waitin - Select || Sunny Hilden - Chasing All My Dreams (Ending Credit)
+Controls (keyboard / mouse):
+Steer: A / D or arrows
+Accelerate: W or Up arrow
+Reverse or brake: S or Down arrow
+Brake: Space or left click
+Handbrake: N or right click
+Camera: C
+Activate AI: I
+Reset position: R
+Change song: T
+Volume: + / P (up) · - / O (down)
 
-If you enjoyed the game, please consider donating to support development.
+Credits. In alphabetical order by last name.
+Game design & programming: Leonardo Jorge Monge (Osaka Studios)
+Art: Leonardo Jorge Monge (Osaka Studios)
+
+Released: October 12, 2025.
+
+A game by Osaka Studios. If you enjoyed the game, please consider donating to support development.

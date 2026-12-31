@@ -106,3 +106,10 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **Screenshots:** the nine on itch were `Not Used` 15–23 (same md5), deleted; 01–09 uploaded one by one, in order.
 - **Devlog 02** posted: https://osakastudios.itch.io/deltatime/devlog/1942628 (Update; tags racing, timetrial, update).
 - **Project Files & Misc/Δt (DeltaTime):** `Δt (DeltaTime) - Build v3.01 (Windows, 2026-12-30).zip` (copy of the Windows zip that went to itch) and `Δt (DeltaTime) - Project v3.01 (GitHub, 2026-12-31).zip` (`git archive` of HEAD after the commit above); both open without errors. The old Build v3.0 / Project v3.0 (2026-12-19) went to the Recycle Bin.
+
+## Screenshot names: `<Game> - Screenshot - NN` (#SHOT-NAMES1, 2026-12-31)
+
+- **What:** Leo's rule for every repository: the screenshots are named `<Game> - Screenshot - 01`, `- 02`, `- 03`... (a dash before the number, as every other numbered file). The old names were `<Game> - Screenshot 01` or `<Game> - Itch Screenshot - 01`. 26 files renamed with `git mv` in `Marketing/Itch.io Screenshots` and its `Not Used` folder; the pictures did not change.
+- **Order:** 01 to 09 are the ones on itch.io, in the order of the page; the Not Used ones go on from 10 with no gaps and keep their `(Detail) (Not Used)` ending.
+- **References:** every script and current note that named a screenshot was changed to the new name; dated changelogs keep the names of their day.
+- **How to undo:** `git revert` of this commit (renames only).
